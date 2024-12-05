@@ -35,9 +35,9 @@ class Config(BaseSettings):
     weights_directory: str = "pretrained"
     max_queue_size: int = 10
     timezone: str = 'US/Eastern'
-    input_directory: str = "inputs"
-    output_directory: str = "outputs"
-    metrics_directory: str = "metrics"
+    input_directory: str = "/root/pixelupbench/data/anime"
+    output_directory: str = "../results"
+    metrics_directory: str = "../metrics"
     model_weights: dict = {
         "4xGRL": "4x_APISR_GRL_GAN_generator.pth",
         "4xRRDB": "4x_APISR_RRDB_GAN_generator.pth",
