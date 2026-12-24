@@ -242,3 +242,10 @@ def test_modal_file(monkeypatch):
     with pytest.raises(SystemExit, match="limit"):
         modal_bench.paid(Call(), "b", 1.0, "L40S", 6, 64, 3600)
     assert len(book) == 1 and modal
+
+
+def test_contact_sheet_of_some_seconds(tmp_path):
+    video.write(tmp_path / "film.mp4", (np.full((90, 160, 3), n * 4, np.uint8) for n in range(48)), 24)
+    clips.contact_sheet(str(tmp_path / "film.mp4"), tmp_path / "near.jpg", 0.25, start=0.5, count=6)
+    clips.contact_sheet(str(tmp_path / "film.mp4"), tmp_path / "whole.jpg", 0.5)
+    assert [video.probe(tmp_path / f"{n}.jpg")["height"] for n in ("near", "whole")] == [136, 136]

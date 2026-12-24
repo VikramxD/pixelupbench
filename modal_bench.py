@@ -240,14 +240,22 @@ def score(track: str) -> dict:
 
 
 @app.function(image=cpu_image, **CPU_BOX)
-def make_sheets(every: float) -> list[str]:
+def make_sheets(every: float, films: list[str], close_ups: dict[str, list[float]]) -> list[str]:
     from pixelupbench import clips
 
     made = []
-    for key, film in CATALOG.films.items():
+    folder = DATA / "sheets"
+    for key in dict.fromkeys([*films, *close_ups]):
         try:
-            clips.contact_sheet(clips.fetch_film(film, DATA / "films"), DATA / "sheets" / f"{key}.jpg", every)
-            made.append(f"{key}.jpg")
+            source = clips.fetch_film(CATALOG.films[key], DATA / "films")
+            if key in films:
+                clips.contact_sheet(source, folder / f"{key}.jpg", every)
+                made.append(f"{key}.jpg")
+            for start in close_ups.get(key, []):  # the seconds a clip would use, to see cuts and movement
+                name = f"{key}-{start:g}.jpg"
+                step = CATALOG.frames / CATALOG.fps / 16
+                clips.contact_sheet(source, folder / name, step, start=start, count=16)
+                made.append(name)
         except Exception as error:  # one unreachable source should not hide the others
             print(f"{key}: {error}")
         data.commit()
@@ -351,8 +359,16 @@ def _download(remote: str, folder: Path) -> None:
 
 
 @app.local_entrypoint()
-def sheets(limit: float = 20.0, every: float = 10.0):
-    print(_paid(make_sheets, "contact sheets", limit, CPU_BOX, 60, every))
+def sheets(limit: float = 20.0, every: float = 10.0, films: str = "all", close_ups: str = ""):
+    """--films: which films to go through ("none" for no film). --close-ups: seconds to look at, as film:370,film:40.5"""
+    chosen = {"all": list(CATALOG.films), "none": []}.get(films, films.split(","))
+    seconds: dict[str, list[float]] = {}
+    for item in filter(None, close_ups.split(",")):
+        film, start = item.split(":")
+        seconds.setdefault(film, []).append(float(start))
+    if unknown := {*chosen, *seconds} - set(CATALOG.films):
+        raise SystemExit(f"not in clips.toml: {', '.join(sorted(unknown))}")
+    print(_paid(make_sheets, "contact sheets", limit, CPU_BOX, 60, every, chosen, seconds))
     _download("sheets", HERE / "build")
     print("stills are in build/sheets")
 

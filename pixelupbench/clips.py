@@ -59,20 +59,23 @@ def fetch_film(film: dict, folder: Path) -> str:
     return str(unpacked)
 
 
-def contact_sheet(source: str, target: Path, every: float, columns: int = 8, rows: int = 10) -> None:
-    """Small stills with their times, for choosing where a clip starts."""
-    duration = float(subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source],
-        capture_output=True, check=True, text=True,
-    ).stdout.strip() or 0)
+def contact_sheet(
+    source: str, target: Path, every: float, columns: int = 8, rows: int = 10, start: float = 0, count: int | None = None
+) -> None:
+    """Small stills with their times, for choosing where a clip starts. `count` stills from `start`, or the whole film."""
+    if count is None:
+        duration = float(subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source],
+            capture_output=True, check=True, text=True,
+        ).stdout.strip() or 0)
+        count = min(columns * rows, max(1, int(duration / every)))
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as scratch:
-        count = min(columns * rows, max(1, int(duration / every)))
         for index in range(count):
-            at = index * every
+            at = round(start + index * every, 2)
             video.ffmpeg([
                 "-ss", at, "-i", source, "-frames:v", 1, "-vf",
-                f"scale=240:-2,drawtext=text='{at:.0f}s':x=4:y=4:fontsize=20:fontcolor=white:box=1:boxcolor=black",
+                f"scale=240:-2,drawtext=text='{at:g}s':x=4:y=4:fontsize=20:fontcolor=white:box=1:boxcolor=black",
                 f"{scratch}/{index:04d}.jpg",
             ])
         video.ffmpeg([
