@@ -91,7 +91,7 @@ credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
 key = "face"
 kind = "people"
 film = "tears-of-steel"
-start = 60.0
+start = 357.0
 truth = true
 conditions = ["compressed"]
 
