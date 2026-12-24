@@ -1,0 +1,130 @@
+# The test clips. Every model gets exactly these files.
+#
+# Do not train on any of these films, not only on the seconds used here.
+#
+# `frozen` stays false until the start times have been checked by eye. The runner refuses
+# to run a model before that, and nothing here may change once the first result exists.
+frozen = false
+frames = 97
+fps = 24
+
+[films.tears-of-steel]
+title = "Tears of Steel"
+url = "https://download.blender.org/demo/movies/ToS/tearsofsteel_4k.mov"
+licence = "CC BY 3.0"
+credit = "(CC) Blender Foundation | mango.blender.org"
+licence_url = "https://mango.blender.org/sharing/"
+
+[films.big-buck-bunny]
+title = "Big Buck Bunny"
+url = "https://download.blender.org/demo/movies/BBB/bbb_sunflower_2160p_30fps_normal.mp4.zip"
+licence = "CC BY 3.0"
+credit = "(c) copyright 2008, Blender Foundation | www.bigbuckbunny.org"
+licence_url = "https://peach.blender.org/about/"
+
+[films.sita]
+title = "Sita Sings the Blues"
+url = "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_1080p.mp4"
+licence = "CC0 1.0"
+credit = "Nina Paley"
+licence_url = "https://archive.org/details/Sita_Sings_the_Blues"
+
+[films.foodmarket]
+title = "El Fuente: FoodMarket"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_FoodMarket_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.boat]
+title = "El Fuente: Boat"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Boat_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.market-street]
+title = "A Trip Down Market Street (1906)"
+archive = "TripDownMarketStreetrBeforeTheFire"
+licence = "Public domain in the United States"
+credit = "Miles Brothers"
+licence_url = "https://archive.org/details/TripDownMarketStreetrBeforeTheFire"
+
+# --- clips with a known original, so the result can be compared with the truth ---------------
+
+[[clip]]
+key = "face"
+kind = "people"
+film = "tears-of-steel"
+start = 60.0
+truth = true
+
+[[clip]]
+key = "market"
+kind = "people"
+film = "foodmarket"
+start = 0.0
+truth = true
+
+[[clip]]
+key = "water"
+kind = "nature"
+film = "boat"
+start = 0.0
+truth = true
+
+[[clip]]
+key = "action"
+kind = "fast motion"
+film = "tears-of-steel"
+start = 420.0
+truth = true
+
+[[clip]]
+key = "fur"
+kind = "3D animation"
+film = "big-buck-bunny"
+start = 90.0
+truth = true
+
+[[clip]]
+key = "cartoon"
+kind = "2D animation"
+film = "sita"
+start = 600.0
+truth = true
+
+[[clip]]
+key = "text"
+kind = "text"
+generator = "text"
+truth = true
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench"
+
+# --- clips that are really low quality; there is no original to compare with ------------------
+
+[[clip]]
+key = "old-film"
+kind = "old film"
+film = "market-street"
+start = 120.0
+truth = false
+
+[[clip]]
+key = "ai-person"
+kind = "AI video"
+generator = "wan"
+prompt = "Close-up of an elderly fisherman with a grey beard mending a net on a harbour quay, soft morning light, handheld camera"
+truth = false
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.1-T2V-1.3B"
+
+[[clip]]
+key = "ai-street"
+kind = "AI video"
+generator = "wan"
+prompt = "A rainy neon-lit street market at night, people with umbrellas walking past food stalls with signs, slow dolly forward"
+truth = false
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.1-T2V-1.3B"
