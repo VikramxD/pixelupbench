@@ -85,13 +85,15 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
                 q = quality(own[name], base[name])
                 by_kind.setdefault(clip.kind, []).append(q)
                 by_condition[name.rsplit(".", 1)[1]].append(q)
-                flickers.append(own[name]["flicker"] / own[name]["flicker_of_guide"])
+                flickers.append((own[name]["flicker"], own[name]["flicker_of_guide"]))
         everything = [q for values in by_kind.values() for q in values]
         if everything:
             row["quality"] = round(geometric(everything), 4)
             row["quality_by_kind"] = {k: round(geometric(v), 4) for k, v in by_kind.items()}
             row["quality_by_condition"] = {k: round(geometric(v), 4) for k, v in by_condition.items() if v}
-            row["flicker_ratio"] = round(geometric(flickers), 3)
+            # Totals, not a mean of ratios: a drawn scene that stands still would divide by almost nothing.
+            ours, guides = (sum(pair[side] for pair in flickers) for side in (0, 1))
+            row["flicker_ratio"] = round(ours / guides, 3)
             row["flicker_warning"] = row["flicker_ratio"] > FLICKER_WARNING
         if fidelity:
             row["fidelity_psnr"] = round(sum(fidelity) / len(fidelity), 2)

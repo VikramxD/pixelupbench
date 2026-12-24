@@ -1,12 +1,12 @@
 | Model | Type | Quality (lower is better) | Flicker | Frames per second | Peak memory | Cost per minute |
 | --- | --- | --- | --- | --- | --- | --- |
-| SeedVR2 7B | video diffusion | 0.53 | 2.08x (high) | 0.55 | 37.9 GiB | $2.03 |
-| RelayVSR | video diffusion | 0.57 | 1.49x (high) | 22.85 | 16.8 GiB | $0.05 |
-| ReCaVSR | video diffusion | 0.58 | 2.56x (high) | 12.13 | 15.5 GiB | $0.09 |
-| FlashVSR+ Turbo | video diffusion | 0.62 | 3.05x (high) | 4.50 | 13.9 GiB | $0.25 |
-| Kandinsky VSR 2.0 | video diffusion | 0.71 | 2.02x (high) | 1.02 | 24.0 GiB | $1.10 |
-| Real-ESRGAN x4plus | frame by frame | 0.74 | 1.62x (high) | 3.90 | 3.1 GiB | $0.28 |
-| Lanczos resize | no AI | 1.00 | 1.06x | 129.41 | 0.4 GiB | no GPU |
+| SeedVR2 7B | video diffusion | 0.53 | 1.46x (high) | 0.55 | 37.9 GiB | $2.03 |
+| RelayVSR | video diffusion | 0.57 | 1.17x | 22.85 | 16.8 GiB | $0.05 |
+| ReCaVSR | video diffusion | 0.58 | 1.83x (high) | 12.13 | 15.5 GiB | $0.09 |
+| FlashVSR+ Turbo | video diffusion | 0.62 | 2.02x (high) | 4.50 | 13.9 GiB | $0.25 |
+| Kandinsky VSR 2.0 | video diffusion | 0.71 | 1.41x (high) | 1.02 | 24.0 GiB | $1.10 |
+| Real-ESRGAN x4plus | frame by frame | 0.74 | 1.33x (high) | 3.90 | 3.1 GiB | $0.28 |
+| Lanczos resize | no AI | 1.00 | 0.90x | 129.41 | 0.4 GiB | no GPU |
 
 At the larger output size of the AI clips:
 

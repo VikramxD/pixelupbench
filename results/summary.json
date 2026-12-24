@@ -28,7 +28,7 @@
           "clean": 1.0,
           "compressed": 1.0
         },
-        "flicker_ratio": 1.064,
+        "flicker_ratio": 0.899,
         "flicker_warning": false,
         "fidelity_psnr": 44.4
       },
@@ -58,7 +58,7 @@
           "clean": 0.9506,
           "compressed": 0.6999
         },
-        "flicker_ratio": 1.625,
+        "flicker_ratio": 1.328,
         "flicker_warning": true,
         "fidelity_psnr": 33.31
       },
@@ -88,7 +88,7 @@
           "clean": 0.671,
           "compressed": 0.6112
         },
-        "flicker_ratio": 3.054,
+        "flicker_ratio": 2.021,
         "flicker_warning": true,
         "fidelity_psnr": 28.73
       },
@@ -118,7 +118,7 @@
           "clean": 0.8148,
           "compressed": 0.5318
         },
-        "flicker_ratio": 2.559,
+        "flicker_ratio": 1.834,
         "flicker_warning": true,
         "fidelity_psnr": 28.86
       },
@@ -148,8 +148,8 @@
           "clean": 0.6666,
           "compressed": 0.5481
         },
-        "flicker_ratio": 1.49,
-        "flicker_warning": true,
+        "flicker_ratio": 1.17,
+        "flicker_warning": false,
         "fidelity_psnr": 31.28
       },
       "seedvr2-7b": {
@@ -178,7 +178,7 @@
           "clean": 0.5392,
           "compressed": 0.5228
         },
-        "flicker_ratio": 2.08,
+        "flicker_ratio": 1.458,
         "flicker_warning": true,
         "fidelity_psnr": 31.83
       },
@@ -208,7 +208,7 @@
           "clean": 0.9751,
           "compressed": 0.6554
         },
-        "flicker_ratio": 2.022,
+        "flicker_ratio": 1.413,
         "flicker_warning": true,
         "fidelity_psnr": 27.71
       }
