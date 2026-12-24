@@ -12,6 +12,11 @@
         "fps": 129.41,
         "peak_memory_gib": 0.43,
         "low_memory_mode": false,
+        "larger": {
+          "fps": 43.73,
+          "peak_memory_gib": 0.43,
+          "low_memory_mode": false
+        },
         "load_seconds": null
       },
       "realesrgan": {
@@ -20,10 +25,16 @@
         "variant_of": null,
         "status": "ok",
         "fps": 3.9,
-        "peak_memory_gib": 6.81,
+        "peak_memory_gib": 3.06,
         "low_memory_mode": false,
-        "load_seconds": 3.0,
-        "cost_per_minute_usd": 0.285
+        "cost_per_minute_usd": 0.285,
+        "larger": {
+          "fps": 0.89,
+          "peak_memory_gib": 6.81,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 1.257
+        },
+        "load_seconds": 3.0
       },
       "flashvsr-plus": {
         "title": "FlashVSR+ Turbo",
@@ -31,10 +42,16 @@
         "variant_of": null,
         "status": "ok",
         "fps": 4.5,
-        "peak_memory_gib": 19.98,
+        "peak_memory_gib": 13.93,
         "low_memory_mode": false,
-        "load_seconds": 10.2,
-        "cost_per_minute_usd": 0.248
+        "cost_per_minute_usd": 0.248,
+        "larger": {
+          "fps": 2.55,
+          "peak_memory_gib": 19.98,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.437
+        },
+        "load_seconds": 10.2
       },
       "recavsr": {
         "title": "ReCaVSR",
@@ -42,10 +59,16 @@
         "variant_of": null,
         "status": "ok",
         "fps": 12.13,
-        "peak_memory_gib": 18.22,
+        "peak_memory_gib": 15.53,
         "low_memory_mode": false,
-        "load_seconds": 10.3,
-        "cost_per_minute_usd": 0.092
+        "cost_per_minute_usd": 0.092,
+        "larger": {
+          "fps": 6.6,
+          "peak_memory_gib": 18.22,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.169
+        },
+        "load_seconds": 10.3
       },
       "relayvsr": {
         "title": "RelayVSR",
@@ -53,10 +76,16 @@
         "variant_of": null,
         "status": "ok",
         "fps": 22.85,
-        "peak_memory_gib": 24.57,
+        "peak_memory_gib": 16.8,
         "low_memory_mode": false,
-        "load_seconds": 11.9,
-        "cost_per_minute_usd": 0.049
+        "cost_per_minute_usd": 0.049,
+        "larger": {
+          "fps": 5.89,
+          "peak_memory_gib": 24.57,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.189
+        },
+        "load_seconds": 11.9
       },
       "seedvr2-7b": {
         "title": "SeedVR2 7B",
@@ -66,8 +95,14 @@
         "fps": 0.55,
         "peak_memory_gib": 37.87,
         "low_memory_mode": false,
-        "load_seconds": 5.6,
-        "cost_per_minute_usd": 2.03
+        "cost_per_minute_usd": 2.03,
+        "larger": {
+          "fps": 0.29,
+          "peak_memory_gib": 37.63,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 3.852
+        },
+        "load_seconds": 5.6
       },
       "kandinsky-vsr": {
         "title": "Kandinsky VSR 2.0",
@@ -75,10 +110,16 @@
         "variant_of": null,
         "status": "ok",
         "fps": 1.02,
-        "peak_memory_gib": 38.45,
+        "peak_memory_gib": 24.04,
         "low_memory_mode": false,
-        "load_seconds": 74.0,
-        "cost_per_minute_usd": 1.096
+        "cost_per_minute_usd": 1.096,
+        "larger": {
+          "fps": 0.68,
+          "peak_memory_gib": 38.45,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 1.65
+        },
+        "load_seconds": 74.0
       }
     },
     "picks": {}

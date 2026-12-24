@@ -31,6 +31,18 @@ def quality(row: dict, base: dict) -> float:
     return (row["lpips"] / base["lpips"] + row["dists"] / base["dists"]) / 2
 
 
+def running(catalog: Catalog, clips: dict[str, dict], gpu: Optional[str]) -> dict:
+    """Speed, memory and cost over clips of one size."""
+    fps = sum(v["frames"] for v in clips.values()) / sum(v["seconds"] for v in clips.values())
+    found = {
+        "fps": round(fps, 2), "peak_memory_gib": max(v["peak_memory_gib"] for v in clips.values()),
+        "low_memory_mode": any(v["low_memory_mode"] for v in clips.values()),
+    }
+    if gpu:
+        found["cost_per_minute_usd"] = round(catalog.fps * 60 / fps / 3600 * hourly(gpu), 3)
+    return found
+
+
 def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[str, dict]) -> dict:
     """One row per model that was meant to run, whether it worked or not."""
     gpu = catalog.tracks[track].gpu
@@ -52,16 +64,13 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
         if not done:
             row["failure"] = next(iter(failed.values()))
             continue
-        # Speed and cost come from the clips at the size of the track, so that they mean one thing.
-        timed = [v for k, v in done.items() if not catalog.clips[k.rsplit(".", 1)[0]].output] or list(done.values())
-        fps = sum(v["frames"] for v in timed) / sum(v["seconds"] for v in timed)
-        row.update(
-            fps=round(fps, 2), peak_memory_gib=max(v["peak_memory_gib"] for v in done.values()),
-            low_memory_mode=any(v["low_memory_mode"] for v in done.values()),
-            load_seconds=record.get("load_seconds"),
-        )
-        if model.key != "lanczos":
-            row["cost_per_minute_usd"] = round(catalog.fps * 60 / fps / 3600 * hourly(gpu), 3)
+        # Speed, memory and cost depend on the size, so clips with an output size of their own are counted apart.
+        larger = {k: v for k, v in done.items() if catalog.clips[k.rsplit(".", 1)[0]].output}
+        usual = {k: v for k, v in done.items() if k not in larger}
+        row.update(running(catalog, usual or larger, None if model.key == "lanczos" else gpu))
+        if usual and larger:
+            row["larger"] = running(catalog, larger, None if model.key == "lanczos" else gpu)
+        row["load_seconds"] = record.get("load_seconds")
         own, base = scores.get(model.key, {}), scores.get("lanczos", {})
         by_kind: dict[str, list[float]] = {}
         by_condition: dict[str, list[float]] = {c: [] for c in CONDITIONS}
@@ -125,6 +134,16 @@ def markdown(summary: dict) -> str:
         cost = f"${row['cost_per_minute_usd']:.2f}" if "cost_per_minute_usd" in row else "no GPU"
         memory = f"{row['peak_memory_gib']:.1f} GiB" if row["peak_memory_gib"] else "no GPU"
         lines.append(f"| {row['title']} | {row['type']} | {q} | {wobble} | {row['fps']:.2f}{notes} | {memory} | {cost} |")
+    larger = [row for row in order if "larger" in row]
+    if larger:
+        lines += [
+            "", "At the larger output size of the AI clips:", "",
+            "| Model | Frames per second | Peak memory | Cost per minute |", "| --- | --- | --- | --- |",
+        ]
+        for row in larger:
+            big = row["larger"]
+            cost = f"${big['cost_per_minute_usd']:.2f}" if "cost_per_minute_usd" in big else "no GPU"
+            lines.append(f"| {row['title']} | {big['fps']:.2f} | {big['peak_memory_gib']:.1f} GiB | {cost} |")
     return "\n".join(lines)
 
 
