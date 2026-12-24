@@ -1,0 +1,181 @@
+{
+  "model": "kandinsky-vsr",
+  "track": "pilot",
+  "seed": 42,
+  "machine": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA L40S",
+    "gpu_memory_gib": 44.4,
+    "driver": "620.70.10"
+  },
+  "suite": "f90cadbb6debed45bf94da1a8580ce8321ac2482",
+  "clips": {
+    "ai-face.source": {
+      "input": [
+        1280,
+        704
+      ],
+      "output": [
+        2560,
+        1408
+      ],
+      "frames": 121,
+      "seconds": 177.917,
+      "fps": 0.68,
+      "peak_memory_gib": 38.45,
+      "peak_allocated_gib": 33.89,
+      "low_memory_mode": false
+    },
+    "ai-street.source": {
+      "input": [
+        1280,
+        704
+      ],
+      "output": [
+        2560,
+        1408
+      ],
+      "frames": 121,
+      "seconds": 180.167,
+      "fps": 0.672,
+      "peak_memory_gib": 38.45,
+      "peak_allocated_gib": 33.89,
+      "low_memory_mode": false
+    },
+    "ai-animal.source": {
+      "input": [
+        1280,
+        704
+      ],
+      "output": [
+        2560,
+        1408
+      ],
+      "frames": 121,
+      "seconds": 178.823,
+      "fps": 0.677,
+      "peak_memory_gib": 38.45,
+      "peak_allocated_gib": 33.89,
+      "low_memory_mode": false
+    },
+    "ai-stylised.source": {
+      "input": [
+        1280,
+        704
+      ],
+      "output": [
+        2560,
+        1408
+      ],
+      "frames": 121,
+      "seconds": 180.052,
+      "fps": 0.672,
+      "peak_memory_gib": 38.45,
+      "peak_allocated_gib": 33.89,
+      "low_memory_mode": false
+    },
+    "face.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 99.194,
+      "fps": 1.22,
+      "peak_memory_gib": 23.98,
+      "peak_allocated_gib": 22.86,
+      "low_memory_mode": false
+    },
+    "market.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 98.187,
+      "fps": 1.232,
+      "peak_memory_gib": 23.98,
+      "peak_allocated_gib": 22.86,
+      "low_memory_mode": false
+    },
+    "fur.clean": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 98.422,
+      "fps": 1.229,
+      "peak_memory_gib": 23.98,
+      "peak_allocated_gib": 22.86,
+      "low_memory_mode": false
+    },
+    "cartoon.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 98.962,
+      "fps": 1.223,
+      "peak_memory_gib": 23.98,
+      "peak_allocated_gib": 22.86,
+      "low_memory_mode": false
+    },
+    "text.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 101.739,
+      "fps": 1.189,
+      "peak_memory_gib": 23.98,
+      "peak_allocated_gib": 22.86,
+      "low_memory_mode": false
+    },
+    "old-film.source": {
+      "input": [
+        652,
+        366
+      ],
+      "output": [
+        1920,
+        1078
+      ],
+      "frames": 121,
+      "seconds": 217.571,
+      "fps": 0.556,
+      "peak_memory_gib": 24.04,
+      "peak_allocated_gib": 22.87,
+      "low_memory_mode": false
+    }
+  },
+  "load_seconds": 74.0,
+  "warmup_seconds_by_clip": {
+    "ai-face.source": 306.4,
+    "face.compressed": 115.9,
+    "old-film.source": 234.3
+  }
+}

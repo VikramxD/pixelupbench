@@ -1,0 +1,86 @@
+{
+  "pilot": {
+    "track": "pilot",
+    "gpu": "L40S",
+    "usd_per_hour": 2.785,
+    "models": {
+      "lanczos": {
+        "title": "Lanczos resize",
+        "type": "no AI",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 129.41,
+        "peak_memory_gib": 0.43,
+        "low_memory_mode": false,
+        "load_seconds": null
+      },
+      "realesrgan": {
+        "title": "Real-ESRGAN x4plus",
+        "type": "frame by frame",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 3.9,
+        "peak_memory_gib": 6.81,
+        "low_memory_mode": false,
+        "load_seconds": 3.0,
+        "cost_per_minute_usd": 0.285
+      },
+      "flashvsr-plus": {
+        "title": "FlashVSR+ Turbo",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 4.5,
+        "peak_memory_gib": 19.98,
+        "low_memory_mode": false,
+        "load_seconds": 10.2,
+        "cost_per_minute_usd": 0.248
+      },
+      "recavsr": {
+        "title": "ReCaVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 12.13,
+        "peak_memory_gib": 18.22,
+        "low_memory_mode": false,
+        "load_seconds": 10.3,
+        "cost_per_minute_usd": 0.092
+      },
+      "relayvsr": {
+        "title": "RelayVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 22.85,
+        "peak_memory_gib": 24.57,
+        "low_memory_mode": false,
+        "load_seconds": 11.9,
+        "cost_per_minute_usd": 0.049
+      },
+      "seedvr2-7b": {
+        "title": "SeedVR2 7B",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 0.55,
+        "peak_memory_gib": 37.87,
+        "low_memory_mode": false,
+        "load_seconds": 5.6,
+        "cost_per_minute_usd": 2.03
+      },
+      "kandinsky-vsr": {
+        "title": "Kandinsky VSR 2.0",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 1.02,
+        "peak_memory_gib": 38.45,
+        "low_memory_mode": false,
+        "load_seconds": 74.0,
+        "cost_per_minute_usd": 1.096
+      }
+    },
+    "picks": {}
+  }
+}
