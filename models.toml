@@ -3,7 +3,10 @@
 
 [suite]
 repo = "https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper"
-commit = "f90cadbb6debed45bf94da1a8580ce8321ac2482"
+commit = "c00de81c502ba9407cf79cbd9f5e81444eeee53c"
+# The first runs used this commit. The one above changes only SeedVR2 at 1080p and below, which ran out
+# of memory and was measured again. Results of the older commit for everything else are kept.
+same_results = ["f90cadbb6debed45bf94da1a8580ce8321ac2482"]
 
 [tracks.pilot]
 title = "Pilot: the seven entries that people vote on"

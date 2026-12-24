@@ -116,8 +116,10 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
     names = input_names(catalog, track)
     record = {"model": model.key, "track": track, "seed": SEED, "machine": machine(), "suite": catalog.suite["commit"],
               "clips": {}}
-    if previous and previous.get("suite") == record["suite"]:
-        record = {**previous, "clips": {k: v for k, v in previous["clips"].items() if k in names and k not in redo and "failure" not in v}}
+    if previous and previous.get("suite") in (record["suite"], *catalog.suite.get("same_results", ())):
+        record = {**previous, "suite": record["suite"], "clips": {
+            k: {"suite": previous["suite"], **v} for k, v in previous["clips"].items() if k in names and k not in redo and "failure" not in v
+        }}
         record.pop("failure", None)
         names = [name for name in names if name not in record["clips"]]
         if not names:

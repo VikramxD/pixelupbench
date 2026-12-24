@@ -178,10 +178,13 @@ def test_a_run_goes_on_where_it_was_cut_off(data, tmp_path):
     known, model = small_catalog(), CATALOG.models["relayvsr"]
     half = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["compressed"]))
     whole = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["clean"]), previous=half)
-    assert whole["clips"]["text.clean"] == half["clips"]["text.clean"] and "fps" in whole["clips"]["text.compressed"]
+    assert whole["clips"]["text.clean"]["seconds"] == half["clips"]["text.clean"]["seconds"] and "fps" in whole["clips"]["text.compressed"]
     again = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous=whole, redo=["text.clean"])
-    assert again["clips"]["text.compressed"] == whole["clips"]["text.compressed"]
+    assert again["clips"]["text.compressed"]["seconds"] == whole["clips"]["text.compressed"]["seconds"]
     assert again["clips"]["text.clean"]["seconds"] != whole["clips"]["text.clean"]["seconds"]
+    older = {**half, "suite": CATALOG.suite["same_results"][0]}
+    assert runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous=older)["clips"]["text.clean"][
+        "suite"] == older["suite"]
     other = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous={**half, "suite": "older"})
     assert other["clips"]["text.clean"]["seconds"] != half["clips"]["text.clean"]["seconds"]
 
