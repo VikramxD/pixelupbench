@@ -26,7 +26,9 @@ modal run modal_bench.py::bench --track pilot    # run the seven entries and sco
 modal run modal_bench.py::spent                  # estimated spending so far
 ```
 
-**Spending limit:** `$20` over all commands together, unless you pass another `--limit`. A container starts only if its longest possible run fits in what is left. Building the images is not counted.
+**Spending limit:** `$20` over all commands together, unless you pass another `--limit`. A container starts only if its longest possible run fits in what is left. Building the images, storage and the deployed voting page are not counted.
+
+**Voting page:** `modal run modal_bench.py::voting` prepares it, and `python -m pixelupbench.vote build/vote` opens it on your computer. To let others vote, deploy [vote_app.py](vote_app.py).
 
 Results land in `results/`: raw numbers per model, scores per clip, and the tables. To test some models only, add `--models recavsr,relayvsr`.
 

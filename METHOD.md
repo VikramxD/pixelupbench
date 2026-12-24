@@ -6,7 +6,9 @@ This is the plan for the 2026 edition. The pilot comes first. Its clips and sett
 
 ## Votes decide the ranking
 
-Voters watch two results of the same clip side by side, in sync and without names, next to the input. They pick the one they would keep, or call a tie. Automatic scores support the ranking but don't decide it: [a 2026 study](https://arxiv.org/abs/2605.25940) of diffusion upscalers found that none of them can replace viewers.
+Voters watch two results of the same clip side by side, in sync and without names, and can switch both to the input. They pick the one they would keep, or call a tie. Automatic scores support the ranking but don't decide it: [a 2026 study](https://arxiv.org/abs/2605.25940) of diffusion upscalers found that none of them can replace viewers.
+
+Each voter gets every pair of entries once, on clips and sides chosen at random. Two comparisons come back with the sides swapped, and in one the worse video is obvious. These checks show who was guessing. A vote is possible only after the clip has played to the end.
 
 The pilot's votes test the voting page and measure how long a vote takes. They are too few for a ranking, and none will be published from them.
 

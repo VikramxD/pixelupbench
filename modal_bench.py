@@ -3,6 +3,7 @@
     modal run modal_bench.py::sheets                 # stills of the source films, to choose the clips
     modal run modal_bench.py::prepare                # AI clips, test clips and model weights
     modal run modal_bench.py::bench --track pilot    # run the models, score them, fetch the results
+    modal run modal_bench.py::voting                 # prepare the blind voting page
     modal run modal_bench.py::spent                  # estimated spending so far
 
 The limit counts every container this file starts, GPU, CPU and memory, over all commands.
@@ -295,6 +296,27 @@ def make_clips() -> dict:
 
 
 @app.function(image=cpu_image, **CPU_BOX)
+def make_voting(track: str) -> tuple[str, dict]:
+    import secrets
+
+    from pixelupbench import runner, vote
+
+    data.reload()
+    folder = DATA / "vote"
+    folder.mkdir(exist_ok=True)
+    if any(folder.glob("votes/*/*.json")):
+        raise RuntimeError("there are votes already, and new files would change what they were about")
+    # One input per clip, so that a clip counts once.
+    clips = {name.rsplit(".", 1)[0]: name for name in reversed(runner.input_names(CATALOG, track))}
+    manifest = vote.build(clips, [m.key for m in CATALOG.runs(track)], DATA, DATA / "output" / track, folder)
+    key = folder / "key"
+    if not key.exists():
+        key.write_text(secrets.token_urlsafe(12))
+    data.commit()
+    return key.read_text(), manifest
+
+
+@app.function(image=cpu_image, **CPU_BOX)
 def fetch_weights(models: list[str]) -> None:
     from videoserve import registry
 
@@ -369,6 +391,16 @@ def bench(track: str = "pilot", limit: float = 20.0, models: str = "all", minute
     _download("raw", HERE / "results")
     report.collect(CATALOG, HERE / "results")
     print((HERE / "results" / f"{track}.md").read_text())
+
+
+@app.local_entrypoint()
+def voting(track: str = "pilot", limit: float = 20.0):
+    """Prepare the voting page: here with `python -m pixelupbench.vote build/vote`, or on Modal with vote_app.py."""
+    key, manifest = _paid(make_voting, "voting page", limit, CPU_BOX, 60, track)
+    _download("vote", HERE / "build")
+    for clip, entries in manifest.items():
+        print(f"{clip}: {len(entries)} entries")
+    print(f"key for the page on Modal: {key}")
 
 
 @app.local_entrypoint()

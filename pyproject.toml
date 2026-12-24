@@ -22,6 +22,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["pixelupbench"]
 
+[tool.setuptools.package-data]
+pixelupbench = ["vote.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
