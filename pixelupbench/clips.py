@@ -85,15 +85,17 @@ def contact_sheet(
 
 def cut(source: str, clip: Clip, catalog: Catalog, target: Path) -> None:
     """Take the chosen seconds, crop to 16:9 and bring them to a fixed size and frame rate."""
+    chain = [f"fps={catalog.fps}"]
+    if clip.film.get("interlaced"):
+        chain.insert(0, "bwdif=mode=send_frame:deint=all")
     if clip.truth:
-        scale = f"{CROP_16_9},scale={REFERENCE_SIZE[0]}:{REFERENCE_SIZE[1]}"
-    else:  # keep the real pixels: no resize beyond an even crop
-        scale = CROP_16_9
+        chain += [CROP_16_9, f"scale={REFERENCE_SIZE[0]}:{REFERENCE_SIZE[1]}:flags=lanczos"]
+    else:  # keep the real pixels: only an even crop, and square pixels if the source has others
+        chain += ["scale='if(gt(sar,0),round(iw*sar/2)*2,iw)':ih:flags=lanczos", "setsar=1", CROP_16_9]
     target.parent.mkdir(parents=True, exist_ok=True)
-    chain = f"fps={catalog.fps},{scale}:flags=lanczos" if clip.truth else f"fps={catalog.fps},{scale}"
     video.ffmpeg([
         "-ss", clip.start, "-i", source, "-map", "0:v:0", "-an", "-frames:v", catalog.frames,
-        "-vf", f"{chain},{video.TO_YUV},setsar=1,format=yuv444p", *video.LOSSLESS, target,
+        "-vf", ",".join([*chain, video.TO_YUV, "setsar=1", "format=yuv444p"]), *video.LOSSLESS, target,
     ])
 
 

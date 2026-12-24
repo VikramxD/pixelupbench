@@ -175,10 +175,11 @@ def _run(model: str, track: str) -> dict:
         target.write_text(json.dumps(record, indent=2))
         data.commit()  # a run that is cut off keeps the clips it finished
 
+    previous = json.loads(target.read_text()) if target.exists() else None
     try:
-        record = runner.run(CATALOG.models[model], track, CATALOG, DATA, WEIGHTS, on_result=save)
+        record = runner.run(CATALOG.models[model], track, CATALOG, DATA, WEIGHTS, on_result=save, previous=previous)
     except Exception as error:
-        record = {"model": model, "track": track, "clips": {}, "failure": runner.describe(error)}
+        record = {"clips": {}, **(previous or {}), "model": model, "track": track, "failure": runner.describe(error)}
     save(record)
     return record
 

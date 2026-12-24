@@ -2,9 +2,9 @@
 #
 # Do not train on any of these films, not only on the seconds used here.
 #
-# `frozen` stays false until the start times have been checked by eye. The runner refuses
-# to run a model before that, and nothing here may change once the first result exists.
-frozen = false
+# `frozen` was set once every clip had been checked by eye, before any model ran on them.
+# Nothing here may change once the first result exists.
+frozen = true
 frames = 121
 fps = 24
 
@@ -39,6 +39,7 @@ licence_url = "https://opencontent.netflix.com/"
 [films.market-street]
 title = "A Trip Down Market Street (1906)"
 archive = "TripDownMarketStreetrBeforeTheFire"
+interlaced = true  # a DV transfer with non-square pixels
 licence = "Public domain in the United States"
 credit = "Miles Brothers"
 licence_url = "https://archive.org/details/TripDownMarketStreetrBeforeTheFire"

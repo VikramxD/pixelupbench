@@ -163,8 +163,26 @@ def test_runner_records_results_and_failures(data, tmp_path):
     assert "failure" in record["clips"]["text.compressed"] and "fps" in record["clips"]["text.clean"]
 
 
-def test_unfrozen_clips_block_real_runs(data, tmp_path):
+def test_a_run_goes_on_where_it_was_cut_off(data, tmp_path):
+    known, model = small_catalog(), CATALOG.models["relayvsr"]
+    half = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["compressed"]))
+    whole = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["clean"]), previous=half)
+    assert whole["clips"]["text.clean"] == half["clips"]["text.clean"] and "fps" in whole["clips"]["text.compressed"]
+    other = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous={**half, "suite": "older"})
+    assert other["clips"]["text.clean"]["seconds"] != half["clips"]["text.clean"]["seconds"]
 
+
+def test_old_film_gets_square_pixels(tmp_path):
+    frames = (np.full((480, 720, 3), 90 + n % 8, np.uint8) for n in range(170))
+    video.write(tmp_path / "film.mp4", frames, 30, ["-vf", "setsar=10/11", "-c:v", "libx264", "-qp", "0"])
+    clip = dataclasses.replace(CATALOG.clips["old-film"], start=0.0)
+    assert clip.film["interlaced"]
+    clips.cut(str(tmp_path / "film.mp4"), clip, CATALOG, tmp_path / "cut.mp4")
+    made = video.probe(tmp_path / "cut.mp4")
+    assert (made["width"], made["frames"]) == (654, 121) and abs(made["width"] / made["height"] - 16 / 9) < 0.02
+
+
+def test_unfrozen_clips_block_real_runs(data, tmp_path):
     with pytest.raises(RuntimeError, match="not frozen"):
         runner.run(CATALOG.models["lanczos"], "pilot", dataclasses.replace(CATALOG, frozen=False), data, tmp_path)
 

@@ -96,8 +96,12 @@ def _frame_model():
     return FrameModel
 
 
-def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *, engine=None, on_result=None) -> dict:
-    """One untimed warm-up on the first clip, then every clip once with the clock running."""
+def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *, engine=None, on_result=None,
+        previous: dict | None = None) -> dict:
+    """One untimed warm-up on the first clip, then every clip once with the clock running.
+
+    Clips that already worked in a `previous` record of the same code are kept, so that a run that was cut off can go on.
+    """
     if not catalog.frozen and engine is None:
         raise RuntimeError("clips.toml is not frozen: check the clips first, then set frozen = true")
     register(model)
@@ -108,6 +112,12 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
     names = input_names(catalog, track)
     record = {"model": model.key, "track": track, "seed": SEED, "machine": machine(), "suite": catalog.suite["commit"],
               "clips": {}}
+    if previous and previous.get("suite") == record["suite"]:
+        record = {**previous, "clips": {k: v for k, v in previous["clips"].items() if k in names and "failure" not in v}}
+        record.pop("failure", None)
+        names = [name for name in names if name not in record["clips"]]
+        if not names:
+            return record
     out = data / "output" / track / model.key
     out.mkdir(parents=True, exist_ok=True)
     try:
@@ -183,5 +193,6 @@ def machine() -> dict:
 
 
 def describe(error: Exception) -> dict:
+    traceback.print_exception(error)  # the whole story goes to the log, one line of it into the record
     last = traceback.extract_tb(error.__traceback__)[-1]
     return {"type": type(error).__name__, "message": str(error)[:600], "where": f"{Path(last.filename).name}:{last.lineno}"}

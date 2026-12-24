@@ -20,7 +20,7 @@ Ten clips of 121 frames at 24 frames per second:
 | --- | --- | --- |
 | Four AI videos, made with Wan2.2-TI2V-5B | 1280x704 | 2560x1408 |
 | Two of people, two animated, one of text, each with a known original | 480x270 | 1920x1080 |
-| One film from 1906 | as it is | 1080p |
+| One film from 1906, deinterlaced and with square pixels | 654x366 | 1080p |
 
 The small versions are plain downscales of a 1080p original. All but one are then encoded with low-quality H.264 (x264, CRF 32), as clips from the web often are.
 
