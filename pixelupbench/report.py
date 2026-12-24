@@ -52,7 +52,9 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
         if not done:
             row["failure"] = next(iter(failed.values()))
             continue
-        fps = sum(v["frames"] for v in done.values()) / sum(v["seconds"] for v in done.values())
+        # Speed and cost come from the clips at the size of the track, so that they mean one thing.
+        timed = [v for k, v in done.items() if not catalog.clips[k.rsplit(".", 1)[0]].output] or list(done.values())
+        fps = sum(v["frames"] for v in timed) / sum(v["seconds"] for v in timed)
         row.update(
             fps=round(fps, 2), peak_memory_gib=max(v["peak_memory_gib"] for v in done.values()),
             low_memory_mode=any(v["low_memory_mode"] for v in done.values()),

@@ -20,9 +20,7 @@ def input_names(catalog: Catalog, track: str) -> list[str]:
     clips = catalog.track_clips(track)
     if track == "4k":
         return [f"{clip.key}.large" for clip in clips]
-    names = [name for clip in clips for name in clip.inputs]
-    # The small-GPU runs are about speed, memory and failures: one input per clip is enough.
-    return names if track == "1080p" else [n for n in names if not n.endswith(".compressed")]
+    return [name for clip in clips for name in clip.inputs]
 
 
 def fit(size: tuple[int, int], box: tuple[int, int]) -> tuple[int, int]:
@@ -137,7 +135,7 @@ def _one(engine, model: Model, track: str, catalog: Catalog, data: Path, name: s
     source = data / "input" / f"{name}.mp4"
     info = video.probe(source)
     size, count = (info["width"], info["height"]), info["frames"]
-    dst = fit(size, catalog.tracks[track].output)
+    dst = fit(size, catalog.clips[name.rsplit(".", 1)[0]].output or catalog.tracks[track].output)
     limit = _pixel_limit(model.key)
     if limit and dst[0] * dst[1] > limit:
         raise ValueError(f"the suite does not offer {dst[0]}x{dst[1]} for this model (limit {limit / 1e6:.1f} megapixels)")

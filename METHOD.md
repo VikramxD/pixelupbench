@@ -1,69 +1,47 @@
 # Method
 
-Written before any model was run. Once the first result exists, the clips, settings, measures and rules below do not change for that edition. The commit history shows it.
+This is the plan for the 2026 edition. The pilot comes first. Its clips and settings are locked before any model runs, by setting `frozen = true` in [clips.toml](clips.toml), and the runner refuses to start before that. The full edition's plan will be registered publicly before its first vote.
 
-**Who made this:** the author of PixelUpBench also makes the [Video Upscaling Suite](https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper), a free ComfyUI node pack built on these models. The suite's own code runs the models here. No model's authors were involved, and none paid.
+**Who makes this:** the author of PixelUpBench also makes the [Video Upscaling Suite](https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper), a free ComfyUI node pack built on these models, and may train an upscaler of their own. The suite's code runs the models here. No model's authors are involved.
 
-## Clips
+## Votes decide the ranking
 
-Each clip is 97 frames at 24 frames per second, except the two AI clips, which are 81 frames at 16. The list, with sources and licences, is in [clips.toml](clips.toml).
+Voters watch two results of the same clip side by side, in sync and without names, next to the input. They pick the one they would keep, or call a tie. Automatic scores support the ranking but don't decide it: [a 2026 study](https://arxiv.org/abs/2605.25940) of diffusion upscalers found that none of them can replace viewers.
 
-- **Seven clips with a known original.** The original is brought to 1920x1080. Models get two small versions of it, both 480x270: `clean`, a plain downscale, and `compressed`, the same after a low-quality H.264 encode (x264, CRF 32).
-- **Three clips that really are low quality:** a film from 1906 and two clips from an AI video model. There is no original, so no winner is named for them. The videos are there to be looked at.
+The pilot's votes test the voting page and measure how long a vote takes. They are too few for a ranking, and none will be published from them.
 
-Start times are chosen from stills of the source films, before any model runs. `frozen = true` in clips.toml marks that point, and the runner refuses to start before it. SHA-256 sums of every clip are published with the results.
+## The pilot
 
-## Models
+Ten clips of 121 frames at 24 frames per second:
 
-[models.toml](models.toml) lists them, and what was left out and why. Every model:
+| Clips | Input | Output |
+| --- | --- | --- |
+| Four AI videos, made with Wan2.2-TI2V-5B | 1280x704 | 2560x1408 |
+| Two of people, two animated, one of text, each with a known original | 480x270 | 1920x1080 |
+| One film from 1906 | as it is | 1080p |
 
-- gets the same files, the same output size, and seed 42;
-- runs with the settings the suite ships with, never tuned per clip;
-- runs on the same type of GPU as the others in its table;
-- has a row in the results, also when it fails. The row then says why.
+The small versions are plain downscales of a 1080p original. All but one are then encoded with low-quality H.264 (x264, CRF 32), as clips from the web often are.
 
-Plain Lanczos resizing is the baseline.
-
-## Runs
-
-| Table | GPU | Output | Clips |
-| --- | --- | --- | --- |
-| 1080p | L40S, 48 GB | 1920x1080 | all |
-| 4K | L40S, 48 GB | 3840x2160 from 960x540 | two, for speed and memory only |
-| Small GPU | L4, 24 GB | 1920x1080 | three |
-
-There is no 4K quality score: the sources are not sharp enough at 4K to serve as the truth.
+Every model gets the same files, seed 42, an L40S GPU, and the settings that the suite ships with. Nothing is tuned per clip. A model that fails gets a row that says why.
 
 ## What is measured
 
-**Quality** compares a result with the original, using LPIPS (AlexNet) and DISTS on every second frame. Each is divided by the value that Lanczos gets on the same clip, and the two are averaged. 1.00 is as far from the original as plain resizing, and lower is better. Clips are combined with the geometric mean.
+- **Speed:** output frames per second on the 1080p clips, including decoding and encoding, after one untimed warm-up clip. Each clip is timed once. Loading the model is reported separately.
+- **Memory:** the highest use of the whole GPU, read from the driver every 50 ms.
+- **Cost per minute:** for one minute of 24 fps video at Modal's list price for the GPU, 6 CPU cores and 64 GB of memory, without start-up.
+- **Closeness to the original:** LPIPS and DISTS on every second frame. Each is divided by the value that Lanczos gets on the same clip, and the two are averaged. 1.00 is as far from the original as plain resizing, and lower is better.
+- **Flicker:** how much a point followed along the motion changes from frame to frame, divided by the same change in the original. Above 1.25 gets a warning. Less than 1 can mean blur.
 
-These two were chosen because of [a 2026 study with 32 viewers](https://arxiv.org/abs/2605.25940) of diffusion-based video upscalers. Scores of this kind followed the viewers best when versions of the same clip were compared. PSNR and SSIM, and every tested score that needs no original, followed them less well.
+PSNR, SSIM and MUSIQ are in the raw data only.
 
-**Flicker** follows points along the motion of the original (RAFT optical flow) and measures how much they change from one frame to the next, divided by the same change in the original. 1.00 is as steady as the original, more is flicker, and less can mean blur. Above 1.25 gets a warning.
-
-**Speed** is output frames per second for a whole clip, including decoding and encoding, after one untimed warm-up clip. Loading the model is reported separately. Each clip is timed once.
-
-**Memory** is the highest use of the whole GPU, read from the driver every 50 ms. Some models keep more in memory when there is more, so the small-GPU table says what they can live with. If the suite had to fall back to its low-memory mode, the row says so.
-
-**Cost per minute** is for one minute of 24 fps video at Modal's list price for the GPU, 6 CPU cores and 64 GB of memory, without start-up.
-
-**Also published, but not used for ranking:** PSNR, SSIM, MUSIQ for the clips without an original, and fidelity, which shrinks the result back and compares it with the input.
-
-## Naming a winner
-
-- Winners are named per kind of clip, not overall.
-- Only a model that finished every clip can win.
-- Everything within 5% of the best is a tie, and is listed as one.
+Planned for the full edition, not built yet: whether text still reads correctly, whether faces are still the same person, how much fine detail is invented, and drift over 30 seconds.
 
 ## What this can't tell you
 
-- **Scores are not viewers.** The same study concluded that no score can replace people looking at the video. Watch the clips before you choose.
-- **The scores are not neutral.** Several models were trained to do well on LPIPS or DISTS. The ReCaVSR paper, for example, lists LPIPS as a training loss. That can flatter them.
-- **There are few clips**, one or two for each kind. A win here is a hint, not a law.
+- **The pilot is small.** Ten clips show what works and what breaks, not which model is best.
+- **Automatic scores are not neutral.** The ReCaVSR paper, for example, lists LPIPS as a training loss, which can flatter it.
 - **The films are well known.** Models may have seen them in training, and nobody outside can check that.
-- **The settings are the suite's.** A model's authors may get more out of it with their own.
-- **Clips are four seconds long,** so slow drift in long videos does not show.
+- **The settings are the suite's.** A model's authors may get more out of it.
 
 ## Adding a model
 

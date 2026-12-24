@@ -1,5 +1,6 @@
 """Everything that can be checked without a GPU, without downloads and without Modal."""
 
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -13,11 +14,12 @@ torch = pytest.importorskip("torch")
 from pixelupbench import score  # noqa: E402
 
 CATALOG = catalog.load()
+TEXT = dataclasses.replace(CATALOG.clips["text"], conditions=catalog.CONDITIONS)
 
 
 def test_catalog_is_consistent():
-    assert CATALOG.models["lanczos"].tracks == ("1080p", "4k", "small")
-    assert set(CATALOG.tracks) == {"1080p", "4k", "small"}
+    assert CATALOG.models["lanczos"].tracks == ("pilot", "4k", "small")
+    assert set(CATALOG.tracks) == {"pilot", "4k", "small"}
     for clip in CATALOG.clips.values():
         assert clip.licence and clip.credit, clip.key
         assert clip.film or clip.generator, clip.key
@@ -29,6 +31,14 @@ def test_sizes_fit_the_output():
     assert runner.fit((480, 270), (1920, 1080)) == (1920, 1080)
     assert runner.fit((960, 540), (3840, 2160)) == (3840, 2160)
     assert runner.fit((654, 366), (1920, 1080)) == (1920, 1074)
+
+
+def test_pilot_is_what_the_design_says():
+    clips_, runs = CATALOG.track_clips("pilot"), CATALOG.runs("pilot")
+    assert len(clips_) == 10 and len(runs) == 7
+    assert sum(c.kind == "AI video" for c in clips_) == 4
+    assert len(runner.input_names(CATALOG, "pilot")) == 10
+    assert runner.fit((1280, 704), CATALOG.clips["ai-face"].output) == (2560, 1408)
 
 
 @pytest.fixture(scope="module")
@@ -73,18 +83,17 @@ def place(data: Path, track: str, model: str, name: str, frames) -> None:
 
 def test_scores_order_known_results(data):
     """The original must beat a resize, and a resize must beat a noisy resize. Noise must show as flicker."""
-    import dataclasses
 
-    known = dataclasses.replace(CATALOG, clips={"text": CATALOG.clips["text"]}, tracks={
-        "1080p": dataclasses.replace(CATALOG.tracks["1080p"], clips=("text",))})
+    known = dataclasses.replace(CATALOG, clips={"text": TEXT}, tracks={
+        "pilot": dataclasses.replace(CATALOG.tracks["pilot"], clips=("text",))})
     name = "text.clean"
     video.ffmpeg(["-i", data / "input" / f"{name}.mp4", "-vf", "scale=1920:1080:flags=lanczos", *video.LOSSLESS,
                   str(_folder(data, "lanczos") / f"{name}.mp4")])
-    resized = list(video.read(data / "output/1080p/lanczos" / f"{name}.mp4"))
+    resized = list(video.read(data / "output/pilot/lanczos" / f"{name}.mp4"))
     rng = np.random.default_rng(0)
-    place(data, "1080p", "noisy", name, [np.clip(f + rng.normal(0, 12, f.shape), 0, 255).astype(np.uint8) for f in resized])
-    place(data, "1080p", "perfect", name, video.read(data / "reference" / "text.mp4"))
-    rows = {m: r[name] for m, r in score.score_track("1080p", known, data, FAKE, no_motion, "cpu").items()}
+    place(data, "pilot", "noisy", name, [np.clip(f + rng.normal(0, 12, f.shape), 0, 255).astype(np.uint8) for f in resized])
+    place(data, "pilot", "perfect", name, video.read(data / "reference" / "text.mp4"))
+    rows = {m: r[name] for m, r in score.score_track("pilot", known, data, FAKE, no_motion, "cpu").items()}
     assert rows["perfect"]["lpips"] < rows["lanczos"]["lpips"] < rows["noisy"]["lpips"]
     assert rows["perfect"]["psnr"] > 45 > rows["lanczos"]["psnr"]
     assert rows["perfect"]["ssim"] > 0.99
@@ -94,7 +103,7 @@ def test_scores_order_known_results(data):
 
 
 def _folder(data, model):
-    folder = data / "output" / "1080p" / model
+    folder = data / "output" / "pilot" / model
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 
@@ -140,27 +149,24 @@ class FakeEngine:
 
 
 def small_catalog():
-    import dataclasses
-
-    return dataclasses.replace(CATALOG, clips={"text": CATALOG.clips["text"]}, tracks={
-        "1080p": dataclasses.replace(CATALOG.tracks["1080p"], clips=("text",))})
+    return dataclasses.replace(CATALOG, clips={"text": TEXT}, tracks={
+        "pilot": dataclasses.replace(CATALOG.tracks["pilot"], clips=("text",))})
 
 
 def test_runner_records_results_and_failures(data, tmp_path):
     known, model = small_catalog(), CATALOG.models["relayvsr"]
-    record = runner.run(model, "1080p", known, data, tmp_path, engine=FakeEngine())
+    record = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine())
     assert [r["output"] for r in record["clips"].values()] == [[1920, 1080]] * 2
-    record = runner.run(model, "1080p", known, data, tmp_path, engine=FakeEngine(["relayvsr"]))
+    record = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["relayvsr"]))
     assert record["failure"]["message"] == "weights are missing"
-    record = runner.run(model, "1080p", known, data, tmp_path, engine=FakeEngine(["compressed"]))
+    record = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["compressed"]))
     assert "failure" in record["clips"]["text.compressed"] and "fps" in record["clips"]["text.clean"]
 
 
 def test_unfrozen_clips_block_real_runs(data, tmp_path):
-    import dataclasses
 
     with pytest.raises(RuntimeError, match="not frozen"):
-        runner.run(CATALOG.models["lanczos"], "1080p", dataclasses.replace(CATALOG, frozen=False), data, tmp_path)
+        runner.run(CATALOG.models["lanczos"], "pilot", dataclasses.replace(CATALOG, frozen=False), data, tmp_path)
 
 
 def row(lpips, dists, flicker=1.0):
@@ -184,7 +190,7 @@ def test_summary_rules():
         "lanczos": both(row(0.4, 0.2)), "relayvsr": both(row(0.2, 0.1)), "recavsr": both(row(0.206, 0.103, 1.5)),
         "seedvr2-3b": both(row(0.3, 0.15)), "seedvr2-7b": {"text.clean": row(0.01, 0.01)},
     }
-    summary = report.summarise(known, "1080p", raw, scores)
+    summary = report.summarise(known, "pilot", raw, scores)
     rows = summary["models"]
     assert rows["lanczos"]["quality"] == 1 and rows["relayvsr"]["quality"] == 0.5
     assert rows["recavsr"]["flicker_warning"] and not rows["relayvsr"]["flicker_warning"]
@@ -198,11 +204,11 @@ def test_summary_rules():
 
 
 def test_collect_writes_files(tmp_path):
-    raw = tmp_path / "raw" / "1080p"
+    raw = tmp_path / "raw" / "pilot"
     raw.mkdir(parents=True)
     (raw / "lanczos.json").write_text(json.dumps({"clips": {"text.clean": result(1)}}))
-    assert set(report.collect(CATALOG, tmp_path)) == {"1080p"}
-    assert (tmp_path / "summary.json").exists() and (tmp_path / "1080p.md").exists()
+    assert set(report.collect(CATALOG, tmp_path)) == {"pilot"}
+    assert (tmp_path / "summary.json").exists() and (tmp_path / "pilot.md").exists()
 
 
 def test_against_the_real_suite(data, tmp_path):
@@ -214,7 +220,7 @@ def test_against_the_real_suite(data, tmp_path):
     runner.register(CATALOG.models["compact"], weights_only=True)
     assert "compact" in MODELS
     assert all(m.key in MODELS or m.weights for m in CATALOG.models.values())
-    record = runner.run(CATALOG.models["lanczos"], "1080p", small_catalog(), data, tmp_path, engine=Engine(tmp_path))
+    record = runner.run(CATALOG.models["lanczos"], "pilot", small_catalog(), data, tmp_path, engine=Engine(tmp_path))
     assert "failure" not in record and all("failure" not in r for r in record["clips"].values()), record
 
 

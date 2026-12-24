@@ -2,7 +2,7 @@
 
     modal run modal_bench.py::sheets                 # stills of the source films, to choose the clips
     modal run modal_bench.py::prepare                # AI clips, test clips and model weights
-    modal run modal_bench.py::bench --track 1080p    # run the models, score them, fetch the results
+    modal run modal_bench.py::bench --track pilot    # run the models, score them, fetch the results
     modal run modal_bench.py::spent                  # estimated spending so far
 
 The limit counts every container this file starts, GPU, CPU and memory, over all commands.
@@ -258,22 +258,25 @@ def generate() -> None:
     """AI video clips, made with an open model so that they can be published."""
     import numpy as np
     import torch
-    from diffusers import WanPipeline
+    from diffusers import AutoencoderKLWan, WanPipeline
 
     from pixelupbench import video
 
+    name = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+    vae = AutoencoderKLWan.from_pretrained(name, subfolder="vae", torch_dtype=torch.float32, cache_dir=WEIGHTS / "hub")
     pipe = WanPipeline.from_pretrained(
-        "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", torch_dtype=torch.bfloat16, cache_dir=WEIGHTS / "hub"
+        name, vae=vae, torch_dtype=torch.bfloat16, cache_dir=WEIGHTS / "hub"
     ).to("cuda")
     for clip in CATALOG.clips.values():
-        if clip.generator != "wan":
+        target = DATA / "input" / f"{clip.key}.source.mp4"
+        if clip.generator != "wan" or target.exists():
             continue
         frames = pipe(
-            prompt=clip.prompt, height=480, width=832, num_frames=81, num_inference_steps=50, guidance_scale=6.0,
+            prompt=clip.prompt, height=704, width=1280, num_frames=CATALOG.frames, num_inference_steps=50, guidance_scale=5.0,
             generator=torch.Generator("cuda").manual_seed(catalog.SEED),
         ).frames[0]
         frames = (np.asarray(frames) * 255).round().clip(0, 255).astype("uint8")
-        video.write(DATA / "input" / f"{clip.key}.source.mp4", frames[:, 6:474], 16)  # 832x468 is 16:9
+        video.write(target, frames, CATALOG.fps)
         data.commit()
 
 
@@ -326,16 +329,16 @@ def _download(remote: str, folder: Path) -> None:
 
 
 @app.local_entrypoint()
-def sheets(limit: float = 30.0, every: float = 10.0):
+def sheets(limit: float = 20.0, every: float = 10.0):
     print(_paid(make_sheets, "contact sheets", limit, CPU_BOX, 60, every))
     _download("sheets", HERE / "build")
     print("stills are in build/sheets")
 
 
 @app.local_entrypoint()
-def prepare(limit: float = 30.0, models: str = "all"):
-    names = list(CATALOG.models) if models == "all" else models.split(",")
-    _paid(generate, "AI clips", limit, GPU_BOX, 25)
+def prepare(limit: float = 20.0, track: str = "pilot"):
+    names = [model.key for model in CATALOG.runs(track)]
+    _paid(generate, "AI clips", limit, GPU_BOX, 75)
     found = _paid(make_clips, "test clips", limit, CPU_BOX, 60)
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "clips.json").write_text(json.dumps(found, indent=2) + "\n")
@@ -345,7 +348,7 @@ def prepare(limit: float = 30.0, models: str = "all"):
 
 
 @app.local_entrypoint()
-def bench(track: str = "1080p", limit: float = 30.0, models: str = "all", minutes: int = 45, scoring: bool = True):
+def bench(track: str = "pilot", limit: float = 20.0, models: str = "all", minutes: int = 45, scoring: bool = True):
     if not CATALOG.frozen:
         raise SystemExit("clips.toml is not frozen yet: look at the clips, then set frozen = true and commit it")
     chosen = CATALOG.runs(track)
@@ -369,7 +372,7 @@ def bench(track: str = "1080p", limit: float = 30.0, models: str = "all", minute
 
 
 @app.local_entrypoint()
-def videos(track: str = "1080p"):
+def videos(track: str = "pilot"):
     """Fetch the upscaled videos, for looking at and for publishing."""
     _download(f"output/{track}", HERE / "build" / "output")
 

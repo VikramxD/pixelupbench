@@ -1,17 +1,16 @@
 # PixelUpBench
 
-Which open video upscaler should you use for your clip? PixelUpBench runs them on the same clips, under the same rules, and shows quality, flicker, speed, memory and cost side by side. Failures are listed too.
+A blind test of open video upscalers. **Which one do people prefer, does it stay true to the original, and will it run on your GPU?**
 
-> **Status, December 2026:** the clips, models, measures and rules are set out in [METHOD.md](METHOD.md), and the code is tested without a GPU. **No model of this edition has been run yet**, so there are no results here. The start times of the clips still have to be chosen.
+> **Status, December 2026:** the pilot is being set up. No model has been run yet, so there are no results here. [METHOD.md](METHOD.md) says what is planned and what is already fixed.
 
-## What is compared
+The pilot compares six open upscalers with plain resizing on 10 clips, four of them AI video:
 
-- **Video diffusion:** FlashVSR+ Turbo, ReCaVSR, RelayVSR, SeedVR2 (3B and 7B) and Kandinsky VSR 2.0
-- **Frame by frame:** Real-ESRGAN, 4xLSDIRCompactR3 and 4xNomosWebPhoto RealPLKSR
-- **Smaller weights for 24 GB cards:** int8, Q8 and Q4 versions of four of them
-- **Baseline:** plain Lanczos resizing
+- **Video diffusion:** SeedVR2 7B, FlashVSR+ Turbo, ReCaVSR, RelayVSR and Kandinsky VSR 2.0
+- **Frame by frame:** Real-ESRGAN
+- **Baseline:** Lanczos resizing
 
-The clips cover people, nature, fast motion, 3D and 2D animation, text, old film and AI video. All of them may be republished. [Sources and licences](clips.toml)
+All clips may be republished. [Sources and licences](clips.toml)
 
 ## Run it yourself
 
@@ -23,13 +22,13 @@ pip install modal && modal setup
 
 modal run modal_bench.py::sheets                 # stills of the films, for choosing the clips
 modal run modal_bench.py::prepare                # clips and model weights
-modal run modal_bench.py::bench --track 1080p    # then: --track 4k and --track small
+modal run modal_bench.py::bench --track pilot    # run the seven entries and score them
 modal run modal_bench.py::spent                  # estimated spending so far
 ```
 
-**Spending limit:** `$30` over all commands together, unless you pass another `--limit`. A container starts only if its longest possible run fits in what is left. Building the images is not counted.
+**Spending limit:** `$20` over all commands together, unless you pass another `--limit`. A container starts only if its longest possible run fits in what is left. Building the images is not counted.
 
-Results land in `results/`: raw numbers per model, scores per clip, and the tables. To test some models only, add `--models recavsr,seedvr2-3b`.
+Results land in `results/`: raw numbers per model, scores per clip, and the tables. To test some models only, add `--models recavsr,relayvsr`.
 
 ## Check the code without a GPU
 

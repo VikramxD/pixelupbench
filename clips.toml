@@ -1,11 +1,11 @@
-# The test clips. Every model gets exactly these files.
+# The ten clips of the pilot. Every model gets exactly these files.
 #
 # Do not train on any of these films, not only on the seconds used here.
 #
 # `frozen` stays false until the start times have been checked by eye. The runner refuses
 # to run a model before that, and nothing here may change once the first result exists.
 frozen = false
-frames = 97
+frames = 121
 fps = 24
 
 [films.tears-of-steel]
@@ -36,13 +36,6 @@ licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
 
-[films.boat]
-title = "El Fuente: Boat"
-url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Boat_4096x2160_60fps_10bit_420.y4m"
-licence = "CC BY 4.0"
-credit = "Netflix Open Content"
-licence_url = "https://opencontent.netflix.com/"
-
 [films.market-street]
 title = "A Trip Down Market Street (1906)"
 archive = "TripDownMarketStreetrBeforeTheFire"
@@ -50,7 +43,49 @@ licence = "Public domain in the United States"
 credit = "Miles Brothers"
 licence_url = "https://archive.org/details/TripDownMarketStreetrBeforeTheFire"
 
-# --- clips with a known original, so the result can be compared with the truth ---------------
+# --- AI video, made with an open model at its native 1280x704 and upscaled to 2x --------------
+
+[[clip]]
+key = "ai-face"
+kind = "AI video"
+generator = "wan"
+prompt = "Close-up of an elderly fisherman with a grey beard and deep wrinkles, mending a net on a harbour quay, soft morning light, handheld camera, he looks up and smiles"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-street"
+kind = "AI video"
+generator = "wan"
+prompt = "A rainy neon-lit street market at night, people with umbrellas walking past food stalls with hanging signs, reflections on wet asphalt, slow dolly forward"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-animal"
+kind = "AI video"
+generator = "wan"
+prompt = "A red fox trotting through tall frosty grass at sunrise, breath visible in the cold air, detailed fur, tracking shot from the side"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-stylised"
+kind = "AI video"
+generator = "wan"
+prompt = "Anime style, a girl on a bicycle rides down a coastal road in summer, wind in her hair, clean line art, bright flat colours, clouds drifting"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+# --- clips with a known original: 480x270, upscaled to 1080p ------------------------------------
 
 [[clip]]
 key = "face"
@@ -58,6 +93,7 @@ kind = "people"
 film = "tears-of-steel"
 start = 60.0
 truth = true
+conditions = ["compressed"]
 
 [[clip]]
 key = "market"
@@ -65,44 +101,34 @@ kind = "people"
 film = "foodmarket"
 start = 0.0
 truth = true
-
-[[clip]]
-key = "water"
-kind = "nature"
-film = "boat"
-start = 0.0
-truth = true
-
-[[clip]]
-key = "action"
-kind = "fast motion"
-film = "tears-of-steel"
-start = 420.0
-truth = true
+conditions = ["compressed"]
 
 [[clip]]
 key = "fur"
-kind = "3D animation"
+kind = "animation"
 film = "big-buck-bunny"
 start = 90.0
 truth = true
+conditions = ["clean"]
 
 [[clip]]
 key = "cartoon"
-kind = "2D animation"
+kind = "animation"
 film = "sita"
 start = 600.0
 truth = true
+conditions = ["compressed"]
 
 [[clip]]
 key = "text"
 kind = "text"
 generator = "text"
 truth = true
+conditions = ["compressed"]
 licence = "CC0 1.0"
 credit = "Made for PixelUpBench"
 
-# --- clips that are really low quality; there is no original to compare with ------------------
+# --- really old, so there is no original ----------------------------------------------------------
 
 [[clip]]
 key = "old-film"
@@ -110,21 +136,3 @@ kind = "old film"
 film = "market-street"
 start = 120.0
 truth = false
-
-[[clip]]
-key = "ai-person"
-kind = "AI video"
-generator = "wan"
-prompt = "Close-up of an elderly fisherman with a grey beard mending a net on a harbour quay, soft morning light, handheld camera"
-truth = false
-licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Wan2.1-T2V-1.3B"
-
-[[clip]]
-key = "ai-street"
-kind = "AI video"
-generator = "wan"
-prompt = "A rainy neon-lit street market at night, people with umbrellas walking past food stalls with signs, slow dolly forward"
-truth = false
-licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Wan2.1-T2V-1.3B"

@@ -28,11 +28,13 @@ class Clip:
     prompt: Optional[str] = None
     licence: str = ""
     credit: str = ""
+    conditions: tuple[str, ...] = CONDITIONS
+    output: Optional[tuple[int, int]] = None  # instead of the size of the track
 
     @property
     def inputs(self) -> list[str]:
         """Names of the low-resolution files that models are given."""
-        return [f"{self.key}.{c}" for c in CONDITIONS] if self.truth else [f"{self.key}.source"]
+        return [f"{self.key}.{c}" for c in self.conditions] if self.truth else [f"{self.key}.source"]
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,9 @@ def load(root: Path = ROOT) -> Catalog:
         film = films[entry["film"]] if "film" in entry else None
         if film:
             entry = {**entry, "film": film, "licence": film["licence"], "credit": film["credit"]}
+        for name in ("conditions", "output"):
+            if name in entry:
+                entry = {**entry, name: tuple(entry[name])}
         clips[entry["key"]] = Clip(**entry)
     models = {}
     for entry in models_file["model"]:

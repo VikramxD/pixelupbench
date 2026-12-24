@@ -5,8 +5,8 @@
 repo = "https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper"
 commit = "f90cadbb6debed45bf94da1a8580ce8321ac2482"
 
-[tracks.1080p]
-title = "Quality and speed at 1080p"
+[tracks.pilot]
+title = "Pilot: the seven entries that people vote on"
 gpu = "L40S"
 output = [1920, 1080]
 clips = "all"
@@ -21,28 +21,28 @@ clips = ["face", "fur"]
 title = "1080p on a 24 GB card"
 gpu = "L4"
 output = [1920, 1080]
-clips = ["face", "water", "fur"]
+clips = ["face", "text", "fur"]
 
 [[model]]
 key = "lanczos"
 title = "Lanczos resize"
 type = "no AI"
 image = "frames"
-tracks = ["1080p", "4k", "small"]
+tracks = ["pilot", "4k", "small"]
 
 [[model]]
 key = "realesrgan"
 title = "Real-ESRGAN x4plus"
 type = "frame by frame"
 image = "frames"
-tracks = ["1080p", "4k", "small"]
+tracks = ["pilot", "4k", "small"]
 
 [[model]]
 key = "compact"
 title = "4xLSDIRCompactR3"
 type = "frame by frame"
 image = "frames"
-tracks = ["1080p", "4k", "small"]
+tracks = ["4k", "small"]
 weights = { repo = "Phips/4xLSDIRCompactR3", file = "4xLSDIRCompactR3.safetensors", size = 1247008 }
 licence = "CC BY 4.0"
 source = "https://huggingface.co/Phips/4xLSDIRCompactR3"
@@ -52,7 +52,7 @@ key = "realplksr"
 title = "4xNomosWebPhoto RealPLKSR"
 type = "frame by frame"
 image = "frames"
-tracks = ["1080p", "4k", "small"]
+tracks = ["4k", "small"]
 weights = { repo = "Phips/4xNomosWebPhoto_RealPLKSR", file = "4xNomosWebPhoto_RealPLKSR.safetensors", size = 29590440 }
 licence = "CC BY 4.0"
 source = "https://huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR"
@@ -62,14 +62,14 @@ key = "flashvsr-plus"
 title = "FlashVSR+ Turbo"
 type = "video diffusion"
 image = "flashvsr"
-tracks = ["1080p", "4k", "small"]
+tracks = ["pilot", "4k", "small"]
 
 [[model]]
 key = "recavsr"
 title = "ReCaVSR"
 type = "video diffusion"
 image = "recavsr"
-tracks = ["1080p", "4k", "small"]
+tracks = ["pilot", "4k", "small"]
 
 [[model]]
 key = "recavsr-int8"
@@ -84,14 +84,14 @@ key = "relayvsr"
 title = "RelayVSR"
 type = "video diffusion"
 image = "relayvsr"
-tracks = ["1080p", "4k", "small"]
+tracks = ["pilot", "4k", "small"]
 
 [[model]]
 key = "seedvr2-3b"
 title = "SeedVR2 3B"
 type = "video diffusion"
 image = "seedvr2"
-tracks = ["1080p", "4k", "small"]
+tracks = ["4k", "small"]
 
 [[model]]
 key = "seedvr2-3b-q8"
@@ -106,7 +106,7 @@ key = "seedvr2-7b"
 title = "SeedVR2 7B"
 type = "video diffusion"
 image = "seedvr2"
-tracks = ["1080p", "4k"]
+tracks = ["pilot", "4k"]
 
 [[model]]
 key = "seedvr2-7b-q4"
@@ -121,7 +121,7 @@ key = "kandinsky-vsr"
 title = "Kandinsky VSR 2.0"
 type = "video diffusion"
 image = "kandinsky"
-tracks = ["1080p", "4k"]
+tracks = ["pilot", "4k"]
 
 [[model]]
 key = "kandinsky-vsr-q8"
