@@ -28,7 +28,7 @@ Every model gets the same files, seed 42, an L40S GPU, and the settings that the
 
 ## What is measured
 
-- **Speed:** output frames per second on the 1080p clips, including decoding and encoding, after one untimed warm-up clip. Each clip is timed once. Loading the model is reported separately.
+- **Speed:** output frames per second on the 1080p clips, including decoding and encoding, after an untimed warm-up at the same size. Each clip is timed once. Loading the model is reported separately.
 - **Memory:** the highest use of the whole GPU, read from the driver every 50 ms.
 - **Cost per minute:** for one minute of 24 fps video at Modal's list price for the GPU, 6 CPU cores and 64 GB of memory, without start-up.
 - **Closeness to the original:** LPIPS and DISTS on every second frame. Each is divided by the value that Lanczos gets on the same clip, and the two are averaged. 1.00 is as far from the original as plain resizing, and lower is better.

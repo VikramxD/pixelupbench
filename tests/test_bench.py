@@ -163,11 +163,25 @@ def test_runner_records_results_and_failures(data, tmp_path):
     assert "failure" in record["clips"]["text.compressed"] and "fps" in record["clips"]["text.clean"]
 
 
+def test_each_size_gets_a_warm_up(data, tmp_path):
+    known, model, engine = small_catalog(), CATALOG.models["relayvsr"], FakeEngine()
+    ran = []
+    plain, engine.run = engine.run, lambda task: (ran.append(Path(task["source"]).stem), plain(task))
+    record = runner.run(model, "pilot", known, data, tmp_path, engine=engine)
+    assert ran == ["text.clean", "text.clean", "text.compressed"] and set(record["warmup_seconds_by_clip"]) == {"text.clean"}
+    ran.clear()
+    record = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["mp4"]))
+    assert all("failure" in clip for clip in record["clips"].values()) and "failure" not in record
+
+
 def test_a_run_goes_on_where_it_was_cut_off(data, tmp_path):
     known, model = small_catalog(), CATALOG.models["relayvsr"]
     half = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["compressed"]))
     whole = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["clean"]), previous=half)
     assert whole["clips"]["text.clean"] == half["clips"]["text.clean"] and "fps" in whole["clips"]["text.compressed"]
+    again = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous=whole, redo=["text.clean"])
+    assert again["clips"]["text.compressed"] == whole["clips"]["text.compressed"]
+    assert again["clips"]["text.clean"]["seconds"] != whole["clips"]["text.clean"]["seconds"]
     other = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous={**half, "suite": "older"})
     assert other["clips"]["text.clean"]["seconds"] != half["clips"]["text.clean"]["seconds"]
 

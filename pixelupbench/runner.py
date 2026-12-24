@@ -11,6 +11,7 @@ import time
 import traceback
 from fractions import Fraction
 from pathlib import Path
+from typing import Collection
 
 from . import video
 from .catalog import SEED, Catalog, Model
@@ -98,10 +99,12 @@ def _frame_model():
 
 
 def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *, engine=None, on_result=None,
-        previous: dict | None = None) -> dict:
-    """One untimed warm-up on the first clip, then every clip once with the clock running.
+        previous: dict | None = None, redo: Collection[str] = ()) -> dict:
+    """Every clip once with the clock running, after an untimed warm-up for each input size.
 
+    Some models compile again for a new size, and that time would otherwise land on whichever clip comes first.
     Clips that already worked in a `previous` record of the same code are kept, so that a run that was cut off can go on.
+    `redo` names clips to measure again anyway.
     """
     if not catalog.frozen and engine is None:
         raise RuntimeError("clips.toml is not frozen: check the clips first, then set frozen = true")
@@ -114,7 +117,7 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
     record = {"model": model.key, "track": track, "seed": SEED, "machine": machine(), "suite": catalog.suite["commit"],
               "clips": {}}
     if previous and previous.get("suite") == record["suite"]:
-        record = {**previous, "clips": {k: v for k, v in previous["clips"].items() if k in names and "failure" not in v}}
+        record = {**previous, "clips": {k: v for k, v in previous["clips"].items() if k in names and k not in redo and "failure" not in v}}
         record.pop("failure", None)
         names = [name for name in names if name not in record["clips"]]
         if not names:
@@ -126,20 +129,35 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
             started = time.perf_counter()
             engine.load(model.key)
             record["load_seconds"] = round(time.perf_counter() - started, 1)
-        started = time.perf_counter()
-        _one(engine, model, track, catalog, data, names[0], None)
-        record["warmup_seconds"] = round(time.perf_counter() - started, 1)
     except Exception as error:
         record["failure"] = describe(error)
         return record
+    warm: dict[tuple, dict | None] = {}  # input size -> what went wrong, if anything
     for name in names:
+        info = video.probe(data / "input" / f"{name}.mp4")
+        size = info["width"], info["height"]
+        if size not in warm:
+            warm[size] = _warm_up(engine, model, track, catalog, data, name, record)
         try:
-            record["clips"][name] = _one(engine, model, track, catalog, data, name, out / f"{name}.mp4")
+            record["clips"][name] = (
+                {"failure": warm[size]} if warm[size] else _one(engine, model, track, catalog, data, name, out / f"{name}.mp4")
+            )
         except Exception as error:
             record["clips"][name] = {"failure": describe(error)}
         if on_result:
             on_result(record)
     return record
+
+
+def _warm_up(engine, model: Model, track: str, catalog: Catalog, data: Path, name: str, record: dict) -> dict | None:
+    """Returns the failure, if there is one, so that the other clips of this size don't have to run into it again."""
+    started = time.perf_counter()
+    try:
+        _one(engine, model, track, catalog, data, name, None)
+    except Exception as error:
+        return describe(error)
+    record.setdefault("warmup_seconds_by_clip", {})[name] = round(time.perf_counter() - started, 1)
+    return None
 
 
 def _one(engine, model: Model, track: str, catalog: Catalog, data: Path, name: str, target: Path | None) -> dict:

@@ -164,7 +164,7 @@ GPU_BOX = {**COMMON, "gpu": "L40S", "cpu": (CORES, CORES), "memory": (GIB * 1024
 CPU_BOX = {**COMMON, "cpu": (4.0, 4.0), "memory": (16384, 16384), "timeout": 5400}
 
 
-def _run(model: str, track: str) -> dict:
+def _run(model: str, track: str, redo: list[str]) -> dict:
     from pixelupbench import runner
 
     data.reload()
@@ -177,7 +177,9 @@ def _run(model: str, track: str) -> dict:
 
     previous = json.loads(target.read_text()) if target.exists() else None
     try:
-        record = runner.run(CATALOG.models[model], track, CATALOG, DATA, WEIGHTS, on_result=save, previous=previous)
+        record = runner.run(
+            CATALOG.models[model], track, CATALOG, DATA, WEIGHTS, on_result=save, previous=previous, redo=redo
+        )
     except Exception as error:
         record = {"clips": {}, **(previous or {}), "model": model, "track": track, "failure": runner.describe(error)}
     save(record)
@@ -186,33 +188,33 @@ def _run(model: str, track: str) -> dict:
 
 # One function per image, because each upstream project pins its own packages.
 @app.function(image=IMAGES["frames"], **GPU_BOX)
-def run_frames(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_frames(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 @app.function(image=IMAGES["flashvsr"], **GPU_BOX)
-def run_flashvsr(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_flashvsr(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 @app.function(image=IMAGES["relayvsr"], **GPU_BOX)
-def run_relayvsr(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_relayvsr(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 @app.function(image=IMAGES["recavsr"], **GPU_BOX)
-def run_recavsr(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_recavsr(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 @app.function(image=IMAGES["kandinsky"], **GPU_BOX)
-def run_kandinsky(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_kandinsky(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 @app.function(image=IMAGES["seedvr2"], **GPU_BOX)
-def run_seedvr2(model: str, track: str) -> dict:
-    return _run(model, track)
+def run_seedvr2(model: str, track: str, redo: list[str]) -> dict:
+    return _run(model, track, redo)
 
 
 RUNNERS = {
@@ -394,7 +396,10 @@ def prepare(limit: float = 20.0, track: str = "pilot", parts: str = "ai,weights,
 
 
 @app.local_entrypoint()
-def bench(track: str = "pilot", limit: float = 20.0, models: str = "all", minutes: int = 45, scoring: bool = True):
+def bench(
+    track: str = "pilot", limit: float = 20.0, models: str = "all", minutes: int = 45, scoring: bool = True, redo: str = ""
+):
+    """--redo: clips to measure again although they already worked, as face.compressed,fur.clean"""
     if not CATALOG.frozen:
         raise SystemExit("clips.toml is not frozen yet: look at the clips, then set frozen = true and commit it")
     chosen = CATALOG.runs(track)
@@ -403,7 +408,8 @@ def bench(track: str = "pilot", limit: float = 20.0, models: str = "all", minute
     box = {**GPU_BOX, "gpu": CATALOG.tracks[track].gpu}
     for model in chosen:
         try:
-            record = _paid(RUNNERS[model.image], f"{track} {model.key}", limit, box, minutes, model.key, track)
+            record = _paid(RUNNERS[model.image], f"{track} {model.key}", limit, box, minutes, model.key, track,
+                           [name for name in redo.split(",") if name])
         except modal.exception.Error as error:  # a timeout or a lost container; its finished clips are saved
             print(f"{model.key}: {type(error).__name__}: {error}")
             continue
