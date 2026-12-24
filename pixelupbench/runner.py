@@ -183,7 +183,7 @@ def _pixel_limit(key: str) -> int:
 def machine() -> dict:
     import torch
 
-    info = {"python": platform.python_version(), "torch": torch.__version__, "gpu": None}
+    info = {"python": platform.python_version(), "torch": str(torch.__version__), "gpu": None}
     if torch.cuda.is_available():
         info["gpu"] = torch.cuda.get_device_name()
         info["gpu_memory_gib"] = round(torch.cuda.get_device_properties(0).total_memory / 2**30, 1)
