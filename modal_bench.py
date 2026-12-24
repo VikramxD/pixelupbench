@@ -253,8 +253,7 @@ def make_sheets(every: float, films: list[str], close_ups: dict[str, list[float]
                 made.append(f"{key}.jpg")
             for start in close_ups.get(key, []):  # the seconds a clip would use, to see cuts and movement
                 name = f"{key}-{start:g}.jpg"
-                step = CATALOG.frames / CATALOG.fps / 16
-                clips.contact_sheet(source, folder / name, step, start=start, count=16)
+                clips.contact_sheet(source, folder / name, CATALOG.seconds / 16, start=start, count=16)
                 made.append(name)
         except Exception as error:  # one unreachable source should not hide the others
             print(f"{key}: {error}")
@@ -269,7 +268,7 @@ def generate() -> None:
     import torch
     from diffusers import AutoencoderKLWan, WanPipeline
 
-    from pixelupbench import video
+    from pixelupbench import clips, video
 
     name = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
     vae = AutoencoderKLWan.from_pretrained(name, subfolder="vae", torch_dtype=torch.float32, cache_dir=WEIGHTS / "hub")
@@ -286,6 +285,7 @@ def generate() -> None:
         ).frames[0]
         frames = (np.asarray(frames) * 255).round().clip(0, 255).astype("uint8")
         video.write(target, frames, CATALOG.fps)
+        clips.contact_sheet(str(target), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.seconds / 16, count=16)
         data.commit()
 
 
@@ -296,6 +296,8 @@ def make_clips() -> dict:
     data.reload()
     for clip in CATALOG.clips.values():
         clips.build(clip, CATALOG, DATA, DATA / "films")
+        made = DATA / "reference" / f"{clip.key}.mp4" if clip.truth else DATA / "input" / f"{clip.key}.source.mp4"
+        clips.contact_sheet(str(made), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.seconds / 16, count=16)
         data.commit()
     found = clips.fingerprints(DATA)
     (DATA / "clips.json").write_text(json.dumps(found, indent=2))
@@ -374,15 +376,20 @@ def sheets(limit: float = 20.0, every: float = 10.0, films: str = "all", close_u
 
 
 @app.local_entrypoint()
-def prepare(limit: float = 20.0, track: str = "pilot"):
-    names = [model.key for model in CATALOG.runs(track)]
-    _paid(generate, "AI clips", limit, GPU_BOX, 75)
-    found = _paid(make_clips, "test clips", limit, CPU_BOX, 60)
-    (HERE / "results").mkdir(exist_ok=True)
-    (HERE / "results" / "clips.json").write_text(json.dumps(found, indent=2) + "\n")
-    _paid(fetch_weights, "model weights", limit, CPU_BOX, 80, names)
-    _download("reference", HERE / "build")
-    _download("input", HERE / "build")
+def prepare(limit: float = 20.0, track: str = "pilot", parts: str = "ai,weights,clips"):
+    """--parts: "ai" makes the AI videos, "weights" fetches the models, "clips" cuts the films and packs every clip."""
+    todo = parts.split(",")
+    if "ai" in todo:
+        _paid(generate, "AI clips", limit, GPU_BOX, 75)
+        _download("sheets", HERE / "build")
+    if "weights" in todo:
+        _paid(fetch_weights, "model weights", limit, CPU_BOX, 80, [model.key for model in CATALOG.runs(track)])
+    if "clips" in todo:
+        found = _paid(make_clips, "test clips", limit, CPU_BOX, 60)
+        (HERE / "results").mkdir(exist_ok=True)
+        (HERE / "results" / "clips.json").write_text(json.dumps(found, indent=2) + "\n")
+        for folder in ("reference", "input", "sheets"):
+            _download(folder, HERE / "build")
 
 
 @app.local_entrypoint()

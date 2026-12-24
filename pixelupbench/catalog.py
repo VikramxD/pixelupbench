@@ -71,6 +71,11 @@ class Catalog:
     frozen: bool
     films: dict[str, dict] = field(default_factory=dict)
 
+    @property
+    def seconds(self) -> float:
+        """How long every clip is."""
+        return self.frames / self.fps
+
     def runs(self, track: str) -> list[Model]:
         return [m for m in self.models.values() if track in m.tracks]
 
