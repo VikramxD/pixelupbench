@@ -38,6 +38,7 @@ class MemoryWatch:
         self.peak, self._stop = 0, threading.Event()
         self._torch = torch if torch.cuda.is_available() else None
         if self._torch:
+            torch.cuda.empty_cache()  # or a clip would be charged for memory kept from a larger one before it
             torch.cuda.reset_peak_memory_stats()
         self._thread = threading.Thread(target=self._watch, daemon=True)
         self._thread.start()
