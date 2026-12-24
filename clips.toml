@@ -107,7 +107,7 @@ conditions = ["compressed"]
 key = "fur"
 kind = "animation"
 film = "big-buck-bunny"
-start = 400.0
+start = 330.0
 truth = true
 conditions = ["clean"]
 
@@ -134,5 +134,5 @@ credit = "Made for PixelUpBench"
 key = "old-film"
 kind = "old film"
 film = "market-street"
-start = 300.0
+start = 200.0
 truth = false
