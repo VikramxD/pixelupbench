@@ -10,7 +10,7 @@ fps = 24
 
 [films.tears-of-steel]
 title = "Tears of Steel"
-url = "https://download.blender.org/demo/movies/ToS/tearsofsteel_4k.mov"
+url = "https://download.blender.org/demo/movies/ToS/tearsofsteel_4k.mov.zip"
 licence = "CC BY 3.0"
 credit = "(CC) Blender Foundation | mango.blender.org"
 licence_url = "https://mango.blender.org/sharing/"
