@@ -2,7 +2,7 @@
 
 A blind test of open video upscalers. **Which one do people prefer, does it stay true to the original, and will it run on your GPU?**
 
-> **Status, December 2026:** the pilot is being set up. No model has been run yet, so there are no results here. [METHOD.md](METHOD.md) says what is planned and what is already fixed.
+> **Status, December 2026:** the pilot has run, and people haven't voted yet. **If you plan to vote, don't open `results/` first**: the automatic scores there could influence you. [METHOD.md](METHOD.md) says how the test works.
 
 The pilot compares six open upscalers with plain resizing on 10 clips, four of them AI video:
 

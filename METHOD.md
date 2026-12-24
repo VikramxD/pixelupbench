@@ -38,6 +38,12 @@ PSNR, SSIM and MUSIQ are in the raw data only.
 
 Planned for the full edition, not built yet: whether text still reads correctly, whether faces are still the same person, how much fine detail is invented, and drift over 30 seconds.
 
+## Changes after the clips were locked
+
+- **SeedVR2 7B** ran out of memory at 1080p because of a setting in the suite. That was fixed and those clips were run again.
+- **Kandinsky VSR 2.0** had dark frame corners, caused by a rounding limit in its own code. The suite now avoids it, and all its clips were run again. Upstream's own code still has the defect.
+- **The cartoon clip** cuts to a new scene on its very last frame. All entries got the same input, so it stays.
+
 ## What this can't tell you
 
 - **The pilot is small.** Ten clips show what works and what breaks, not which model is best.
