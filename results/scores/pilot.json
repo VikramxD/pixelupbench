@@ -1,0 +1,541 @@
+{
+  "flashvsr-plus": {
+    "ai-face.source": {
+      "fidelity_psnr": 29.51376,
+      "musiq": 53.92111,
+      "flicker": 4.1507,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 26.52375,
+      "musiq": 54.86878,
+      "flicker": 4.1309,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 29.09969,
+      "musiq": 62.71257,
+      "flicker": 4.0474,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 29.25296,
+      "musiq": 62.34979,
+      "flicker": 1.4184,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 31.8638,
+      "psnr": 28.86549,
+      "ssim": 0.83133,
+      "lpips": 0.24687,
+      "dists": 0.1058,
+      "flicker": 2.784,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 30.40751,
+      "psnr": 26.62931,
+      "ssim": 0.69803,
+      "lpips": 0.46513,
+      "dists": 0.17709,
+      "flicker": 4.9243,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 30.61245,
+      "psnr": 28.57856,
+      "ssim": 0.82738,
+      "lpips": 0.15129,
+      "dists": 0.064,
+      "flicker": 3.796,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 28.50021,
+      "psnr": 26.31244,
+      "ssim": 0.87323,
+      "lpips": 0.27139,
+      "dists": 0.17343,
+      "flicker": 2.5773,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 26.75864,
+      "psnr": 20.93082,
+      "ssim": 0.89297,
+      "lpips": 0.08502,
+      "dists": 0.22628,
+      "flicker": 3.7071,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.78324,
+      "musiq": 45.5981,
+      "flicker": 9.4151,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "kandinsky-vsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 28.6356,
+      "musiq": 51.03662,
+      "flicker": 3.1926,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 25.30461,
+      "musiq": 51.72203,
+      "flicker": 2.5846,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 30.35646,
+      "musiq": 54.89074,
+      "flicker": 3.2784,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 29.14216,
+      "musiq": 66.29696,
+      "flicker": 1.3513,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 30.94106,
+      "psnr": 28.77791,
+      "ssim": 0.87126,
+      "lpips": 0.22214,
+      "dists": 0.11025,
+      "flicker": 1.537,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 28.26207,
+      "psnr": 25.83924,
+      "ssim": 0.70094,
+      "lpips": 0.50695,
+      "dists": 0.21318,
+      "flicker": 3.8807,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 28.18437,
+      "psnr": 25.69898,
+      "ssim": 0.7871,
+      "lpips": 0.22036,
+      "dists": 0.09271,
+      "flicker": 3.0167,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 25.51018,
+      "psnr": 23.81546,
+      "ssim": 0.8828,
+      "lpips": 0.30539,
+      "dists": 0.17374,
+      "flicker": 1.3094,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 26.61765,
+      "psnr": 20.19262,
+      "ssim": 0.87699,
+      "lpips": 0.13337,
+      "dists": 0.22858,
+      "flicker": 2.6877,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.19574,
+      "musiq": 44.20053,
+      "flicker": 5.4022,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "lanczos": {
+    "ai-face.source": {
+      "fidelity_psnr": 46.42826,
+      "musiq": 41.79373,
+      "flicker": 2.8479,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 39.34616,
+      "musiq": 37.36964,
+      "flicker": 3.4158,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 48.54121,
+      "musiq": 34.41577,
+      "flicker": 2.5979,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 44.3668,
+      "musiq": 41.05005,
+      "flicker": 1.1055,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 50.62174,
+      "psnr": 31.97966,
+      "ssim": 0.89454,
+      "lpips": 0.29254,
+      "dists": 0.17271,
+      "flicker": 1.5424,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 49.23377,
+      "psnr": 28.62495,
+      "ssim": 0.74105,
+      "lpips": 0.59717,
+      "dists": 0.24292,
+      "flicker": 2.261,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 44.45846,
+      "psnr": 34.24053,
+      "ssim": 0.92536,
+      "lpips": 0.19427,
+      "dists": 0.11362,
+      "flicker": 1.4426,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 42.33894,
+      "psnr": 27.04724,
+      "ssim": 0.88291,
+      "lpips": 0.44325,
+      "dists": 0.24668,
+      "flicker": 0.206,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 35.70809,
+      "psnr": 18.62287,
+      "ssim": 0.75218,
+      "lpips": 0.48825,
+      "dists": 0.37791,
+      "flicker": 2.4621,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 42.9674,
+      "musiq": 25.32334,
+      "flicker": 7.7215,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "realesrgan": {
+    "ai-face.source": {
+      "fidelity_psnr": 36.41652,
+      "musiq": 57.94912,
+      "flicker": 3.5917,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 33.25861,
+      "musiq": 56.20232,
+      "flicker": 4.0802,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 37.17132,
+      "musiq": 53.54471,
+      "flicker": 3.0371,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 35.42461,
+      "musiq": 67.98537,
+      "flicker": 1.1781,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 33.81306,
+      "psnr": 29.87415,
+      "ssim": 0.87506,
+      "lpips": 0.2296,
+      "dists": 0.12738,
+      "flicker": 2.2012,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 35.53283,
+      "psnr": 27.79385,
+      "ssim": 0.73019,
+      "lpips": 0.50154,
+      "dists": 0.20973,
+      "flicker": 2.7076,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 32.87896,
+      "psnr": 29.99229,
+      "ssim": 0.88434,
+      "lpips": 0.19183,
+      "dists": 0.10383,
+      "flicker": 1.9719,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 34.63191,
+      "psnr": 27.20082,
+      "ssim": 0.89243,
+      "lpips": 0.32657,
+      "dists": 0.1959,
+      "flicker": 0.411,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 27.07923,
+      "psnr": 19.29687,
+      "ssim": 0.87111,
+      "lpips": 0.10456,
+      "dists": 0.2846,
+      "flicker": 4.3912,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 26.93211,
+      "musiq": 52.69564,
+      "flicker": 8.136,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "recavsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 31.27907,
+      "musiq": 49.40555,
+      "flicker": 3.2633,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 25.82086,
+      "musiq": 49.57587,
+      "flicker": 3.2036,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 32.69613,
+      "musiq": 47.28637,
+      "flicker": 3.4329,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 30.40004,
+      "musiq": 54.88732,
+      "flicker": 1.2262,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 29.45314,
+      "psnr": 28.4165,
+      "ssim": 0.86213,
+      "lpips": 0.18627,
+      "dists": 0.08812,
+      "flicker": 2.0442,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 29.145,
+      "psnr": 26.47415,
+      "ssim": 0.69304,
+      "lpips": 0.4335,
+      "dists": 0.14454,
+      "flicker": 5.5286,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 31.18644,
+      "psnr": 28.54849,
+      "ssim": 0.85072,
+      "lpips": 0.1688,
+      "dists": 0.08644,
+      "flicker": 3.2902,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 28.75008,
+      "psnr": 26.35643,
+      "ssim": 0.88899,
+      "lpips": 0.25598,
+      "dists": 0.15297,
+      "flicker": 1.4366,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 24.96251,
+      "psnr": 19.05971,
+      "ssim": 0.87031,
+      "lpips": 0.10066,
+      "dists": 0.18862,
+      "flicker": 3.8412,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.93279,
+      "musiq": 44.24983,
+      "flicker": 5.7349,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "relayvsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 35.08879,
+      "musiq": 53.89921,
+      "flicker": 3.0882,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 29.03862,
+      "musiq": 54.97721,
+      "flicker": 2.7686,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 33.8962,
+      "musiq": 53.66212,
+      "flicker": 2.9237,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 34.92133,
+      "musiq": 64.70305,
+      "flicker": 1.043,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 30.39679,
+      "psnr": 29.39094,
+      "ssim": 0.87245,
+      "lpips": 0.19094,
+      "dists": 0.09125,
+      "flicker": 1.642,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 31.14763,
+      "psnr": 27.15299,
+      "ssim": 0.7058,
+      "lpips": 0.42089,
+      "dists": 0.1472,
+      "flicker": 3.6237,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 35.51235,
+      "psnr": 31.81944,
+      "ssim": 0.89891,
+      "lpips": 0.12417,
+      "dists": 0.07885,
+      "flicker": 1.7736,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 30.70178,
+      "psnr": 28.53991,
+      "ssim": 0.89546,
+      "lpips": 0.2635,
+      "dists": 0.14518,
+      "flicker": 0.4675,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 25.69182,
+      "psnr": 20.05901,
+      "ssim": 0.88972,
+      "lpips": 0.07058,
+      "dists": 0.24344,
+      "flicker": 2.7866,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 26.35925,
+      "musiq": 50.64304,
+      "flicker": 4.0361,
+      "flicker_of_guide": 7.7215
+    }
+  },
+  "seedvr2-7b": {
+    "ai-face.source": {
+      "fidelity_psnr": 32.71794,
+      "musiq": 51.69148,
+      "flicker": 4.4741,
+      "flicker_of_guide": 2.8479
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 27.40876,
+      "musiq": 44.53283,
+      "flicker": 3.4507,
+      "flicker_of_guide": 3.4158
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 34.65867,
+      "musiq": 53.23466,
+      "flicker": 4.33,
+      "flicker_of_guide": 2.5979
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 32.08282,
+      "musiq": 57.80537,
+      "flicker": 1.5218,
+      "flicker_of_guide": 1.1055
+    },
+    "face.compressed": {
+      "fidelity_psnr": 35.22988,
+      "psnr": 31.10958,
+      "ssim": 0.89382,
+      "lpips": 0.17069,
+      "dists": 0.10776,
+      "flicker": 1.8163,
+      "flicker_of_guide": 1.4891
+    },
+    "market.compressed": {
+      "fidelity_psnr": 33.31517,
+      "psnr": 28.23403,
+      "ssim": 0.73731,
+      "lpips": 0.45286,
+      "dists": 0.16921,
+      "flicker": 3.634,
+      "flicker_of_guide": 3.376
+    },
+    "fur.clean": {
+      "fidelity_psnr": 34.77617,
+      "psnr": 31.68169,
+      "ssim": 0.89347,
+      "lpips": 0.11661,
+      "dists": 0.05432,
+      "flicker": 2.9655,
+      "flicker_of_guide": 1.6271
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 31.50562,
+      "psnr": 27.94139,
+      "ssim": 0.90047,
+      "lpips": 0.24543,
+      "dists": 0.14808,
+      "flicker": 1.1351,
+      "flicker_of_guide": 0.1038
+    },
+    "text.compressed": {
+      "fidelity_psnr": 27.56674,
+      "psnr": 22.79689,
+      "ssim": 0.9298,
+      "lpips": 0.04872,
+      "dists": 0.18519,
+      "flicker": 3.2812,
+      "flicker_of_guide": 2.2043
+    },
+    "old-film.source": {
+      "fidelity_psnr": 28.99432,
+      "musiq": 25.94263,
+      "flicker": 5.2021,
+      "flicker_of_guide": 7.7215
+    }
+  }
+}

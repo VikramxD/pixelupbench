@@ -17,7 +17,20 @@
           "peak_memory_gib": 0.43,
           "low_memory_mode": false
         },
-        "load_seconds": null
+        "load_seconds": null,
+        "quality": 1.0,
+        "quality_by_kind": {
+          "people": 1.0,
+          "animation": 1.0,
+          "text": 1.0
+        },
+        "quality_by_condition": {
+          "clean": 1.0,
+          "compressed": 1.0
+        },
+        "flicker_ratio": 1.064,
+        "flicker_warning": false,
+        "fidelity_psnr": 44.4
       },
       "realesrgan": {
         "title": "Real-ESRGAN x4plus",
@@ -34,7 +47,20 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 1.257
         },
-        "load_seconds": 3.0
+        "load_seconds": 3.0,
+        "quality": 0.7441,
+        "quality_by_kind": {
+          "people": 0.8051,
+          "animation": 0.853,
+          "text": 0.4836
+        },
+        "quality_by_condition": {
+          "clean": 0.9506,
+          "compressed": 0.6999
+        },
+        "flicker_ratio": 1.625,
+        "flicker_warning": true,
+        "fidelity_psnr": 33.31
       },
       "flashvsr-plus": {
         "title": "FlashVSR+ Turbo",
@@ -51,7 +77,20 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 0.437
         },
-        "load_seconds": 10.2
+        "load_seconds": 10.2,
+        "quality": 0.6227,
+        "quality_by_kind": {
+          "people": 0.741,
+          "animation": 0.6643,
+          "text": 0.3864
+        },
+        "quality_by_condition": {
+          "clean": 0.671,
+          "compressed": 0.6112
+        },
+        "flicker_ratio": 3.054,
+        "flicker_warning": true,
+        "fidelity_psnr": 28.73
       },
       "recavsr": {
         "title": "ReCaVSR",
@@ -68,7 +107,20 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 0.169
         },
-        "load_seconds": 10.3
+        "load_seconds": 10.3,
+        "quality": 0.5792,
+        "quality_by_kind": {
+          "people": 0.6154,
+          "animation": 0.6985,
+          "text": 0.3526
+        },
+        "quality_by_condition": {
+          "clean": 0.8148,
+          "compressed": 0.5318
+        },
+        "flicker_ratio": 2.559,
+        "flicker_warning": true,
+        "fidelity_psnr": 28.86
       },
       "relayvsr": {
         "title": "RelayVSR",
@@ -85,7 +137,20 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 0.189
         },
-        "load_seconds": 11.9
+        "load_seconds": 11.9,
+        "quality": 0.57,
+        "quality_by_kind": {
+          "people": 0.6221,
+          "animation": 0.6279,
+          "text": 0.3944
+        },
+        "quality_by_condition": {
+          "clean": 0.6666,
+          "compressed": 0.5481
+        },
+        "flicker_ratio": 1.49,
+        "flicker_warning": true,
+        "fidelity_psnr": 31.28
       },
       "seedvr2-7b": {
         "title": "SeedVR2 7B",
@@ -102,7 +167,20 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 3.852
         },
-        "load_seconds": 5.6
+        "load_seconds": 5.6,
+        "quality": 0.5261,
+        "quality_by_kind": {
+          "people": 0.6627,
+          "animation": 0.5578,
+          "text": 0.2949
+        },
+        "quality_by_condition": {
+          "clean": 0.5392,
+          "compressed": 0.5228
+        },
+        "flicker_ratio": 2.08,
+        "flicker_warning": true,
+        "fidelity_psnr": 31.83
       },
       "kandinsky-vsr": {
         "title": "Kandinsky VSR 2.0",
@@ -119,9 +197,37 @@
           "low_memory_mode": false,
           "cost_per_minute_usd": 1.65
         },
-        "load_seconds": 74.0
+        "load_seconds": 74.0,
+        "quality": 0.7096,
+        "quality_by_kind": {
+          "people": 0.7767,
+          "animation": 0.8242,
+          "text": 0.439
+        },
+        "quality_by_condition": {
+          "clean": 0.9751,
+          "compressed": 0.6554
+        },
+        "flicker_ratio": 2.022,
+        "flicker_warning": true,
+        "fidelity_psnr": 27.71
       }
     },
-    "picks": {}
+    "picks": {
+      "people": {
+        "best": "recavsr",
+        "close": [
+          "relayvsr"
+        ]
+      },
+      "animation": {
+        "best": "seedvr2-7b",
+        "close": []
+      },
+      "text": {
+        "best": "seedvr2-7b",
+        "close": []
+      }
+    }
   }
 }
