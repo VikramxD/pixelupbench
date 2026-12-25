@@ -78,7 +78,7 @@ def build(clips: dict[str, str], entries: list[str], data: Path, outputs: Path, 
             video.ffmpeg(["-i", outputs / entry / f"{name}.mp4", *WEB, media / f"{entry}.mp4"])
         if found:
             size = video.probe(media / f"{found[0]}.mp4")
-            blur = f"scale=iw/12:-2:flags=area,scale={size['width']}:{size['height']}:flags=bicubic"
+            blur = f"scale=iw/30:-2:flags=area,scale={size['width']}:{size['height']}:flags=bicubic"
             video.ffmpeg(["-i", media / f"{found[0]}.mp4", "-vf", blur, *WEB, media / f"{CHECK}.mp4"])
             video.ffmpeg(["-i", data / "input" / f"{name}.mp4", *WEB, media / f"{INPUT}.mp4"])
             manifest[clip] = found
