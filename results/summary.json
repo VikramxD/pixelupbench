@@ -187,30 +187,30 @@
         "type": "video diffusion",
         "variant_of": null,
         "status": "ok",
-        "fps": 1.02,
+        "fps": 0.99,
         "peak_memory_gib": 24.04,
         "low_memory_mode": false,
-        "cost_per_minute_usd": 1.096,
+        "cost_per_minute_usd": 1.125,
         "larger": {
-          "fps": 0.68,
+          "fps": 0.67,
           "peak_memory_gib": 38.45,
           "low_memory_mode": false,
-          "cost_per_minute_usd": 1.65
+          "cost_per_minute_usd": 1.654
         },
-        "load_seconds": 74.0,
-        "quality": 0.7096,
+        "load_seconds": 70.5,
+        "quality": 0.7063,
         "quality_by_kind": {
-          "people": 0.7767,
-          "animation": 0.8242,
-          "text": 0.439
+          "people": 0.7759,
+          "animation": 0.824,
+          "text": 0.4301
         },
         "quality_by_condition": {
-          "clean": 0.9751,
-          "compressed": 0.6554
+          "clean": 0.9743,
+          "compressed": 0.6518
         },
-        "flicker_ratio": 1.413,
+        "flicker_ratio": 1.411,
         "flicker_warning": true,
-        "fidelity_psnr": 27.71
+        "fidelity_psnr": 27.76
       }
     },
     "picks": {
