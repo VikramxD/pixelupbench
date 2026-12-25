@@ -177,16 +177,17 @@ def test_each_size_gets_a_warm_up(data, tmp_path):
 def test_a_run_goes_on_where_it_was_cut_off(data, tmp_path):
     known, model = small_catalog(), CATALOG.models["relayvsr"]
     half = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["compressed"]))
+    half["clips"]["text.clean"]["seconds"] = "kept"  # a mark, because two runs can take equally long
     whole = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(["clean"]), previous=half)
-    assert whole["clips"]["text.clean"]["seconds"] == half["clips"]["text.clean"]["seconds"] and "fps" in whole["clips"]["text.compressed"]
+    assert whole["clips"]["text.clean"]["seconds"] == "kept" and "fps" in whole["clips"]["text.compressed"]
+    whole["clips"]["text.compressed"]["seconds"] = "kept"
     again = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous=whole, redo=["text.clean"])
-    assert again["clips"]["text.compressed"]["seconds"] == whole["clips"]["text.compressed"]["seconds"]
-    assert again["clips"]["text.clean"]["seconds"] != whole["clips"]["text.clean"]["seconds"]
+    assert again["clips"]["text.compressed"]["seconds"] == "kept" and again["clips"]["text.clean"]["seconds"] != "kept"
     older = {**half, "suite": CATALOG.suite["same_results"][0]}
     assert runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous=older)["clips"]["text.clean"][
         "suite"] == older["suite"]
     other = runner.run(model, "pilot", known, data, tmp_path, engine=FakeEngine(), previous={**half, "suite": "older"})
-    assert other["clips"]["text.clean"]["seconds"] != half["clips"]["text.clean"]["seconds"]
+    assert other["clips"]["text.clean"]["seconds"] != "kept"
 
 
 def test_old_film_gets_square_pixels(tmp_path):
