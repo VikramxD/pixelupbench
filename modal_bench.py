@@ -11,6 +11,7 @@ Before a container starts, its longest possible run has to fit in what is left.
 """
 
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -113,13 +114,30 @@ IMAGES = {
         )
     ),
 }
+FACE_MODELS = [
+    ("opencv/face_detection_yunet", "face_detection_yunet_2023mar.onnx", "yunet"),
+    ("opencv/face_recognition_sface", "face_recognition_sface_2021dec.onnx", "sface"),
+]
 score_image = finish(
-    base().pip_install("torch==2.10.0", "torchvision==0.25.0", index_url=CU128).pip_install(*CORE, "pyiqa==0.1.17")
+    base().pip_install("torch==2.10.0", "torchvision==0.25.0", index_url=CU128).pip_install(
+        *CORE, "pyiqa==0.1.17", "easyocr==1.7.2", "opencv-python-headless>=4.10,<5"
+    ).run_commands(
+        "mkdir -p /opt/faces",
+        *(f"python -c \"from huggingface_hub import hf_hub_download as get; import shutil; "
+          f"shutil.copy(get('{repo}', '{file}'), '/opt/faces/{name}.onnx')\"" for repo, file, name in FACE_MODELS),
+        "python -c \"import easyocr; easyocr.Reader(['en'], gpu=False)\"",
+    )
 )
 cpu_image = finish(base().pip_install(*CORE, "pillow>=10.1"))
 wan_image = finish(
     base().pip_install("torch==2.10.0", index_url=CU128).pip_install(
         *CORE, "diffusers==0.37.1", "transformers>=4.49,<6", "accelerate>=1.0,<2", "ftfy>=6", "safetensors>=0.6"
+    )
+)
+motif_image = finish(
+    base().pip_install("torch==2.10.0", "torchvision==0.25.0", index_url=CU128).pip_install(
+        *CORE, "diffusers==0.43.0", "transformers>=5.5.4,<6", "accelerate>=1.0,<2", "ftfy>=6", "safetensors>=0.8",
+        "sentencepiece", "einops==0.8.2", "regex", "pillow>=10.1",
     )
 )
 
@@ -175,6 +193,12 @@ def _run(model: str, track: str, redo: list[str]) -> dict:
         target.write_text(json.dumps(record, indent=2))
         data.commit()  # a run that is cut off keeps the clips it finished
 
+    shared = CATALOG.tracks[track].includes
+    if shared and not target.exists():  # the same clips, files and code: take those results over
+        earlier = DATA / "raw" / shared / f"{model}.json"
+        if earlier.exists():
+            shutil.copytree(DATA / "output" / shared / model, DATA / "output" / track / model, dirs_exist_ok=True)
+            save({**json.loads(earlier.read_text()), "track": track})
     previous = json.loads(target.read_text()) if target.exists() else None
     try:
         record = runner.run(
@@ -226,19 +250,25 @@ RUNNERS = {
 @app.function(image=score_image, **{**GPU_BOX, "gpu": "L4", "timeout": 5400})
 def score(track: str) -> dict:
     from pixelupbench import score as scoring
+    from pixelupbench import truth
 
     data.reload()
 
     def show(model, name, row):
         print(model, name, row)
 
-    scores = scoring.score_track(
-        track, CATALOG, DATA, scoring.load_metrics("cuda"), scoring.RaftFlow("cuda"), on_scores=show
-    )
     target = DATA / "scores" / f"{track}.json"
     target.parent.mkdir(exist_ok=True)
-    target.write_text(json.dumps(scores, indent=2))
-    data.commit()
+
+    def save(scores):
+        target.write_text(json.dumps(scores, indent=2))
+        data.commit()  # a run that is cut off keeps the clips it finished
+
+    scores = scoring.score_track(
+        track, CATALOG, DATA, scoring.load_metrics("cuda"), scoring.RaftFlow("cuda"), on_scores=show, on_clip=save,
+        previous=json.loads(target.read_text()) if target.exists() else None, reader=truth.TextReader(), faces=truth.Faces(),
+    )
+    save(scores)
     return scores
 
 
@@ -292,15 +322,67 @@ def generate() -> None:
         data.commit()
 
 
+MOTIF_AVOID = (  # the negative prompt that the model's authors recommend
+    "text overlay, graphic overlay, watermark, logo, subtitles, timestamp, broadcast graphics, UI elements, random letters, "
+    "frozen pose, rigid, static expression, jerky motion, mechanical motion, discontinuous motion, flat framing, depthless, "
+    "dull lighting, monotone, crushed shadows, blown-out highlights, shifting background, fading background, poor continuity, "
+    "identity drift, deformation, flickering, ghosting, smearing, duplication, mutated proportions, inconsistent clothing, "
+    "flat colors, desaturated, tonally compressed, poor background separation, exposure shift, uneven brightness, "
+    "color balance shift"
+)
+
+
+@app.function(image=motif_image, **GPU_BOX)
+def generate_motif() -> None:
+    """AI clips from a second generator, with its authors' settings. Its 736 rows are cut to the 704 of the first."""
+    import numpy as np
+    import torch
+    from diffusers import MotifVideoPipeline
+
+    from pixelupbench import clips, video
+
+    todo = [c for c in CATALOG.clips.values()
+            if c.generator == "motif" and not (DATA / "input" / f"{c.key}.source.mp4").exists()]
+    if not todo:
+        return
+    pipe = MotifVideoPipeline.from_pretrained(
+        "Motif-Technologies/Motif-Video-2B", torch_dtype=torch.bfloat16, cache_dir=WEIGHTS / "hub"
+    ).to("cuda")
+    weights.commit()
+    for clip in todo:
+        frames = pipe(
+            prompt=clip.prompt, negative_prompt=MOTIF_AVOID, height=736, width=1280, num_frames=CATALOG.frames,
+            num_inference_steps=50, frame_rate=CATALOG.fps, output_type="np",
+            generator=torch.Generator("cuda").manual_seed(catalog.SEED),
+        ).frames[0]
+        frames = (np.asarray(frames)[:, 16:720] * 255).round().clip(0, 255).astype("uint8")
+        target = DATA / "input" / f"{clip.key}.source.mp4"
+        video.write(target, frames, CATALOG.fps)
+        clips.contact_sheet(str(target), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.seconds / 16, count=16)
+        data.commit()
+
+
 @app.function(image=cpu_image, **CPU_BOX)
-def make_clips() -> dict:
+def make_clips(rebuild: list[str]) -> dict:
     from pixelupbench import clips
 
     data.reload()
+    used = {name for path in (DATA / "raw").glob("*/*.json") for name in json.loads(path.read_text())["clips"]}
+    if seen := {key for key in rebuild if used & set(CATALOG.clips[key].inputs)}:
+        raise RuntimeError(f"models have already run on {', '.join(sorted(seen))}, so these clips can't change any more")
     for clip in CATALOG.clips.values():
-        clips.build(clip, CATALOG, DATA, DATA / "films")
+        if clips.built(clip, DATA) and clip.key not in rebuild:
+            continue
+        print(clip.key)
+        try:
+            clips.build(clip, CATALOG, DATA, DATA / "films")
+        except Exception as error:  # one unreachable source should not stop the others
+            print(f"NOT MADE: {clip.key}: {error}")
+            continue
         made = DATA / "reference" / f"{clip.key}.mp4" if clip.truth else DATA / "input" / f"{clip.key}.source.mp4"
-        clips.contact_sheet(str(made), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.seconds / 16, count=16)
+        clips.contact_sheet(
+            str(made), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.length(clip) / CATALOG.fps / 16, count=16
+        )
         data.commit()
     found = clips.fingerprints(DATA)
     (DATA / "clips.json").write_text(json.dumps(found, indent=2))
@@ -315,7 +397,7 @@ def make_voting(track: str) -> tuple[str, dict]:
     from pixelupbench import runner, vote
 
     data.reload()
-    folder = DATA / "vote"
+    folder = DATA / vote.folder_name(track)
     folder.mkdir(exist_ok=True)
     if any(folder.glob("votes/*/*.json")):
         raise RuntimeError("there are votes already, and new files would change what they were about")
@@ -379,16 +461,22 @@ def sheets(limit: float = 20.0, every: float = 10.0, films: str = "all", close_u
 
 
 @app.local_entrypoint()
-def prepare(limit: float = 20.0, track: str = "pilot", parts: str = "ai,weights,clips"):
-    """--parts: "ai" makes the AI videos, "weights" fetches the models, "clips" cuts the films and packs every clip."""
+def prepare(limit: float = 20.0, track: str = "pilot", parts: str = "ai,motif,weights,clips", rebuild: str = "", minutes: int = 180):
+    """--parts: "ai" makes the AI videos, "weights" fetches the models, "clips" cuts the films and packs every clip.
+
+    Clips that exist are left alone, unless --rebuild names them and no model has run on them yet.
+    """
     todo = parts.split(",")
     if "ai" in todo:
         _paid(generate, "AI clips", limit, GPU_BOX, 75)
+    if "motif" in todo:
+        _paid(generate_motif, "AI clips, second generator", limit, GPU_BOX, minutes)
+    if {"ai", "motif"} & set(todo):
         _download("sheets", HERE / "build")
     if "weights" in todo:
         _paid(fetch_weights, "model weights", limit, CPU_BOX, 80, [model.key for model in CATALOG.runs(track)])
     if "clips" in todo:
-        found = _paid(make_clips, "test clips", limit, CPU_BOX, 60)
+        found = _paid(make_clips, "test clips", limit, CPU_BOX, 90, [key for key in rebuild.split(",") if key])
         (HERE / "results").mkdir(exist_ok=True)
         (HERE / "results" / "clips.json").write_text(json.dumps(found, indent=2) + "\n")
         for folder in ("reference", "input", "sheets"):
@@ -426,8 +514,10 @@ def bench(
 @app.local_entrypoint()
 def voting(track: str = "pilot", limit: float = 20.0):
     """Prepare the voting page: here with `python -m pixelupbench.vote build/vote`, or on Modal with vote_app.py."""
+    from pixelupbench import vote
+
     key, manifest = _paid(make_voting, "voting page", limit, CPU_BOX, 60, track)
-    _download("vote", HERE / "build")
+    _download(vote.folder_name(track), HERE / "build")
     for clip, entries in manifest.items():
         print(f"{clip}: {len(entries)} entries")
     print(f"key for the page on Modal: {key}")

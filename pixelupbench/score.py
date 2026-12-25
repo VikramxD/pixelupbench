@@ -15,12 +15,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from . import video
-from .catalog import Catalog
+from . import truth, video
+from .catalog import Catalog, Clip
 
 IMAGE_EVERY = 2  # LPIPS, DISTS and MUSIQ on every second frame
 PAIR_EVERY = 4  # flicker on every fourth pair of neighbouring frames
 FLOW_WIDTH = 960
+VERSION = 2  # raise it when a measurement changes, and everything is scored again
 
 
 def tensor(frame: np.ndarray, device: str) -> torch.Tensor:
@@ -139,6 +140,51 @@ def score_file(result: Path, given: Path, reference: Path | None, pairs: dict, m
     return scores
 
 
+def check_truth(result: Path, reference: Path, clip: Clip, reader, faces, places: dict, scale: float, device: str) -> dict:
+    """Text, faces and detail against the original. ``places`` keeps what was found in the original."""
+    detail = truth.Detail(scale)
+    right = total = 0
+    alike = []
+    with torch.inference_mode():
+        for index, (frame, original) in enumerate(zip(video.read(result), video.read(reference), strict=True)):
+            if index % truth.DETAIL_EVERY == 0:
+                detail.add(luma(tensor(frame, device))[0, 0], luma(tensor(original, device))[0, 0])
+            if reader and clip.kind == "text" and index % truth.TEXT_EVERY == 0:
+                if ("text", index) not in places:
+                    places["text", index] = reader.find(original)
+                boxes = [box for box, _ in places["text", index]]
+                kept, all_ = truth.text_kept([t for _, t in places["text", index]], reader.read(frame, boxes))
+                right, total = right + kept, total + all_
+            if faces and clip.kind == "people" and index % truth.FACE_EVERY == 0:
+                if ("faces", index) not in places:
+                    places["faces", index] = faces.find(original)
+                alike += [faces.likeness(face, faces.describe(frame, at)) for at, face in places["faces", index]]
+    found = detail.scores()
+    if total:
+        found.update(text_right=right, text_total=total)
+    if alike:
+        found.update(face_likeness=round(float(np.mean(alike)), 4), faces=len(alike),
+                     faces_same=sum(value >= truth.SAME_PERSON for value in alike))
+    return found
+
+
+def drift(result: Path, given: Path, fps: int, device: str) -> dict:
+    """Colour against the input, and the amount of fine detail, for every second of a long clip."""
+    colours, details = [], []
+    with torch.inference_mode():
+        for frame, small in zip(video.read(result), video.read(given), strict=True):
+            x, low = tensor(frame, device), tensor(small, device)
+            colours.append(((x.mean((0, 2, 3)) - low.mean((0, 2, 3))) * 255).tolist())
+            y = luma(x)
+            blurred = F.avg_pool2d(F.pad(y, (2, 2, 2, 2), mode="reflect"), 5, 1)
+            details.append((y - blurred).abs().mean().item() * 255)
+    seconds = range(0, len(details) - len(details) % fps, fps)
+    return {
+        "colour_by_second": [[round(float(c), 3) for c in np.mean(colours[s: s + fps], 0)] for s in seconds],
+        "detail_by_second": [round(float(np.mean(details[s: s + fps])), 4) for s in seconds],
+    }
+
+
 def load_metrics(device: str) -> dict[str, Callable]:
     import pyiqa
 
@@ -146,8 +192,13 @@ def load_metrics(device: str) -> dict[str, Callable]:
 
 
 def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Callable], flow_of: Callable,
-                device: str = "cuda", on_scores: Callable = lambda *_: None) -> dict:
-    """``{model: {input: scores}}`` for every finished video of a track."""
+                device: str = "cuda", on_scores: Callable = lambda *_: None, previous: dict | None = None,
+                reader=None, faces=None, on_clip: Callable = lambda _: None) -> dict:
+    """``{model: {input: scores}}`` for every finished video of a track.
+
+    Rows of a `previous` run are kept while their video and the measurements are the same. `on_clip` gets all
+    scores after each clip, so that a run that is cut off can go on.
+    """
     scores: dict = {}
     for clip in catalog.track_clips(track):
         for name in clip.inputs:
@@ -155,6 +206,13 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
             if not made:
                 continue
             reference = data / "reference" / f"{clip.key}.mp4" if clip.truth else None
+            stamps = {model: f"{VERSION}-{path.stat().st_size}-{path.stat().st_mtime_ns}" for model, path in made.items()}
+            kept = {m: (previous or {}).get(m, {}).get(name, {}) for m in made}
+            kept = {m: row for m, row in kept.items() if row.get("stamp") == stamps[m]}
+            for model, row in kept.items():
+                scores.setdefault(model, {})[name] = row
+            if len(kept) == len(made):
+                continue
             baseline = made.get("lanczos")
             guide = reference or baseline
             if guide is None:
@@ -164,9 +222,20 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
             with torch.inference_mode():
                 pairs = motion(guide, flow_of, device)
                 original_flicker = flicker(guide, pairs, device)
+            places: dict = {}
+            given = data / "input" / f"{name}.mp4"
             for model, path in made.items():
-                row = score_file(path, data / "input" / f"{name}.mp4", reference, pairs, metrics, device)
+                if model in kept:
+                    continue
+                row = score_file(path, given, reference, pairs, metrics, device)
                 row["flicker_of_guide"] = round(original_flicker, 4)
+                if reference:
+                    scale = video.probe(reference)["width"] / video.probe(given)["width"]
+                    row.update(check_truth(path, reference, clip, reader, faces, places, scale, device))
+                if clip.frames:
+                    row.update(drift(path, given, catalog.fps, device))
+                row["stamp"] = stamps[model]
                 scores.setdefault(model, {})[name] = row
                 on_scores(model, name, row)
+            on_clip(scores)
     return scores

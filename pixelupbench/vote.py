@@ -64,6 +64,11 @@ def ballot(manifest: dict[str, list[str]], voter: str) -> list[dict]:
     return trials
 
 
+def folder_name(track: str) -> str:
+    """Each track has a page of its own, so that votes are never mixed."""
+    return "vote" if track == "pilot" else f"vote-{track}"
+
+
 # --- files ----------------------------------------------------------------------------------------
 
 

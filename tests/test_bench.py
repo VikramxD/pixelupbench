@@ -18,8 +18,8 @@ TEXT = dataclasses.replace(CATALOG.clips["text"], conditions=catalog.CONDITIONS)
 
 
 def test_catalog_is_consistent():
-    assert CATALOG.models["lanczos"].tracks == ("pilot", "4k", "small")
-    assert set(CATALOG.tracks) == {"pilot", "4k", "small"}
+    assert CATALOG.models["lanczos"].tracks == ("pilot", "full", "long", "4k", "small")
+    assert set(CATALOG.tracks) == {"pilot", "full", "long", "4k", "small"}
     for clip in CATALOG.clips.values():
         assert clip.licence and clip.credit, clip.key
         assert clip.film or clip.generator, clip.key
@@ -39,6 +39,39 @@ def test_pilot_is_what_the_design_says():
     assert sum(c.kind == "AI video" for c in clips_) == 4
     assert len(runner.input_names(CATALOG, "pilot")) == 10
     assert runner.fit((1280, 704), CATALOG.clips["ai-face"].output) == (2560, 1408)
+
+
+def test_the_full_edition_is_what_the_design_says():
+    kinds = [c.kind for c in CATALOG.track_clips("full")]
+    assert [kinds.count(k) for k in ("AI video", "people", "text", "animation")] == [16, 8, 6, 5]
+    assert kinds.count("old film") + kinds.count("tape") == 5 and len(kinds) == 40
+    assert {c.generator for c in CATALOG.track_clips("full") if c.kind == "AI video"} == {"wan", "motif"}
+    pilot = CATALOG.track_clips("pilot")
+    assert CATALOG.track_clips("full")[:10] == pilot and CATALOG.runs("full") == CATALOG.runs("pilot")
+    assert CATALOG.length(CATALOG.clips["long-ride"]) == 721
+
+
+def test_drawn_text_clips(tmp_path):
+    from pixelupbench import texts
+
+    film = [np.full((1080, 1920, 3), 90, np.uint8)] * 2
+    for draw in [*texts.DRAWN.values(), *(lambda n, d=d: d(n, iter(film)) for d in texts.LAID_OVER.values())]:
+        frames = list(draw(2))
+        assert [f.shape for f in frames] == [(1080, 1920, 3)] * 2 and frames[0].std() > 5
+        assert frames[0].dtype == np.uint8
+
+
+def test_truth_measures():
+    from pixelupbench import truth
+
+    assert truth.edits("kitten", "sitting") == 3
+    assert truth.text_kept(["Invoice 48", "due"], ["Invoice 43", "completely wrong"]) == (8, 12)
+    rng = torch.Generator().manual_seed(0)
+    original, other = torch.rand(2, 64, 96, generator=rng)
+    for picture, real in ((original, 1), (other, 0), (original + other, 0.5)):
+        detail = truth.Detail(4)
+        detail.add(picture, original)
+        assert detail.scores()["detail_real"] == pytest.approx(real, abs=0.05)
 
 
 @pytest.fixture(scope="module")
@@ -100,6 +133,12 @@ def test_scores_order_known_results(data):
     assert rows["noisy"]["flicker"] > 1.5 * rows["lanczos"]["flicker"]
     assert rows["perfect"]["flicker"] == pytest.approx(rows["perfect"]["flicker_of_guide"], rel=0.05)
     assert rows["lanczos"]["fidelity_psnr"] > rows["noisy"]["fidelity_psnr"]
+    assert rows["perfect"]["detail_real"] > 0.99 > 3 * rows["noisy"]["detail_real"]
+    # What is done stays, and only what is new is measured.
+    done = {m: {name: {**r, "psnr": "kept"}} for m, r in rows.items() if m != "noisy"}
+    saved = []
+    again = score.score_track("pilot", known, data, FAKE, no_motion, "cpu", previous=done, on_clip=saved.append)
+    assert again["perfect"][name]["psnr"] == "kept" != again["noisy"][name]["psnr"] and len(saved) == 1
 
 
 def _folder(data, model):

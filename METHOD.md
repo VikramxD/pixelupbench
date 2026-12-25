@@ -1,6 +1,6 @@
 # Method
 
-This is the plan for the 2026 edition. The pilot comes first. Its clips and settings are locked before any model runs, by setting `frozen = true` in [clips.toml](clips.toml), and the runner refuses to start before that. The full edition's plan will be registered publicly before its first vote.
+This is the plan for the 2026 edition. The pilot came first. Clips and settings are locked before any model runs, by setting `frozen = true` in [clips.toml](clips.toml), and the runner refuses to start before that. The full edition's plan will be registered publicly before its first vote.
 
 **Who makes this:** the author of PixelUpBench also makes the [Video Upscaling Suite](https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper), a free ComfyUI node pack built on these models, and may train an upscaler of their own. The suite's code runs the models here. No model's authors are involved.
 
@@ -26,6 +26,24 @@ The small versions are plain downscales of a 1080p original. All but one are the
 
 Every model gets the same files, seed 42, an L40S GPU, and the settings that the suite ships with. Nothing is tuned per clip. A model that fails gets a row that says why.
 
+## The full edition
+
+Forty clips: the ten of the pilot and 30 new ones, of the same length and made the same way.
+
+| Kind | Clips | Where they come from |
+| --- | --- | --- |
+| AI video | 16 | Ten made with Wan2.2-TI2V-5B, six with Motif-Video-2B |
+| People | 8 | Netflix Open Content and Tears of Steel |
+| Text | 6 | Drawn for this benchmark, two of them over film, so every letter is known |
+| Animation | 5 | Big Buck Bunny, Sita Sings the Blues, Morevna and Glass Half |
+| Old film and tape | 5 | Public domain, 1906 to 1997 |
+
+AI video gets a ranking of its own, because most of these clips have no original to compare with. Motif-Video-2B makes 1280x736, and 16 rows are cut from the top and the bottom. It uses the video decoder of an older Wan model, so the two generators are not fully independent.
+
+Results of the pilot count for its ten clips. They are not run again, because the files, the code and the GPU are the same.
+
+One more clip is 30 seconds long and shows drift. It is not part of the vote.
+
 ## What is measured
 
 - **Speed:** output frames per second, including decoding and encoding, after an untimed warm-up at the same size. Each clip is timed once. Loading the model is reported separately.
@@ -36,7 +54,12 @@ Every model gets the same files, seed 42, an L40S GPU, and the settings that the
 
 PSNR, SSIM and MUSIQ are in the raw data only.
 
-Planned for the full edition, not built yet: whether text still reads correctly, whether faces are still the same person, how much fine detail is invented, and drift over 30 seconds.
+The full edition also checks what a model kept and what it made up. These tests need an original, so they don't cover the AI clips or old film:
+
+- **Text:** [EasyOCR](https://github.com/JaidedAI/EasyOCR) reads the original once a second. Only text that it reads there with confidence counts. The same places are then read in the result, and the score is the share of characters that still match.
+- **Faces:** OpenCV's YuNet finds the faces in the original, at least 48 pixels wide and high. SFace then compares each with the same place in the result. The score is the share it takes for the same person, at its authors' threshold of 0.363.
+- **Invented detail:** both pictures are cut down to what is finer than the input could hold. One number is how much of that the result has, compared with the original. The other is how much of it matches the original: 100% for the original itself, about 0% for texture that has nothing to do with it. Detail that is slightly out of place counts as wrong too, so this test is strict. The text clips are left out.
+- **Drift:** on the 30-second clip, the largest colour shift against the first second, and how the amount of fine detail changes between the first and last five seconds. Both are measured against the input or Lanczos, so changes in the film itself don't count.
 
 ## Changes after the clips were locked
 

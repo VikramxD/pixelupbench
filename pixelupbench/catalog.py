@@ -30,6 +30,8 @@ class Clip:
     credit: str = ""
     conditions: tuple[str, ...] = CONDITIONS
     output: Optional[tuple[int, int]] = None  # instead of the size of the track
+    frames: Optional[int] = None  # instead of the usual number; such a clip is only in tracks that name it
+    warm_up: Optional[str] = None  # a shorter clip of the same size to warm up with
 
     @property
     def inputs(self) -> list[str]:
@@ -57,6 +59,7 @@ class Track:
     gpu: str
     output: tuple[int, int]
     clips: tuple[str, ...]
+    includes: Optional[str] = None  # a track whose results count here too, so that nothing runs twice
 
 
 @dataclass(frozen=True)
@@ -75,6 +78,9 @@ class Catalog:
     def seconds(self) -> float:
         """How long every clip is."""
         return self.frames / self.fps
+
+    def length(self, clip: Clip) -> int:
+        return clip.frames or self.frames
 
     def runs(self, track: str) -> list[Model]:
         return [m for m in self.models.values() if track in m.tracks]
@@ -101,8 +107,8 @@ def load(root: Path = ROOT) -> Catalog:
         models[entry["key"]] = Model(**{**entry, "tracks": tuple(entry["tracks"])})
     tracks = {}
     for key, entry in models_file["tracks"].items():
-        chosen = tuple(clips) if entry["clips"] == "all" else tuple(entry["clips"])
-        tracks[key] = Track(key, entry["title"], entry["gpu"], tuple(entry["output"]), chosen)
+        chosen = tuple(k for k, c in clips.items() if not c.frames) if entry["clips"] == "all" else tuple(entry["clips"])
+        tracks[key] = Track(key, entry["title"], entry["gpu"], tuple(entry["output"]), chosen, entry.get("includes"))
     for model in models.values():
         unknown = set(model.tracks) - set(tracks)
         if unknown:

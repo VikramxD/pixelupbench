@@ -95,9 +95,33 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
             ours, guides = (sum(pair[side] for pair in flickers) for side in (0, 1))
             row["flicker_ratio"] = round(ours / guides, 3)
             row["flicker_warning"] = row["flicker_ratio"] > FLICKER_WARNING
+        row.update(honesty(own, base, catalog))
         if fidelity:
             row["fidelity_psnr"] = round(sum(fidelity) / len(fidelity), 2)
     return {"track": track, "gpu": gpu, "usd_per_hour": round(hourly(gpu), 3), "models": rows, "picks": picks(catalog, track, rows)}
+
+
+def honesty(own: dict[str, dict], base: dict[str, dict], catalog: Catalog) -> dict:
+    """What the model made up, from the clips that have an original, and drift on the long clip."""
+    found = {}
+    rows = list(own.values())
+    if total := sum(r.get("text_total", 0) for r in rows):
+        found["text_kept"] = round(sum(r.get("text_right", 0) for r in rows) / total, 4)
+    if faces := sum(r.get("faces", 0) for r in rows):
+        found["face_likeness"] = round(sum(r["face_likeness"] * r["faces"] for r in rows if "faces" in r) / faces, 4)
+        found["faces_same"] = round(sum(r.get("faces_same", 0) for r in rows) / faces, 4)
+    detail = [r for name, r in own.items() if "detail_real" in r and catalog.clips[name.rsplit(".", 1)[0]].kind != "text"]
+    if detail:
+        found["detail_amount"] = round(geometric([max(r["detail_amount"], 1e-6) for r in detail]), 4)
+        found["detail_real"] = round(sum(r["detail_real"] for r in detail) / len(detail), 4)
+    for name, r in own.items():
+        if "colour_by_second" in r and name in base:
+            first = r["colour_by_second"][0]
+            found["colour_drift"] = round(max(abs(c - f) for s in r["colour_by_second"] for c, f in zip(s, first, strict=True)), 2)
+            relative = [a / b for a, b in zip(r["detail_by_second"], base[name]["detail_by_second"], strict=True)]
+            fifth = max(1, len(relative) // 6)
+            found["detail_drift"] = round(sum(relative[-fifth:]) / sum(relative[:fifth]) - 1, 4)
+    return found
 
 
 def picks(catalog: Catalog, track: str, rows: dict[str, dict]) -> dict[str, dict]:
@@ -146,6 +170,20 @@ def markdown(summary: dict) -> str:
             big = row["larger"]
             cost = f"${big['cost_per_minute_usd']:.2f}" if "cost_per_minute_usd" in big else "no GPU"
             lines.append(f"| {row['title']} | {big['fps']:.2f} | {big['peak_memory_gib']:.1f} GiB | {cost} |")
+    if any("text_kept" in row or "detail_real" in row for row in order):
+        share = lambda row, key: f"{row[key]:.0%}" if key in row else ""  # noqa: E731
+        lines += [
+            "", "What the models kept and what they made up, on clips with a known original:", "",
+            "| Model | Text still right | Faces still the same person | Fine detail, against the original | Fine detail that is real |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        lines += [
+            f"| {row['title']} | {share(row, 'text_kept')} | {share(row, 'faces_same')} | {share(row, 'detail_amount')} "
+            f"| {share(row, 'detail_real')} |" for row in order if "fps" in row
+        ]
+    if any("colour_drift" in row for row in order):
+        lines += ["", "Over 30 seconds:", "", "| Model | Largest colour shift, of 255 | Change in fine detail |", "| --- | --- | --- |"]
+        lines += [f"| {row['title']} | {row['colour_drift']:.1f} | {row['detail_drift']:+.0%} |" for row in order if "colour_drift" in row]
     return "\n".join(lines)
 
 

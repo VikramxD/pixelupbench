@@ -1,6 +1,6 @@
 """The voting page on Modal, for people who can't use the computer that holds the results.
 
-    modal run modal_bench.py::voting    # makes the copies for browsers and prints the key
+    modal run modal_bench.py::voting --track full    # makes the copies for browsers and prints the key
     modal deploy vote_app.py            # prints the address; add ?key=<key> to it
     modal app stop pixelupbench-vote    # when the voting is over
 
@@ -13,6 +13,7 @@ from pathlib import Path
 import modal
 
 DATA = Path("/data")
+TRACK = "full"
 app = modal.App("pixelupbench-vote")
 data = modal.Volume.from_name("pixelupbench-data", create_if_missing=True, version=2)
 image = (
@@ -29,5 +30,5 @@ image = (
 def page():
     from pixelupbench import vote
 
-    folder = DATA / "vote"
+    folder = DATA / vote.folder_name(TRACK)
     return vote.make_app(folder, key=(folder / "key").read_text().strip(), saved=data.commit)

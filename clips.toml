@@ -1,10 +1,11 @@
-# The ten clips of the pilot. Every model gets exactly these files.
+# The 40 clips of the 2026 edition, and one long one. Every model gets exactly these files.
 #
 # Do not train on any of these films, not only on the seconds used here.
 #
-# `frozen` was set once every clip had been checked by eye, before any model ran on them.
-# Nothing here may change once the first result exists.
-frozen = true
+# The ten clips of the pilot come first and have been locked since 24 December 2026.
+# `frozen` is set once every other clip has been checked by eye, before any model runs on them.
+# Nothing here may change once a result exists.
+frozen = false
 frames = 121
 fps = 24
 
@@ -43,6 +44,97 @@ interlaced = true  # a DV transfer with non-square pixels
 licence = "Public domain in the United States"
 credit = "Miles Brothers"
 licence_url = "https://archive.org/details/TripDownMarketStreetrBeforeTheFire"
+
+[films.netflix-narrator]
+title = "El Fuente: Narrator"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Narrator_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.netflix-dinner]
+title = "Chimera: DinnerScene"
+url = "https://media.xiph.org/video/derf/Chimera/Netflix_DinnerScene_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.netflix-bar]
+title = "Chimera: BarScene"
+url = "https://media.xiph.org/video/derf/Chimera/Netflix_BarScene_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.netflix-dance]
+title = "El Fuente: RitualDance"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_RitualDance_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.netflix-crosswalk]
+title = "El Fuente: Crosswalk"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Crosswalk_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.netflix-market-2]
+title = "El Fuente: FoodMarket2"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_FoodMarket2_4096x2160_60fps_10bit_420.y4m"
+licence = "CC BY 4.0"
+credit = "Netflix Open Content"
+licence_url = "https://opencontent.netflix.com/"
+
+[films.morevna-3]
+title = "Morevna, Episode 3"
+url = "https://upload.wikimedia.org/wikipedia/commons/a/a7/Morevna_Episode_3.0.2_%28English%29.webm"
+licence = "CC BY-SA 4.0"
+credit = "Morevna Project | morevnaproject.org"
+licence_url = "https://archive.org/details/morevna-ep.-3-0-2-english"
+
+[films.morevna-4]
+title = "Morevna, Episode 4"
+archive = "morevna-ep4"
+licence = "CC BY-SA 4.0"
+credit = "Morevna Project | morevnaproject.org"
+licence_url = "https://archive.org/details/morevna-ep4"
+
+[films.glass-half]
+title = "Glass Half"
+url = "https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4"
+licence = "CC BY 4.0"
+credit = "(CC) Blender Foundation | studio.blender.org"
+licence_url = "https://video.blender.org/w/64222c8a-c4c7-4b3b-9850-7fb2078edcf6"
+
+[films.duck-and-cover]
+title = "Duck and Cover (1951)"
+archive = "DuckandC1951"
+licence = "Public domain in the United States"
+credit = "Archer Productions, Prelinger Archives"
+licence_url = "https://archive.org/details/DuckandC1951"
+
+[films.design-for-dreaming]
+title = "Design for Dreaming (1956)"
+archive = "Designfo1956"
+licence = "Public domain in the United States"
+credit = "MPO Productions, Prelinger Archives"
+licence_url = "https://archive.org/details/Designfo1956"
+
+[films.kitchen-tape]
+title = "Dirty Little Secrets: Kitchen Food Safety (1996)"
+archive = "gov.ntis.ava19664vnb1.01"
+licence = "Public domain in the United States"
+credit = "U.S. Food and Drug Administration"
+licence_url = "https://archive.org/details/gov.ntis.ava19664vnb1.01"
+
+[films.yellowstone-tape]
+title = "Fantastic Yellowstone (1997)"
+archive = "gov.ntis.ava04043vnb1"
+licence = "Public domain in the United States"
+credit = "U.S. National Park Service"
+licence_url = "https://archive.org/details/gov.ntis.ava04043vnb1"
 
 # --- AI video, made with an open model at its native 1280x704 and upscaled to 2x --------------
 
@@ -137,3 +229,287 @@ kind = "old film"
 film = "market-street"
 start = 200.0
 truth = false
+
+# ===== the 30 clips that the full edition adds =====================================================
+
+# --- AI video, six from each of two generators ---------------------------------------------------
+
+[[clip]]
+key = "ai-hands"
+kind = "AI video"
+generator = "wan"
+prompt = "Extreme close-up of a potter's hands shaping a wet clay bowl on a spinning wheel, clay slip running between the fingers, warm workshop light, shallow depth of field"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-crowd"
+kind = "AI video"
+generator = "wan"
+prompt = "Wide shot of a crowded train platform at rush hour, dozens of commuters with bags walking in different directions, departure boards overhead, static camera, overcast daylight"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-coast"
+kind = "AI video"
+generator = "wan"
+prompt = "Aerial drone shot flying along a rugged green coastline, waves breaking on dark rocks, a white lighthouse on a cliff, seabirds, clear afternoon light"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-food"
+kind = "AI video"
+generator = "wan"
+prompt = "Macro shot of a chef slicing a ripe tomato on a wooden board, seeds and juice visible, knife moving steadily, herbs in the background, kitchen window light"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-car"
+kind = "AI video"
+generator = "wan"
+prompt = "A dusty red 1960s convertible drives along a desert highway at dusk, camera follows beside it, chrome reflections, mountains in the distance"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-fantasy"
+kind = "AI video"
+generator = "wan"
+prompt = "Fantasy film scene, a knight in engraved silver armour stands in a ruined cathedral, dust drifting in shafts of light, slow push in towards the helmet"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
+
+[[clip]]
+key = "ai-talk"
+kind = "AI video"
+generator = "motif"
+prompt = "A woman in her thirties with freckles and curly red hair talks to the camera in a bright living room, natural hand gestures, she laughs, medium close-up, soft window light"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+[[clip]]
+key = "ai-dog"
+kind = "AI video"
+generator = "motif"
+prompt = "A wet golden retriever shakes water off its coat on a sandy beach, droplets flying in the sunlight, slow motion, low camera angle, waves behind"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+[[clip]]
+key = "ai-dancer"
+kind = "AI video"
+generator = "motif"
+prompt = "A ballet dancer in a white costume turns across an empty wooden stage, a single spotlight, the fabric swirling, camera circles slowly around her"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+[[clip]]
+key = "ai-forest"
+kind = "AI video"
+generator = "motif"
+prompt = "A narrow path through a dense autumn forest, golden leaves falling, sunlight flickering through the branches, camera moves slowly forward along the path"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+[[clip]]
+key = "ai-city"
+kind = "AI video"
+generator = "motif"
+prompt = "A futuristic city at night seen from above, glass towers with thousands of lit windows, flying vehicles leaving light trails, light rain, slow pan to the right"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+[[clip]]
+key = "ai-anime"
+kind = "AI video"
+generator = "motif"
+prompt = "Hand-drawn anime style, a boy in a school uniform stands on a rooftop at sunset, wind moves his hair and jacket, detailed clouds, clean line art, soft colours"
+truth = false
+output = [2560, 1440]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench with Motif-Video-2B"
+
+# --- clips with a known original ------------------------------------------------------------------
+
+[[clip]]
+key = "narrator"
+kind = "people"
+film = "netflix-narrator"
+start = 0.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "dinner"
+kind = "people"
+film = "netflix-dinner"
+start = 0.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "bar"
+kind = "people"
+film = "netflix-bar"
+start = 0.0
+truth = true
+conditions = ["clean"]
+
+[[clip]]
+key = "dance"
+kind = "people"
+film = "netflix-dance"
+start = 0.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "crosswalk"
+kind = "people"
+film = "netflix-crosswalk"
+start = 0.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "actor"
+kind = "people"
+film = "tears-of-steel"
+start = 120.0
+truth = true
+conditions = ["clean"]
+
+[[clip]]
+key = "anime"
+kind = "animation"
+film = "morevna-3"
+start = 120.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "anime-2"
+kind = "animation"
+film = "morevna-4"
+start = 120.0
+truth = true
+conditions = ["clean"]
+
+[[clip]]
+key = "toon"
+kind = "animation"
+film = "glass-half"
+start = 60.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "credits"
+kind = "text"
+generator = "text-credits"
+truth = true
+conditions = ["compressed"]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench"
+
+[[clip]]
+key = "screen"
+kind = "text"
+generator = "text-screen"
+truth = true
+conditions = ["compressed"]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench"
+
+[[clip]]
+key = "signs"
+kind = "text"
+generator = "text-signs"
+truth = true
+conditions = ["clean"]
+licence = "CC0 1.0"
+credit = "Made for PixelUpBench"
+
+[[clip]]
+key = "subtitles"
+kind = "text"
+generator = "text-subtitles"
+film = "tears-of-steel"
+start = 200.0
+truth = true
+conditions = ["compressed"]
+
+[[clip]]
+key = "news"
+kind = "text"
+generator = "text-news"
+film = "netflix-market-2"
+start = 0.0
+truth = true
+conditions = ["compressed"]
+
+# --- old film and tape, so there is no original ---------------------------------------------------
+
+[[clip]]
+key = "film-1951"
+kind = "old film"
+film = "duck-and-cover"
+start = 60.0
+truth = false
+
+[[clip]]
+key = "film-1956"
+kind = "old film"
+film = "design-for-dreaming"
+start = 120.0
+truth = false
+
+[[clip]]
+key = "tape-kitchen"
+kind = "tape"
+film = "kitchen-tape"
+start = 120.0
+truth = false
+
+[[clip]]
+key = "tape-nature"
+kind = "tape"
+film = "yellowstone-tape"
+start = 120.0
+truth = false
+
+# --- 30 seconds without a cut, for drift. Not part of the vote ------------------------------------
+
+[[clip]]
+key = "long-ride"
+kind = "old film"
+film = "market-street"
+start = 230.0
+truth = false
+frames = 721
+warm_up = "old-film"

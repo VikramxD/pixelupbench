@@ -139,7 +139,8 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
         info = video.probe(data / "input" / f"{name}.mp4")
         size = info["width"], info["height"]
         if size not in warm:
-            warm[size] = _warm_up(engine, model, track, catalog, data, name, record)
+            shorter = catalog.clips[name.rsplit(".", 1)[0]].warm_up
+            warm[size] = _warm_up(engine, model, track, catalog, data, shorter or name, record)
         try:
             record["clips"][name] = (
                 {"failure": warm[size]} if warm[size] else _one(engine, model, track, catalog, data, name, out / f"{name}.mp4")

@@ -2,7 +2,7 @@
 
 A blind test of open video upscalers. **Which one do people prefer, does it stay true to the original, and will it run on your GPU?**
 
-> **Status, December 2026:** the pilot has run, and people haven't voted yet. **If you plan to vote, don't open `results/` first**: the automatic scores there could influence you. [METHOD.md](METHOD.md) says how the test works.
+> **Status, December 2026:** the pilot has run, and the full edition with 40 clips is being prepared. Its vote hasn't started. **If you plan to vote, don't open `results/` first**: the automatic scores there could influence you. [METHOD.md](METHOD.md) says how the test works.
 
 The pilot compares six open upscalers with plain resizing on 10 clips, four of them AI video:
 
@@ -21,8 +21,8 @@ git clone https://github.com/VikramxD/pixelupbench && cd pixelupbench
 pip install modal && modal setup
 
 modal run modal_bench.py::sheets                 # stills of the films, for choosing the clips
-modal run modal_bench.py::prepare                # clips and model weights
-modal run modal_bench.py::bench --track pilot    # run the seven entries and score them
+modal run modal_bench.py::prepare                # clips and model weights; clips that exist are kept
+modal run modal_bench.py::bench --track pilot    # run the seven entries and score them; `full` for all 40 clips
 modal run modal_bench.py::spent                  # estimated spending so far
 ```
 

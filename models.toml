@@ -13,7 +13,20 @@ same_results = ["f90cadbb6debed45bf94da1a8580ce8321ac2482", "c00de81c502ba9407cf
 title = "Pilot: the seven entries that people vote on"
 gpu = "L40S"
 output = [1920, 1080]
+clips = ["ai-face", "ai-street", "ai-animal", "ai-stylised", "face", "market", "fur", "cartoon", "text", "old-film"]
+
+[tracks.full]
+title = "The 40 clips that people vote on"
+gpu = "L40S"
+output = [1920, 1080]
 clips = "all"
+includes = "pilot"
+
+[tracks.long]
+title = "Drift over 30 seconds"
+gpu = "L40S"
+output = [1920, 1080]
+clips = ["long-ride"]
 
 [tracks.4k]
 title = "Speed and memory at 4K"
@@ -32,14 +45,14 @@ key = "lanczos"
 title = "Lanczos resize"
 type = "no AI"
 image = "frames"
-tracks = ["pilot", "4k", "small"]
+tracks = ["pilot", "full", "long", "4k", "small"]
 
 [[model]]
 key = "realesrgan"
 title = "Real-ESRGAN x4plus"
 type = "frame by frame"
 image = "frames"
-tracks = ["pilot", "4k", "small"]
+tracks = ["pilot", "full", "long", "4k", "small"]
 
 [[model]]
 key = "compact"
@@ -66,14 +79,14 @@ key = "flashvsr-plus"
 title = "FlashVSR+ Turbo"
 type = "video diffusion"
 image = "flashvsr"
-tracks = ["pilot", "4k", "small"]
+tracks = ["pilot", "full", "long", "4k", "small"]
 
 [[model]]
 key = "recavsr"
 title = "ReCaVSR"
 type = "video diffusion"
 image = "recavsr"
-tracks = ["pilot", "4k", "small"]
+tracks = ["pilot", "full", "long", "4k", "small"]
 
 [[model]]
 key = "recavsr-int8"
@@ -88,7 +101,7 @@ key = "relayvsr"
 title = "RelayVSR"
 type = "video diffusion"
 image = "relayvsr"
-tracks = ["pilot", "4k", "small"]
+tracks = ["pilot", "full", "long", "4k", "small"]
 
 [[model]]
 key = "seedvr2-3b"
@@ -110,7 +123,7 @@ key = "seedvr2-7b"
 title = "SeedVR2 7B"
 type = "video diffusion"
 image = "seedvr2"
-tracks = ["pilot", "4k"]
+tracks = ["pilot", "full", "long", "4k"]
 
 [[model]]
 key = "seedvr2-7b-q4"
@@ -125,7 +138,7 @@ key = "kandinsky-vsr"
 title = "Kandinsky VSR 2.0"
 type = "video diffusion"
 image = "kandinsky"
-tracks = ["pilot", "4k"]
+tracks = ["pilot", "full", "long", "4k"]
 
 [[model]]
 key = "kandinsky-vsr-q8"

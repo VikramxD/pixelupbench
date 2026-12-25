@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import video
+from . import texts, video
 from .catalog import REFERENCE_SIZE, Catalog, Clip
 
 SCALE = 4
@@ -94,7 +94,7 @@ def cut(source: str, clip: Clip, catalog: Catalog, target: Path) -> None:
         chain += ["scale='if(gt(sar,0),round(iw*sar/2)*2,iw)':ih:flags=lanczos", "setsar=1", CROP_16_9]
     target.parent.mkdir(parents=True, exist_ok=True)
     video.ffmpeg([
-        "-ss", clip.start, "-i", source, "-map", "0:v:0", "-an", "-frames:v", catalog.frames,
+        "-ss", clip.start, "-i", source, "-map", "0:v:0", "-an", "-frames:v", catalog.length(clip),
         "-vf", ",".join([*chain, video.TO_YUV, "setsar=1", "format=yuv444p"]), *video.LOSSLESS, target,
     ])
 
@@ -151,14 +151,29 @@ def render_text(target: Path, frames: int, fps: int) -> None:
     video.write(target, moving(), fps)
 
 
+def built(clip: Clip, data: Path) -> bool:
+    """Whether the files of a clip are there. They stay as they are once a model has seen them."""
+    needed = [data / "input" / f"{name}.mp4" for name in clip.inputs]
+    if clip.truth:
+        needed.append(data / "reference" / f"{clip.key}.mp4")
+    return all(path.exists() for path in needed)
+
+
 def build(clip: Clip, catalog: Catalog, data: Path, films: Path) -> None:
     """Make the files of one clip. AI clips must already have been generated."""
     if clip.truth:
         reference = data / "reference" / f"{clip.key}.mp4"
         if clip.generator == "text":
             render_text(reference, catalog.frames, catalog.fps)
+        elif clip.generator in texts.DRAWN:
+            video.write(reference, texts.DRAWN[clip.generator](catalog.frames), catalog.fps)
         else:
             cut(fetch_film(clip.film, films), clip, catalog, reference)
+            if clip.generator:  # text on top of the film
+                plain = reference.with_suffix(".film.mp4")
+                reference.replace(plain)
+                video.write(reference, texts.LAID_OVER[clip.generator](catalog.frames, video.read(plain)), catalog.fps)
+                plain.unlink()
         shrink(reference, data / "input", clip.key)
         made = [reference]
     else:
@@ -171,8 +186,8 @@ def build(clip: Clip, catalog: Catalog, data: Path, films: Path) -> None:
         made = [target]
     for path in made:
         frames = video.probe(path)["frames"]
-        if clip.generator != "wan" and frames != catalog.frames:
-            raise RuntimeError(f"{path.name} has {frames} frames, expected {catalog.frames}")
+        if clip.kind != "AI video" and frames != catalog.length(clip):
+            raise RuntimeError(f"{path.name} has {frames} frames, expected {catalog.length(clip)}")
 
 
 def fingerprints(data: Path) -> dict[str, str]:
