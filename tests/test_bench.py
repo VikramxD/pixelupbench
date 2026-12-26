@@ -318,6 +318,18 @@ def test_modal_file(monkeypatch):
         modal_bench.paid(Call(), "b", 1.0, "L40S", 6, 64, 3600)
     assert len(book) == 1 and modal
 
+    # A queue goes through its steps in order and stops at the first problem.
+    log: dict = {}
+    done = []
+    monkeypatch.setattr(modal_bench, "progress", log)
+    monkeypatch.setattr(modal_bench, "_paid", lambda function, label, limit, box, minutes, *args: done.append((label, minutes)) or {})
+    modal_bench.conduct.local(["ai", "clips@30", "score:full"], 30)
+    assert done == [("AI clips", 75), ("test clips", 30), ("scoring full", 90)] and log["log"][-1].endswith("all done")
+    assert "missing: ai-face.source" in str(log)
+    with pytest.raises(RuntimeError, match="unknown"):
+        modal_bench.conduct.local(["nonsense", "ai"], 30)
+    assert len(done) == 3 and "stopped" in log["log"][-1]
+
 
 def test_contact_sheet_of_some_seconds(tmp_path):
     video.write(tmp_path / "film.mp4", (np.full((90, 160, 3), n * 4, np.uint8) for n in range(48)), 24)

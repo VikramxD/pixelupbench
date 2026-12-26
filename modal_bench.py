@@ -6,6 +6,13 @@
     modal run modal_bench.py::voting                 # prepare the blind voting page
     modal run modal_bench.py::spent                  # estimated spending so far
 
+These stop when your computer sleeps. To leave everything to Modal, deploy the file and hand over a list of steps:
+
+    modal deploy modal_bench.py
+    modal run modal_bench.py::queue --steps ai,clips,weights:full,run:full,score:full
+    modal run modal_bench.py::state                  # what is done, any time later
+    modal run modal_bench.py::fetch --track full     # the results
+
 The limit counts every container this file starts, GPU, CPU and memory, over all commands.
 Before a container starts, its longest possible run has to fit in what is left.
 """
@@ -27,6 +34,7 @@ app = modal.App("pixelupbench")
 data = modal.Volume.from_name("pixelupbench-data", create_if_missing=True, version=2)
 weights = modal.Volume.from_name("pixelupbench-weights", create_if_missing=True, version=2)
 ledger = modal.Dict.from_name("pixelupbench-ledger", create_if_missing=True)
+progress = modal.Dict.from_name("pixelupbench-progress", create_if_missing=True)
 
 CATALOG = catalog.load(HERE)  # /root in a container, where the two .toml files are copied to
 SUITE = CATALOG.suite
@@ -434,9 +442,6 @@ def fetch_weights(models: list[str]) -> None:
         weights.commit()
 
 
-# --- commands ------------------------------------------------------------------------------------------
-
-
 def _paid(function, label, limit, box, minutes, *args):
     cores, gib = box["cpu"][0], box["memory"][0] / 1024
     options = {"timeout": minutes * 60, **({"gpu": box["gpu"]} if box.get("gpu") else {})}
@@ -452,6 +457,71 @@ def _download(remote: str, folder: Path) -> None:
         with open(target, "wb") as handle:
             for chunk in data.read_file(entry.path):
                 handle.write(chunk)
+
+
+def _bench_models(chosen, track: str, limit: float, minutes: int, redo: list[str], say=print) -> None:
+    box = {**GPU_BOX, "gpu": CATALOG.tracks[track].gpu}
+    for model in chosen:
+        try:
+            record = _paid(RUNNERS[model.image], f"{track} {model.key}", limit, box, minutes, model.key, track, redo)
+        except modal.exception.Error as error:  # a timeout or a lost container; its finished clips are saved
+            say(f"{model.key}: {type(error).__name__}: {error}")
+            continue
+        failed = record.get("failure") or [k for k, v in record["clips"].items() if "failure" in v]
+        say(f"{model.key}: {'problems: ' + str(failed) if failed else 'ok'}")
+
+
+def _step(step: str, limit: float, say) -> None:
+    """One step of a queue: a name, a track where it needs one, and the longest time in minutes, as run:full@180."""
+    step, _, longest = step.partition("@")
+    name, _, track = step.partition(":")
+    minutes = int(longest or 0)
+    if name == "ai":
+        _paid(generate, "AI clips", limit, GPU_BOX, minutes or 75)
+    elif name == "motif":
+        _paid(generate_motif, "AI clips, second generator", limit, GPU_BOX, minutes or 180)
+    elif name == "clips":
+        made = _paid(make_clips, "test clips", limit, CPU_BOX, minutes or 90, [])
+        missing = [name for clip in CATALOG.clips.values() for name in clip.inputs if name not in str(made)]
+        say(f"{len(made)} files, missing: {', '.join(missing) or 'none'}")
+    elif name == "weights":
+        _paid(fetch_weights, "model weights", limit, CPU_BOX, minutes or 80, [model.key for model in CATALOG.runs(track)])
+    elif name == "run":
+        if not CATALOG.frozen:
+            raise RuntimeError("clips.toml was not frozen when this was deployed")
+        _bench_models(CATALOG.runs(track), track, limit, minutes or 45, [], say)
+    elif name == "score":
+        _paid(score, f"scoring {track}", limit, {**GPU_BOX, "gpu": "L4"}, minutes or 90, track)
+    else:
+        raise ValueError(f"unknown step {step}")
+
+
+CONDUCTOR = {"cpu": (0.125, 0.125), "memory": (512, 512), "timeout": 86400}
+
+
+@app.function(image=cpu_image, max_containers=1, retries=0, scaledown_window=2, **CONDUCTOR)
+def conduct(steps: list[str], limit: float) -> None:
+    """Works through the steps on Modal, so that no computer has to stay awake. Stops at the first one that fails."""
+
+    def say(line: str) -> None:
+        print(line)
+        progress["log"] = [*progress.get("log", []), f"{time.strftime('%d %b %H:%M', time.gmtime())}  {line}"][-300:]
+
+    started = time.time()
+    try:
+        for step in steps:
+            say(f"{step}: started")
+            _step(step, limit, say)
+            say(f"{step}: finished, ${total():.2f} of ${limit:.2f}")
+        say("queue: all done")
+    except (Exception, SystemExit) as error:
+        say(f"queue: stopped, {type(error).__name__}: {error}")
+        raise RuntimeError(str(error)) from None
+    finally:
+        ledger[f"{started:.0f} queue"] = rate(None, 0.125, 0.5) * (time.time() - started)
+
+
+# --- commands ------------------------------------------------------------------------------------------
 
 
 @app.local_entrypoint()
@@ -502,16 +572,7 @@ def bench(
     chosen = CATALOG.runs(track)
     if models != "all":
         chosen = [m for m in chosen if m.key in models.split(",")]
-    box = {**GPU_BOX, "gpu": CATALOG.tracks[track].gpu}
-    for model in chosen:
-        try:
-            record = _paid(RUNNERS[model.image], f"{track} {model.key}", limit, box, minutes, model.key, track,
-                           [name for name in redo.split(",") if name])
-        except modal.exception.Error as error:  # a timeout or a lost container; its finished clips are saved
-            print(f"{model.key}: {type(error).__name__}: {error}")
-            continue
-        failed = record.get("failure") or [k for k, v in record["clips"].items() if "failure" in v]
-        print(f"{model.key}: {'problems: ' + str(failed) if failed else 'ok'}")
+    _bench_models(chosen, track, limit, minutes, [name for name in redo.split(",") if name])
     if scoring and track != "4k":  # there is no 4K original to compare with
         _paid(score, f"scoring {track}", limit, {**GPU_BOX, "gpu": "L4"}, 60, track)
         _download("scores", HERE / "results")
@@ -543,3 +604,37 @@ def spent():
     for entry, value in sorted(ledger.items()):
         print(f"${value:6.2f}  {entry}")
     print(f"${total():6.2f}  in total")
+
+
+@app.local_entrypoint()
+def queue(steps: str, limit: float = 20.0):
+    """Hand steps to the deployed app and return at once, as --steps ai,clips,weights:full,run:full@180,score:full"""
+    known = {"ai", "motif", "clips", "weights", "run", "score"}
+    chosen = [step for step in steps.split(",") if step]
+    for step in chosen:
+        name, _, track = step.partition("@")[0].partition(":")
+        if name not in known or (name in ("weights", "run", "score")) != (track in CATALOG.tracks):
+            raise SystemExit(f"unknown step {step}")
+    call = modal.Function.from_name("pixelupbench", "conduct").spawn(chosen, limit)
+    print(f"handed over as {call.object_id}; it goes on without this computer")
+
+
+@app.local_entrypoint()
+def state():
+    print("\n".join(progress.get("log", [])[-60:]) or "nothing yet")
+    print(f"${total():.2f} in total")
+
+
+@app.local_entrypoint()
+def fetch(track: str = "", clips: bool = False):
+    """Bring results of a track, or with --clips the test clips and their stills, to this computer."""
+    if clips:
+        (HERE / "results").mkdir(exist_ok=True)
+        (HERE / "results" / "clips.json").write_bytes(b"".join(data.read_file("clips.json")).rstrip() + b"\n")
+        for folder in ("reference", "input", "sheets"):
+            _download(folder, HERE / "build")
+    if track:
+        _download("raw", HERE / "results")
+        _download("scores", HERE / "results")
+        report.collect(CATALOG, HERE / "results")
+        print((HERE / "results" / f"{track}.md").read_text())
