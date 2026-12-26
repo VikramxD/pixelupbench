@@ -352,7 +352,7 @@ def generate_motif() -> None:
     for clip in todo:
         frames = pipe(
             prompt=clip.prompt, negative_prompt=MOTIF_AVOID, height=736, width=1280, num_frames=CATALOG.frames,
-            num_inference_steps=50, frame_rate=CATALOG.fps, output_type="np",
+            num_inference_steps=50, output_type="np",
             generator=torch.Generator("cuda").manual_seed(catalog.SEED),
         ).frames[0]
         frames = (np.asarray(frames)[:, 16:720] * 255).round().clip(0, 255).astype("uint8")
