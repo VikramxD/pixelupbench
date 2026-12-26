@@ -404,7 +404,7 @@ def make_clips(rebuild: list[str]) -> dict:
             str(made), DATA / "sheets" / f"clip-{clip.key}.jpg", CATALOG.length(clip) / CATALOG.fps / 16, count=16
         )
         data.commit()
-    found = clips.fingerprints(DATA)
+    found = clips.fingerprints(DATA, CATALOG.clips)
     (DATA / "clips.json").write_text(json.dumps(found, indent=2))
     data.commit()
     return found
@@ -475,7 +475,10 @@ def _bench_models(chosen, track: str, limit: float, minutes: int, redo: list[str
 
 
 def _step(step: str, limit: float, say) -> None:
-    """One step of a queue: a name, a track where it needs one, and the longest time in minutes, as run:full@180."""
+    """One step of a queue: a name, a track where it needs one, and the longest time in minutes, as run:full@180.
+
+    clips takes the clips to make again instead of a track, as clips:signs+news.
+    """
     step, _, longest = step.partition("@")
     name, _, track = step.partition(":")
     minutes = int(longest or 0)
@@ -484,7 +487,7 @@ def _step(step: str, limit: float, say) -> None:
     elif name == "motif":
         _paid(generate_motif, "AI clips, second generator", limit, GPU_BOX, minutes or 180)
     elif name == "clips":
-        made = _paid(make_clips, "test clips", limit, CPU_BOX, minutes or 90, [])
+        made = _paid(make_clips, "test clips", limit, CPU_BOX, minutes or 90, track.split("+") if track else [])
         missing = [name for clip in CATALOG.clips.values() for name in clip.inputs if name not in str(made)]
         say(f"{len(made)} files, missing: {', '.join(missing) or 'none'}")
     elif name == "weights":
@@ -616,7 +619,7 @@ def queue(steps: str, limit: float = 20.0):
     chosen = [step for step in steps.split(",") if step]
     for step in chosen:
         name, _, track = step.partition("@")[0].partition(":")
-        if name not in known or (name in ("weights", "run", "score")) != (track in CATALOG.tracks):
+        if name not in known or name != "clips" and (name in ("weights", "run", "score")) != (track in CATALOG.tracks):
             raise SystemExit(f"unknown step {step}")
     call = modal.Function.from_name("pixelupbench", "conduct").spawn(chosen, limit)
     print(f"handed over as {call.object_id}; it goes on without this computer")

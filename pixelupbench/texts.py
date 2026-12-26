@@ -11,6 +11,7 @@ import numpy as np
 
 SIZE = (1920, 1080)
 MONO = "DejaVuSansMono.ttf"
+SANS = "DejaVuSans.ttf"  # has the accented letters that Pillow's own font lacks
 
 
 def font(size: int, name: str | None = None):
@@ -55,7 +56,7 @@ def credits(frames: int) -> Iterator[np.ndarray]:
 
     sheet = Image.new("RGB", (SIZE[0] * 2, SIZE[1] * 2 + frames * 6), (6, 6, 8))
     draw = ImageDraw.Draw(sheet)
-    small, large = font(52), font(68)
+    small, large = font(48, SANS), font(64, SANS)
     y, index = 40, 0
     while y < sheet.height:
         role, name = CREDITS[index % len(CREDITS)]
@@ -132,12 +133,12 @@ def signs(frames: int) -> Iterator[np.ndarray]:
     for index, ((name, line, ground, ink), (title, rows)) in enumerate(zip(SHOPS, POSTERS, strict=True)):
         left = 60 + index * 1290
         draw.rectangle((left, 180, left + 1180, 560), fill=ground, outline=(40, 34, 30), width=10)
-        draw.text((left + 590, 310), name, font=font(124), fill=ink, anchor="mm")
-        draw.text((left + 590, 470), line, font=font(48), fill=ink, anchor="mm")
+        draw.text((left + 590, 310), name, font=font(102, SANS), fill=ink, anchor="mm")
+        draw.text((left + 590, 470), line, font=font(40, SANS), fill=ink, anchor="mm")
         draw.rectangle((left + 230, 760, left + 950, 1560), fill=(244, 240, 228), outline=(90, 84, 76), width=6)
-        draw.text((left + 590, 890), title, font=font(96), fill=(30, 30, 36), anchor="mm")
+        draw.text((left + 590, 890), title, font=font(84, SANS), fill=(30, 30, 36), anchor="mm")
         for at, text in enumerate(rows):
-            draw.text((left + 590, 1060 + at * 120), text, font=font(42), fill=(40, 40, 48), anchor="mm")
+            draw.text((left + 590, 1060 + at * 120), text, font=font(36, SANS), fill=(40, 40, 48), anchor="mm")
     rng = np.random.default_rng(42)
     width, height = SIZE[0] * 2, SIZE[1] * 2
     for index in range(frames):

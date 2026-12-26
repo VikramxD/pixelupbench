@@ -53,9 +53,9 @@ credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
 retime = 2  # 60 frames a second
 
-[films.netflix-dinner]
-title = "Chimera: DinnerScene"
-url = "https://media.xiph.org/video/derf/Chimera/Netflix_DinnerScene_4096x2160_60fps_10bit_420.y4m"
+[films.netflix-boxing]
+title = "El Fuente: BoxingPractice"
+url = "https://media.xiph.org/video/derf/ElFuente/Netflix_BoxingPractice_4096x2160_60fps_10bit_420.y4m"
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
@@ -381,9 +381,9 @@ truth = true
 conditions = ["compressed"]
 
 [[clip]]
-key = "dinner"
+key = "boxing"
 kind = "people"
-film = "netflix-dinner"
+film = "netflix-boxing"
 start = 0.0
 truth = true
 conditions = ["compressed"]
@@ -400,7 +400,7 @@ conditions = ["clean"]
 key = "dance"
 kind = "people"
 film = "netflix-dance"
-start = 0.0
+start = 2.7
 truth = true
 conditions = ["compressed"]
 

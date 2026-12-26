@@ -203,7 +203,7 @@ def build(clip: Clip, catalog: Catalog, data: Path, films: Path) -> None:
             raise RuntimeError(f"{path.name} has {frames} frames, expected {catalog.length(clip)}")
 
 
-def fingerprints(data: Path) -> dict[str, str]:
+def fingerprints(data: Path, clips) -> dict[str, str]:
     """SHA-256 of every clip file, published so that anyone can check they have the same clips."""
     files = sorted([*(data / "reference").glob("*.mp4"), *(data / "input").glob("*.mp4")])
-    return {str(p.relative_to(data)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    return {str(p.relative_to(data)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.name.split(".")[0] in clips}
