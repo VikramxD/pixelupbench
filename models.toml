@@ -1,0 +1,157 @@
+# What is tested, and where. Settings are the ones the Video Upscaling Suite ships with:
+# nothing is tuned per clip, and every model gets seed 42.
+
+[suite]
+repo = "https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper"
+commit = "32db11843e7bea5f3aed32cad248116cba1e150f"
+# Two defects of the suite showed up in the pilot, and the clips they touched were measured again:
+# f90cadb ran out of memory with SeedVR2 at 1080p, and c00de81 still darkened the corners of Kandinsky's frames.
+# Nothing else changed between the three, so other results of the older two are kept.
+same_results = ["f90cadbb6debed45bf94da1a8580ce8321ac2482", "c00de81c502ba9407cf79cbd9f5e81444eeee53c"]
+
+[tracks.pilot]
+title = "Pilot: the seven entries that people vote on"
+gpu = "L40S"
+output = [1920, 1080]
+clips = ["ai-face", "ai-street", "ai-animal", "ai-stylised", "face", "market", "fur", "cartoon", "text", "old-film"]
+
+[tracks.full]
+title = "The 40 clips that people vote on"
+gpu = "L40S"
+output = [1920, 1080]
+clips = "all"
+includes = "pilot"
+
+[tracks.long]
+title = "Drift over 30 seconds"
+gpu = "L40S"
+output = [1920, 1080]
+clips = ["long-ride"]
+
+[tracks.4k]
+title = "Speed and memory at 4K"
+gpu = "L40S"
+output = [3840, 2160]
+clips = ["face", "fur"]
+
+[tracks.small]
+title = "1080p on a 24 GB card"
+gpu = "L4"
+output = [1920, 1080]
+clips = ["face", "text", "fur"]
+
+[[model]]
+key = "lanczos"
+title = "Lanczos resize"
+type = "no AI"
+image = "frames"
+tracks = ["pilot", "full", "long", "4k", "small"]
+
+[[model]]
+key = "realesrgan"
+title = "Real-ESRGAN x4plus"
+type = "frame by frame"
+image = "frames"
+tracks = ["pilot", "full", "long", "4k", "small"]
+
+[[model]]
+key = "compact"
+title = "4xLSDIRCompactR3"
+type = "frame by frame"
+image = "frames"
+tracks = ["4k", "small"]
+weights = { repo = "Phips/4xLSDIRCompactR3", file = "4xLSDIRCompactR3.safetensors", size = 1247008 }
+licence = "CC BY 4.0"
+source = "https://huggingface.co/Phips/4xLSDIRCompactR3"
+
+[[model]]
+key = "realplksr"
+title = "4xNomosWebPhoto RealPLKSR"
+type = "frame by frame"
+image = "frames"
+tracks = ["4k", "small"]
+weights = { repo = "Phips/4xNomosWebPhoto_RealPLKSR", file = "4xNomosWebPhoto_RealPLKSR.safetensors", size = 29590440 }
+licence = "CC BY 4.0"
+source = "https://huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR"
+
+[[model]]
+key = "flashvsr-plus"
+title = "FlashVSR+ Turbo"
+type = "video diffusion"
+image = "flashvsr"
+tracks = ["pilot", "full", "long", "4k", "small"]
+
+[[model]]
+key = "recavsr"
+title = "ReCaVSR"
+type = "video diffusion"
+image = "recavsr"
+tracks = ["pilot", "full", "long", "4k", "small"]
+
+[[model]]
+key = "recavsr-int8"
+title = "ReCaVSR (int8)"
+type = "video diffusion"
+image = "recavsr"
+tracks = ["small"]
+variant_of = "recavsr"
+
+[[model]]
+key = "relayvsr"
+title = "RelayVSR"
+type = "video diffusion"
+image = "relayvsr"
+tracks = ["pilot", "full", "long", "4k", "small"]
+
+[[model]]
+key = "seedvr2-3b"
+title = "SeedVR2 3B"
+type = "video diffusion"
+image = "seedvr2"
+tracks = ["4k", "small"]
+
+[[model]]
+key = "seedvr2-3b-q8"
+title = "SeedVR2 3B (Q8)"
+type = "video diffusion"
+image = "seedvr2"
+tracks = ["small"]
+variant_of = "seedvr2-3b"
+
+[[model]]
+key = "seedvr2-7b"
+title = "SeedVR2 7B"
+type = "video diffusion"
+image = "seedvr2"
+tracks = ["pilot", "full", "long", "4k"]
+
+[[model]]
+key = "seedvr2-7b-q4"
+title = "SeedVR2 7B (Q4)"
+type = "video diffusion"
+image = "seedvr2"
+tracks = ["small"]
+variant_of = "seedvr2-7b"
+
+[[model]]
+key = "kandinsky-vsr"
+title = "Kandinsky VSR 2.0"
+type = "video diffusion"
+image = "kandinsky"
+tracks = ["pilot", "full", "long", "4k"]
+
+[[model]]
+key = "kandinsky-vsr-q8"
+title = "Kandinsky VSR 2.0 (Q8)"
+type = "video diffusion"
+image = "kandinsky"
+tracks = ["small"]
+variant_of = "kandinsky-vsr"
+
+# Left out, with the reason. These appear in the report too.
+[left_out]
+"Models that only upscale 2x" = "Every clip here needs 2.3x to 4x, so a second resize would be judged with them."
+"4xNomos2_hq_atd, 4xNomos8kSCHAT-S, Swin2SR, AuraSR and 4xDAT" = "They averaged 13 minutes or more per short clip in the 2024 runs. Too slow for video at this budget."
+"VEnhancer" = "Its authors published no licence, and it needs up to 80 GB of memory."
+"SwiftVR and Stream-STVSR" = "Their licences do not allow general use."
+"Paid services such as Topaz" = "This benchmark covers open models that you can run yourself."
