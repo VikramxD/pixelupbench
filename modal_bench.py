@@ -392,6 +392,9 @@ def make_clips(rebuild: list[str]) -> dict:
             continue
         print(clip.key)
         try:
+            if clip.film:
+                clips.fetch_film(clip.film, DATA / "films")
+                data.commit()  # a restarted container doesn't have to download it again
             clips.build(clip, CATALOG, DATA, DATA / "films")
         except Exception as error:  # one unreachable source should not stop the others
             print(f"NOT MADE: {clip.key}: {error}")
