@@ -337,17 +337,26 @@ def generate_motif() -> None:
     """AI clips from a second generator, with its authors' settings. Its 736 rows are cut to the 704 of the first."""
     import numpy as np
     import torch
-    from diffusers import MotifVideoPipeline
+    from diffusers import DPMSolverMultistepScheduler, MotifVideoPipeline
 
     from pixelupbench import clips, video
+
+    class Solver(DPMSolverMultistepScheduler):
+        """The solver and shift that the authors recommend.
+
+        The pipeline in diffusers 0.43 passes noise levels meant for another scheduler. Only their number is used here.
+        """
+
+        def set_timesteps(self, sigmas=None, device=None, mu=None):
+            super().set_timesteps(len(sigmas), device=device)
 
     todo = [c for c in CATALOG.clips.values()
             if c.generator == "motif" and not (DATA / "input" / f"{c.key}.source.mp4").exists()]
     if not todo:
         return
-    pipe = MotifVideoPipeline.from_pretrained(
-        "Motif-Technologies/Motif-Video-2B", torch_dtype=torch.bfloat16, cache_dir=WEIGHTS / "hub"
-    ).to("cuda")
+    name, hub = "Motif-Technologies/Motif-Video-2B", WEIGHTS / "hub"
+    solver = Solver.from_pretrained(name, subfolder="scheduler", cache_dir=hub)
+    pipe = MotifVideoPipeline.from_pretrained(name, scheduler=solver, torch_dtype=torch.bfloat16, cache_dir=hub).to("cuda")
     weights.commit()
     for clip in todo:
         frames = pipe(
