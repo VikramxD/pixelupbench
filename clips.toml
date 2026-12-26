@@ -103,7 +103,7 @@ retime = 1  # 25 frames a second
 
 [films.morevna-4]
 title = "Morevna, Episode 4"
-url = "https://archive.org/download/morevna-ep4/morevna-4.0.1-ru-hq.mp4"
+archive = "morevna-ep4"
 licence = "CC BY-SA 4.0"
 credit = "Morevna Project | morevnaproject.org"
 licence_url = "https://archive.org/details/morevna-ep4"
