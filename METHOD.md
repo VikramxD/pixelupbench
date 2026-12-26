@@ -32,13 +32,13 @@ Forty clips: the ten of the pilot and 30 new ones, of the same length and made t
 
 | Kind | Clips | Where they come from |
 | --- | --- | --- |
-| AI video | 16 | Ten made with Wan2.2-TI2V-5B, six with Motif-Video-2B |
+| AI video | 16 | 14 made with Wan2.2-TI2V-5B, two with Motif-Video-2B |
 | People | 8 | Netflix Open Content and Tears of Steel |
 | Text | 6 | Drawn for this benchmark, two of them over film, so every letter is known |
 | Animation | 5 | Big Buck Bunny, Sita Sings the Blues, Morevna and Glass Half |
 | Old film and tape | 5 | Public domain, 1906 to 1997 |
 
-AI video gets a ranking of its own, because most of these clips have no original to compare with. Motif-Video-2B makes 1280x736, and 16 rows are cut from the top and the bottom. It uses the video decoder of an older Wan model, so the two generators are not fully independent.
+AI video gets a ranking of its own, because these clips have no original to compare with. Six clips were planned from Motif-Video-2B, but each took an hour to make, so there are only two. The AI ranking therefore says most about Wan. Motif-Video-2B makes 1280x736, and 16 rows are cut from the top and the bottom. It uses the video decoder of an older Wan model, so the two generators are not fully independent.
 
 Results of the pilot count for its ten clips. They are not run again, because the files, the code and the GPU are the same.
 

@@ -248,7 +248,7 @@ truth = false
 
 # ===== the 30 clips that the full edition adds =====================================================
 
-# --- AI video, six from each of two generators ---------------------------------------------------
+# --- AI video, two of them from a second generator ---------------------------------------------------
 
 [[clip]]
 key = "ai-hands"
@@ -333,42 +333,42 @@ credit = "Made for PixelUpBench with Motif-Video-2B"
 [[clip]]
 key = "ai-dancer"
 kind = "AI video"
-generator = "motif"
+generator = "wan"
 prompt = "A ballet dancer in a white costume turns across an empty wooden stage, a single spotlight, the fabric swirling, camera circles slowly around her"
 truth = false
 output = [2560, 1440]
 licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Motif-Video-2B"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
 
 [[clip]]
 key = "ai-forest"
 kind = "AI video"
-generator = "motif"
+generator = "wan"
 prompt = "A narrow path through a dense autumn forest, golden leaves falling, sunlight flickering through the branches, camera moves slowly forward along the path"
 truth = false
 output = [2560, 1440]
 licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Motif-Video-2B"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
 
 [[clip]]
 key = "ai-city"
 kind = "AI video"
-generator = "motif"
+generator = "wan"
 prompt = "A futuristic city at night seen from above, glass towers with thousands of lit windows, flying vehicles leaving light trails, light rain, slow pan to the right"
 truth = false
 output = [2560, 1440]
 licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Motif-Video-2B"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
 
 [[clip]]
 key = "ai-anime"
 kind = "AI video"
-generator = "motif"
+generator = "wan"
 prompt = "Hand-drawn anime style, a boy in a school uniform stands on a rooftop at sunset, wind moves his hair and jacket, detailed clouds, clean line art, soft colours"
 truth = false
 output = [2560, 1440]
 licence = "CC0 1.0"
-credit = "Made for PixelUpBench with Motif-Video-2B"
+credit = "Made for PixelUpBench with Wan2.2-TI2V-5B"
 
 # --- clips with a known original ------------------------------------------------------------------
 
