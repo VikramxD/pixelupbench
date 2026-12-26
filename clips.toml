@@ -51,6 +51,7 @@ url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Narrator_4096x2160_60f
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.netflix-dinner]
 title = "Chimera: DinnerScene"
@@ -58,6 +59,7 @@ url = "https://media.xiph.org/video/derf/Chimera/Netflix_DinnerScene_4096x2160_6
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.netflix-bar]
 title = "Chimera: BarScene"
@@ -65,6 +67,7 @@ url = "https://media.xiph.org/video/derf/Chimera/Netflix_BarScene_4096x2160_60fp
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.netflix-dance]
 title = "El Fuente: RitualDance"
@@ -72,6 +75,7 @@ url = "https://media.xiph.org/video/derf/ElFuente/Netflix_RitualDance_4096x2160_
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.netflix-crosswalk]
 title = "El Fuente: Crosswalk"
@@ -79,6 +83,7 @@ url = "https://media.xiph.org/video/derf/ElFuente/Netflix_Crosswalk_4096x2160_60
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.netflix-market-2]
 title = "El Fuente: FoodMarket2"
@@ -86,6 +91,7 @@ url = "https://media.xiph.org/video/derf/ElFuente/Netflix_FoodMarket2_4096x2160_
 licence = "CC BY 4.0"
 credit = "Netflix Open Content"
 licence_url = "https://opencontent.netflix.com/"
+retime = 2  # 60 frames a second
 
 [films.morevna-3]
 title = "Morevna, Episode 3"
@@ -93,6 +99,7 @@ url = "https://upload.wikimedia.org/wikipedia/commons/a/a7/Morevna_Episode_3.0.2
 licence = "CC BY-SA 4.0"
 credit = "Morevna Project | morevnaproject.org"
 licence_url = "https://archive.org/details/morevna-ep.-3-0-2-english"
+retime = 1  # 25 frames a second
 
 [films.morevna-4]
 title = "Morevna, Episode 4"
@@ -100,6 +107,7 @@ archive = "morevna-ep4"
 licence = "CC BY-SA 4.0"
 credit = "Morevna Project | morevnaproject.org"
 licence_url = "https://archive.org/details/morevna-ep4"
+retime = 1  # 25 frames a second
 
 [films.glass-half]
 title = "Glass Half"
@@ -114,6 +122,7 @@ archive = "DuckandC1951"
 licence = "Public domain in the United States"
 credit = "Archer Productions, Prelinger Archives"
 licence_url = "https://archive.org/details/DuckandC1951"
+telecine = true
 
 [films.design-for-dreaming]
 title = "Design for Dreaming (1956)"
@@ -121,6 +130,7 @@ archive = "Designfo1956"
 licence = "Public domain in the United States"
 credit = "MPO Productions, Prelinger Archives"
 licence_url = "https://archive.org/details/Designfo1956"
+telecine = true
 
 [films.kitchen-tape]
 title = "Dirty Little Secrets: Kitchen Food Safety (1996)"
@@ -128,6 +138,9 @@ archive = "gov.ntis.ava19664vnb1.01"
 licence = "Public domain in the United States"
 credit = "U.S. Food and Drug Administration"
 licence_url = "https://archive.org/details/gov.ntis.ava19664vnb1.01"
+interlaced = true
+retime = 1  # 30 frames a second
+edge = 16
 
 [films.yellowstone-tape]
 title = "Fantastic Yellowstone (1997)"
@@ -135,6 +148,9 @@ archive = "gov.ntis.ava04043vnb1"
 licence = "Public domain in the United States"
 credit = "U.S. National Park Service"
 licence_url = "https://archive.org/details/gov.ntis.ava04043vnb1"
+interlaced = true
+retime = 1  # 30 frames a second
+edge = 16
 
 # --- AI video, made with an open model at its native 1280x704 and upscaled to 2x --------------
 
@@ -400,7 +416,7 @@ conditions = ["compressed"]
 key = "actor"
 kind = "people"
 film = "tears-of-steel"
-start = 120.0
+start = 240.0
 truth = true
 conditions = ["clean"]
 
@@ -408,7 +424,7 @@ conditions = ["clean"]
 key = "anime"
 kind = "animation"
 film = "morevna-3"
-start = 120.0
+start = 264.0
 truth = true
 conditions = ["compressed"]
 
@@ -416,7 +432,7 @@ conditions = ["compressed"]
 key = "anime-2"
 kind = "animation"
 film = "morevna-4"
-start = 120.0
+start = 345.0
 truth = true
 conditions = ["clean"]
 
@@ -424,7 +440,7 @@ conditions = ["clean"]
 key = "toon"
 kind = "animation"
 film = "glass-half"
-start = 60.0
+start = 28.0
 truth = true
 conditions = ["compressed"]
 
@@ -460,7 +476,7 @@ key = "subtitles"
 kind = "text"
 generator = "text-subtitles"
 film = "tears-of-steel"
-start = 200.0
+start = 270.0
 truth = true
 conditions = ["compressed"]
 
@@ -479,28 +495,28 @@ conditions = ["compressed"]
 key = "film-1951"
 kind = "old film"
 film = "duck-and-cover"
-start = 60.0
+start = 434.0
 truth = false
 
 [[clip]]
 key = "film-1956"
 kind = "old film"
 film = "design-for-dreaming"
-start = 120.0
+start = 184.0
 truth = false
 
 [[clip]]
 key = "tape-kitchen"
 kind = "tape"
 film = "kitchen-tape"
-start = 120.0
+start = 134.0
 truth = false
 
 [[clip]]
 key = "tape-nature"
 kind = "tape"
 film = "yellowstone-tape"
-start = 120.0
+start = 1277.0
 truth = false
 
 # --- 30 seconds without a cut, for drift. Not part of the vote ------------------------------------

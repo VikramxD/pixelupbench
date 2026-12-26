@@ -42,6 +42,8 @@ AI video gets a ranking of its own, because most of these clips have no original
 
 Results of the pilot count for its ten clips. They are not run again, because the files, the code and the GPU are the same.
 
+Clips have 24 frames per second. The Netflix films (60), Morevna (25) and the two tapes (30) are slowed down a little instead of dropping frames unevenly: from Netflix every second frame is used. The films from the 1950s are put back into their original frames, and the tapes are deinterlaced.
+
 One more clip is 30 seconds long and shows drift. It is not part of the vote.
 
 ## What is measured

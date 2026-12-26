@@ -31,25 +31,31 @@ WEB_ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "32", "-pix_fmt", 
 CROP_16_9 = "crop='min(iw,floor(ih*16/9/2)*2)':'min(ih,floor(iw*9/16/2)*2)'"
 
 
+AGENT = {"User-Agent": "video-benchmark/1.0"}  # some hosts refuse clients without a name
+
+
 def fetch_film(film: dict, folder: Path) -> str:
-    """A path or URL that ffmpeg can read. Zipped films are downloaded and unpacked."""
+    """A path or URL that ffmpeg can read. Films are downloaded once, and unpacked if zipped. Only the huge raw files
+    are read from where they are, because their clips start at the first frame."""
     url = film.get("url")
     if not url:  # an archive.org item: take its largest video
         item = film["archive"]
-        with urllib.request.urlopen(f"https://archive.org/metadata/{item}", timeout=60) as reply:
+        with urllib.request.urlopen(urllib.request.Request(f"https://archive.org/metadata/{item}", headers=AGENT), timeout=60) as reply:
             files = json.load(reply)["files"]
         videos = [f for f in files if f["name"].lower().endswith((".mpeg", ".mpg", ".mp4", ".mov", ".avi"))]
         best = max(videos, key=lambda f: int(f.get("size", 0)))
         url = f"https://archive.org/download/{item}/{urllib.request.quote(best['name'])}"
-    if not url.endswith(".zip"):
+    if url.endswith(".y4m"):
         return url
     folder.mkdir(parents=True, exist_ok=True)
-    archive = folder / url.rsplit("/", 1)[1]
+    archive = folder / urllib.request.unquote(url.rsplit("/", 1)[1])
     if not archive.exists():
         partial = archive.with_suffix(".part")
-        with urllib.request.urlopen(url, timeout=60) as reply, open(partial, "wb") as target:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=60) as reply, open(partial, "wb") as target:
             shutil.copyfileobj(reply, target, 1 << 22)
         partial.replace(archive)
+    if archive.suffix != ".zip":
+        return str(archive)
     with zipfile.ZipFile(archive) as bundle:
         name = next(n for n in bundle.namelist() if n.endswith((".mp4", ".mov")) and "/." not in n)
         unpacked = folder / Path(name).name
@@ -85,9 +91,16 @@ def contact_sheet(
 
 def cut(source: str, clip: Clip, catalog: Catalog, target: Path) -> None:
     """Take the chosen seconds, crop to 16:9 and bring them to a fixed size and frame rate."""
+    film = clip.film
     chain = [f"fps={catalog.fps}"]
-    if clip.film.get("interlaced"):
+    if step := film.get("retime"):  # every nth frame, played at our speed: slower than life, but without uneven steps
+        chain = [f"framestep={step}", f"settb=1/{catalog.fps}", "setpts=N", *chain]
+    if film.get("interlaced"):
         chain.insert(0, "bwdif=mode=send_frame:deint=all")
+    if film.get("telecine"):  # 24 film frames spread over 30 video frames: put them together again
+        chain = ["fieldmatch=order=tff", "yadif=deint=interlaced", "decimate", *chain]
+    if edge := film.get("edge"):  # black or damaged columns at the sides
+        chain.append(f"crop=iw-{2 * edge}:ih")
     if clip.truth:
         chain += [CROP_16_9, f"scale={REFERENCE_SIZE[0]}:{REFERENCE_SIZE[1]}:flags=lanczos"]
     else:  # keep the real pixels: only an even crop, and square pixels if the source has others
