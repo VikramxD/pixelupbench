@@ -9,6 +9,7 @@ frames can come out sharper, so the picture snaps into focus again and again.
 from __future__ import annotations
 
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,6 @@ from . import video
 
 INTERVALS = range(2, 25)  # in frames; a clip of 121 frames holds the longest one five times
 TREND = INTERVALS[-1] + 1  # slower changes than this belong to the scene
-CLEAR_SHARE, CLEAR_JUMP = 0.5, 0.05  # both are needed to call it a beat
 
 
 def sharpness(path: Path) -> np.ndarray:
@@ -63,8 +63,26 @@ def beat(result: np.ndarray, resized: np.ndarray) -> dict:
     return {"beat_every": every, "beat_share": round(shares[every], 3), "beat_jump": round(float(np.ptp(shapes[every])), 4)}
 
 
-def is_clear(row: dict) -> bool:
-    return row["beat_share"] >= CLEAR_SHARE and row["beat_jump"] >= CLEAR_JUMP
+def add_missing(scores: dict, videos: Path) -> list[str]:
+    """Add the beat to scored rows that lack it, clip by clip. Returns the rows whose video is not the one scored."""
+    changed = []
+    with ThreadPoolExecutor(4) as pool:
+        for name in scores["lanczos"]:
+            lacking = {}
+            for model, rows in scores.items():
+                if name in rows and "beat_share" not in rows[name]:
+                    path = videos / model / f"{name}.mp4"
+                    if path.exists() and rows[name]["stamp"].partition("-")[2] == video.fingerprint(path):
+                        lacking[model] = path
+                    else:
+                        changed.append(f"{model} {name}")
+            if not lacking:
+                continue
+            plain = pool.submit(sharpness, videos / "lanczos" / f"{name}.mp4")
+            sharp = {m: plain if m == "lanczos" else pool.submit(sharpness, path) for m, path in lacking.items()}
+            for model, found in sharp.items():
+                scores[model][name].update(beat(found.result(), plain.result()))
+    return changed
 
 
 if __name__ == "__main__":

@@ -31,3 +31,15 @@ What the models kept and what they made up, on clips with a known original:
 | FlashVSR+ Turbo | 63% | 62% | 119% | 14% |
 | Real-ESRGAN x4plus | 49% | 49% | 86% | 16% |
 | Lanczos resize | 47% | 55% | 12% | 15% |
+
+Sharpness that jumps at a steady interval:
+
+| Model | Clips with a clear beat | Interval | Average jump |
+| --- | --- | --- | --- |
+| SeedVR2 7B | 4 of 40 | 10 frames | 20% |
+| RelayVSR | 24 of 40 | 15 frames | 24% |
+| ReCaVSR | 3 of 40 | 24 frames | 12% |
+| Kandinsky VSR 2.0 | 3 of 40 | 24 frames | 14% |
+| FlashVSR+ Turbo | 3 of 40 | 24 frames | 23% |
+| Real-ESRGAN x4plus | 1 of 40 | 24 frames | 6% |
+| Lanczos resize | 0 of 40 | none |  |

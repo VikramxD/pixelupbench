@@ -36,6 +36,11 @@ def probe(path: Path | str) -> dict:
     return stream
 
 
+def fingerprint(path: Path) -> str:
+    """Changes when a video is made again."""
+    return f"{path.stat().st_size}-{path.stat().st_mtime_ns}"
+
+
 def read(path: Path, brightness: bool = False) -> Iterator[np.ndarray]:
     """uint8 RGB frames, one at a time. With ``brightness``, only the stored luma, which is much faster."""
     info = probe(path)

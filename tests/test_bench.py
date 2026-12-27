@@ -157,18 +157,31 @@ def test_a_steady_beat_is_found(tmp_path):
 
     plain = clip("plain", lambda i: 0.2)
     snaps = beat.beat(clip("snaps", lambda i: 0.2 + 0.4 * (i % 15 == 0)), plain)
-    assert snaps["beat_every"] == 15 and beat.is_clear(snaps) and snaps["beat_jump"] > 0.2
-    assert not beat.is_clear(beat.beat(clip("steady", lambda i: 0.5), plain))
-    assert not beat.is_clear(beat.beat(clip("focus pull", lambda i: i / 120), plain))
+    assert snaps["beat_every"] == 15 and report.is_clear(snaps) and snaps["beat_jump"] > 0.2
+    assert not report.is_clear(beat.beat(clip("steady", lambda i: 0.5), plain))
+    assert not report.is_clear(beat.beat(clip("focus pull", lambda i: i / 120), plain))
     # A beat that is in the film already is not the model's.
     film = clip("film", lambda i: 0.2 + 0.4 * (i % 12 == 0))
-    assert not beat.is_clear(beat.beat(film * 1.3, film))
+    assert not report.is_clear(beat.beat(film * 1.3, film))
+
+
+def test_a_missing_beat_is_added_to_the_video_that_was_scored(tmp_path):
+    frame = np.random.default_rng(3).integers(0, 255, (64, 96, 3), np.uint8)
+    scores = {}
+    for model in ("lanczos", "same", "remade"):
+        path = tmp_path / model / "text.clean.mp4"
+        video.write(path, [frame] * 30, 24)
+        scores[model] = {"text.clean": {"psnr": 30.0, "stamp": f"2-{video.fingerprint(path)}"}}
+    video.write(tmp_path / "remade" / "text.clean.mp4", [frame] * 29, 24)
+    assert beat.add_missing(scores, tmp_path) == ["remade text.clean"]
+    assert scores["same"]["text.clean"]["beat_share"] == 0 and scores["same"]["text.clean"]["psnr"] == 30
+    assert "beat_share" not in scores["remade"]["text.clean"]
 
 
 def test_chance_is_not_a_beat():
     rng = np.random.default_rng(2)
     found = [beat.beat(1 + rng.normal(0, 0.05, 121), np.ones(121)) for _ in range(200)]
-    assert not any(map(beat.is_clear, found))
+    assert not any(map(report.is_clear, found))
     assert beat.beat(np.ones(6), np.ones(6))["beat_every"] is None
 
 

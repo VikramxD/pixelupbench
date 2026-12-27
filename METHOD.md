@@ -68,7 +68,7 @@ The full edition also checks what a model kept and what it made up. These tests 
 
 - **SeedVR2 7B** ran out of memory at 1080p because of a setting in the suite. That was fixed and those clips were run again.
 - **Kandinsky VSR 2.0** had dark frame corners, caused by a rounding limit in its own code. The suite now avoids it, and all its clips were run again. Upstream's own code still has the defect.
-- **The steady beat** was added after the pilot, because RelayVSR showed one that the flicker score missed. Its limits were set with the pilot's results in view. On the voting page's copies of the ten pilot clips, RelayVSR has a clear beat every 15 frames in eight, which is how often its large model redraws a frame. No other model has a clear beat at one interval in more than two, and none of the five originals has any. The official scores don't include it yet.
+- **The steady beat** was added after the pilot, because RelayVSR showed one that the flicker score missed. Its limits were set with the pilot's results in view. The 30 clips that came after are the fair test: RelayVSR has a clear beat every 15 frames in 16 of them, and in 24 of all 40. That is how often its large model redraws a frame. No other model has a clear beat at one interval in more than four of the 40. SeedVR2 has a weaker one, every 10 frames in most AI clips and every 18 in many 1080p clips, which matches how often the suite starts a new batch of frames for it.
 - **The cartoon clip** cuts to a new scene on its very last frame. All entries got the same input, so it stays.
 
 ## What this can't tell you

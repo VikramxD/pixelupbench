@@ -8,11 +8,11 @@ from collections import Counter
 from pathlib import Path
 from typing import Optional
 
-from .beat import is_clear
 from .catalog import CONDITIONS, Catalog
 
 CLOSE_CALL = 0.05  # differences below 5% are called a tie
 FLICKER_WARNING = 1.25  # 25% more frame-to-frame change than the original
+CLEAR_SHARE, CLEAR_JUMP = 0.5, 0.05  # a steady beat needs both to count
 
 # USD per second on Modal, read on 2026-12-23 from https://modal.com/pricing.
 GPU_PRICE = {None: 0.0, "L4": 0.000206, "L40S": 0.000553}
@@ -103,6 +103,10 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
         if fidelity:
             row["fidelity_psnr"] = round(sum(fidelity) / len(fidelity), 2)
     return {"track": track, "gpu": gpu, "usd_per_hour": round(hourly(gpu), 3), "models": rows, "picks": picks(catalog, track, rows)}
+
+
+def is_clear(row: dict) -> bool:
+    return row["beat_share"] >= CLEAR_SHARE and row["beat_jump"] >= CLEAR_JUMP
 
 
 def steady_beat(rows: list[dict]) -> dict:

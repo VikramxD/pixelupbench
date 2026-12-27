@@ -207,7 +207,7 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
             if not made:
                 continue
             reference = data / "reference" / f"{clip.key}.mp4" if clip.truth else None
-            stamps = {model: f"{VERSION}-{path.stat().st_size}-{path.stat().st_mtime_ns}" for model, path in made.items()}
+            stamps = {model: f"{VERSION}-{video.fingerprint(path)}" for model, path in made.items()}
             kept = {m: (previous or {}).get(m, {}).get(name, {}) for m in made}
             kept = {m: row for m, row in kept.items() if row.get("stamp") == stamps[m]}
             for model, row in kept.items():

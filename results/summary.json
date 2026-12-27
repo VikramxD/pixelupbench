@@ -266,6 +266,10 @@
         "faces_same": 0.5511,
         "detail_amount": 0.1227,
         "detail_real": 0.1485,
+        "beat": {
+          "clips": 0,
+          "of": 40
+        },
         "fidelity_psnr": 44.91
       },
       "realesrgan": {
@@ -301,6 +305,12 @@
         "faces_same": 0.4886,
         "detail_amount": 0.8573,
         "detail_real": 0.1614,
+        "beat": {
+          "every": 24,
+          "clips": 1,
+          "of": 40,
+          "jump": 0.0646
+        },
         "fidelity_psnr": 33.79
       },
       "flashvsr-plus": {
@@ -336,6 +346,12 @@
         "faces_same": 0.625,
         "detail_amount": 1.1917,
         "detail_real": 0.1441,
+        "beat": {
+          "every": 24,
+          "clips": 3,
+          "of": 40,
+          "jump": 0.2323
+        },
         "fidelity_psnr": 28.71
       },
       "recavsr": {
@@ -371,6 +387,12 @@
         "faces_same": 0.5909,
         "detail_amount": 0.8635,
         "detail_real": 0.1591,
+        "beat": {
+          "every": 24,
+          "clips": 3,
+          "of": 40,
+          "jump": 0.1161
+        },
         "fidelity_psnr": 29.28
       },
       "relayvsr": {
@@ -406,6 +428,12 @@
         "faces_same": 0.6932,
         "detail_amount": 0.8263,
         "detail_real": 0.1994,
+        "beat": {
+          "every": 15,
+          "clips": 24,
+          "of": 40,
+          "jump": 0.235
+        },
         "fidelity_psnr": 31.72
       },
       "seedvr2-7b": {
@@ -441,6 +469,12 @@
         "faces_same": 0.8523,
         "detail_amount": 0.9918,
         "detail_real": 0.1921,
+        "beat": {
+          "every": 10,
+          "clips": 4,
+          "of": 40,
+          "jump": 0.2043
+        },
         "fidelity_psnr": 32.81
       },
       "kandinsky-vsr": {
@@ -476,6 +510,12 @@
         "faces_same": 0.6307,
         "detail_amount": 0.7633,
         "detail_real": 0.1195,
+        "beat": {
+          "every": 24,
+          "clips": 3,
+          "of": 40,
+          "jump": 0.1375
+        },
         "fidelity_psnr": 28.91
       }
     },

@@ -3,6 +3,7 @@
     modal run modal_bench.py::sheets                 # stills of the source films, to choose the clips
     modal run modal_bench.py::prepare                # AI clips, test clips and model weights
     modal run modal_bench.py::bench --track pilot    # run the models, score them, fetch the results
+    modal run modal_bench.py::beats --track full     # add the steady beat to older scores, without a GPU
     modal run modal_bench.py::voting                 # prepare the blind voting page
     modal run modal_bench.py::spent                  # estimated spending so far
 
@@ -445,6 +446,20 @@ def fetch_weights(models: list[str]) -> None:
         weights.commit()
 
 
+@app.function(image=cpu_image, **CPU_BOX)
+def add_beats(track: str) -> tuple[dict, list[str]]:
+    """The steady beat for clips that were scored before it was measured. Their other scores stay as they are."""
+    from pixelupbench import beat
+
+    data.reload()
+    target = DATA / "scores" / f"{track}.json"
+    scores = json.loads(target.read_text())
+    changed = beat.add_missing(scores, DATA / "output" / track)
+    target.write_text(json.dumps(scores, indent=2))
+    data.commit()
+    return scores, changed
+
+
 def _paid(function, label, limit, box, minutes, *args):
     cores, gib = box["cpu"][0], box["memory"][0] / 1024
     options = {"timeout": minutes * 60, **({"gpu": box["gpu"]} if box.get("gpu") else {})}
@@ -586,6 +601,16 @@ def bench(
         _download("scores", HERE / "results")
     _download("raw", HERE / "results")
     report.collect(CATALOG, HERE / "results")
+    print((HERE / "results" / f"{track}.md").read_text())
+
+
+@app.local_entrypoint()
+def beats(track: str = "full", limit: float = 20.0, minutes: int = 40):
+    """Add the steady beat to clips that are scored already, without a GPU."""
+    scores, changed = _paid(add_beats, f"steady beat {track}", limit, CPU_BOX, minutes, track)
+    (HERE / "results" / "scores" / f"{track}.json").write_text(json.dumps(scores, indent=2))
+    report.collect(CATALOG, HERE / "results")
+    print(f"skipped, because the video changed since it was scored: {', '.join(changed) or 'none'}")
     print((HERE / "results" / f"{track}.md").read_text())
 
 
