@@ -1,0 +1,51 @@
+{
+  "model": "seedvr2-3b",
+  "track": "small",
+  "seed": 42,
+  "machine": {
+    "python": "3.12.10",
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gib": 22.1,
+    "driver": "620.70.10"
+  },
+  "suite": "32db11843e7bea5f3aed32cad248116cba1e150f",
+  "clips": {
+    "face.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 762.377,
+      "fps": 0.159,
+      "peak_memory_gib": 20.52,
+      "peak_allocated_gib": 17.93,
+      "low_memory_mode": false
+    },
+    "text.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 759.055,
+      "fps": 0.159,
+      "peak_memory_gib": 20.52,
+      "peak_allocated_gib": 17.93,
+      "low_memory_mode": false
+    }
+  },
+  "load_seconds": 10.0,
+  "warmup_seconds_by_clip": {
+    "face.compressed": 777.1
+  }
+}

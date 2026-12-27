@@ -229,5 +229,642 @@
         "close": []
       }
     }
+  },
+  "full": {
+    "track": "full",
+    "gpu": "L40S",
+    "usd_per_hour": 2.785,
+    "models": {
+      "lanczos": {
+        "title": "Lanczos resize",
+        "type": "no AI",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 151.61,
+        "peak_memory_gib": 0.43,
+        "low_memory_mode": false,
+        "larger": {
+          "fps": 51.84,
+          "peak_memory_gib": 0.43,
+          "low_memory_mode": false
+        },
+        "load_seconds": null,
+        "quality": 1.0,
+        "quality_by_kind": {
+          "people": 1.0,
+          "animation": 1.0,
+          "text": 1.0
+        },
+        "quality_by_condition": {
+          "clean": 1.0,
+          "compressed": 1.0
+        },
+        "flicker_ratio": 0.957,
+        "flicker_warning": false,
+        "text_kept": 0.4713,
+        "face_likeness": 0.5151,
+        "faces_same": 0.5511,
+        "detail_amount": 0.1227,
+        "detail_real": 0.1485,
+        "fidelity_psnr": 44.91
+      },
+      "realesrgan": {
+        "title": "Real-ESRGAN x4plus",
+        "type": "frame by frame",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 3.86,
+        "peak_memory_gib": 3.06,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.289,
+        "larger": {
+          "fps": 0.9,
+          "peak_memory_gib": 6.81,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 1.237
+        },
+        "load_seconds": 1.8,
+        "quality": 0.7431,
+        "quality_by_kind": {
+          "people": 0.8125,
+          "animation": 0.8934,
+          "text": 0.5658
+        },
+        "quality_by_condition": {
+          "clean": 0.9502,
+          "compressed": 0.6806
+        },
+        "flicker_ratio": 1.393,
+        "flicker_warning": true,
+        "text_kept": 0.4893,
+        "face_likeness": 0.4791,
+        "faces_same": 0.4886,
+        "detail_amount": 0.8573,
+        "detail_real": 0.1614,
+        "fidelity_psnr": 33.79
+      },
+      "flashvsr-plus": {
+        "title": "FlashVSR+ Turbo",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 4.62,
+        "peak_memory_gib": 13.93,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.241,
+        "larger": {
+          "fps": 2.68,
+          "peak_memory_gib": 19.98,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.416
+        },
+        "load_seconds": 10.0,
+        "quality": 0.688,
+        "quality_by_kind": {
+          "people": 0.6973,
+          "animation": 0.7655,
+          "text": 0.6184
+        },
+        "quality_by_condition": {
+          "clean": 0.9248,
+          "compressed": 0.6191
+        },
+        "flicker_ratio": 1.861,
+        "flicker_warning": true,
+        "text_kept": 0.6273,
+        "face_likeness": 0.5322,
+        "faces_same": 0.625,
+        "detail_amount": 1.1917,
+        "detail_real": 0.1441,
+        "fidelity_psnr": 28.71
+      },
+      "recavsr": {
+        "title": "ReCaVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 12.32,
+        "peak_memory_gib": 15.53,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.09,
+        "larger": {
+          "fps": 6.66,
+          "peak_memory_gib": 18.71,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.167
+        },
+        "load_seconds": 7.7,
+        "quality": 0.5992,
+        "quality_by_kind": {
+          "people": 0.6234,
+          "animation": 0.6386,
+          "text": 0.5389
+        },
+        "quality_by_condition": {
+          "clean": 0.846,
+          "compressed": 0.5297
+        },
+        "flicker_ratio": 1.661,
+        "flicker_warning": true,
+        "text_kept": 0.4158,
+        "face_likeness": 0.5279,
+        "faces_same": 0.5909,
+        "detail_amount": 0.8635,
+        "detail_real": 0.1591,
+        "fidelity_psnr": 29.28
+      },
+      "relayvsr": {
+        "title": "RelayVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 22.75,
+        "peak_memory_gib": 16.8,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.049,
+        "larger": {
+          "fps": 5.89,
+          "peak_memory_gib": 24.6,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 0.189
+        },
+        "load_seconds": 7.0,
+        "quality": 0.5823,
+        "quality_by_kind": {
+          "people": 0.6466,
+          "animation": 0.6013,
+          "text": 0.493
+        },
+        "quality_by_condition": {
+          "clean": 0.821,
+          "compressed": 0.5151
+        },
+        "flicker_ratio": 1.241,
+        "flicker_warning": false,
+        "text_kept": 0.5648,
+        "face_likeness": 0.5368,
+        "faces_same": 0.6932,
+        "detail_amount": 0.8263,
+        "detail_real": 0.1994,
+        "fidelity_psnr": 31.72
+      },
+      "seedvr2-7b": {
+        "title": "SeedVR2 7B",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 0.55,
+        "peak_memory_gib": 37.89,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 2.014,
+        "larger": {
+          "fps": 0.29,
+          "peak_memory_gib": 37.63,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 3.808
+        },
+        "load_seconds": 4.7,
+        "quality": 0.5445,
+        "quality_by_kind": {
+          "people": 0.632,
+          "animation": 0.5923,
+          "text": 0.416
+        },
+        "quality_by_condition": {
+          "clean": 0.7209,
+          "compressed": 0.4926
+        },
+        "flicker_ratio": 1.39,
+        "flicker_warning": true,
+        "text_kept": 0.865,
+        "face_likeness": 0.6044,
+        "faces_same": 0.8523,
+        "detail_amount": 0.9918,
+        "detail_real": 0.1921,
+        "fidelity_psnr": 32.81
+      },
+      "kandinsky-vsr": {
+        "title": "Kandinsky VSR 2.0",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 1.02,
+        "peak_memory_gib": 24.04,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 1.097,
+        "larger": {
+          "fps": 0.68,
+          "peak_memory_gib": 38.45,
+          "low_memory_mode": false,
+          "cost_per_minute_usd": 1.628
+        },
+        "load_seconds": 59.8,
+        "quality": 0.6839,
+        "quality_by_kind": {
+          "people": 0.7484,
+          "animation": 0.7716,
+          "text": 0.5486
+        },
+        "quality_by_condition": {
+          "clean": 0.8697,
+          "compressed": 0.6277
+        },
+        "flicker_ratio": 1.147,
+        "flicker_warning": false,
+        "text_kept": 0.3875,
+        "face_likeness": 0.5279,
+        "faces_same": 0.6307,
+        "detail_amount": 0.7633,
+        "detail_real": 0.1195,
+        "fidelity_psnr": 28.91
+      }
+    },
+    "picks": {
+      "people": {
+        "best": "recavsr",
+        "close": [
+          "seedvr2-7b",
+          "relayvsr"
+        ]
+      },
+      "animation": {
+        "best": "seedvr2-7b",
+        "close": [
+          "relayvsr"
+        ]
+      },
+      "text": {
+        "best": "seedvr2-7b",
+        "close": []
+      }
+    }
+  },
+  "small": {
+    "track": "small",
+    "gpu": "L4",
+    "usd_per_hour": 1.536,
+    "models": {
+      "lanczos": {
+        "title": "Lanczos resize",
+        "type": "no AI",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 82.46,
+        "peak_memory_gib": 0.19,
+        "low_memory_mode": false,
+        "load_seconds": null,
+        "quality": 1.0,
+        "quality_by_kind": {
+          "people": 1.0,
+          "text": 1.0,
+          "animation": 1.0
+        },
+        "quality_by_condition": {
+          "clean": 1.0,
+          "compressed": 1.0
+        },
+        "flicker_ratio": 1.024,
+        "flicker_warning": false,
+        "text_kept": 0.3978,
+        "face_likeness": 0.9148,
+        "faces_same": 1.0,
+        "detail_amount": 0.2449,
+        "detail_real": 0.2163,
+        "fidelity_psnr": 43.6
+      },
+      "realesrgan": {
+        "title": "Real-ESRGAN x4plus",
+        "type": "frame by frame",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 1.16,
+        "peak_memory_gib": 1.94,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.53,
+        "load_seconds": 4.9,
+        "quality": 0.7046,
+        "quality_by_kind": {
+          "people": 0.7612,
+          "text": 0.4835,
+          "animation": 0.9504
+        },
+        "quality_by_condition": {
+          "clean": 0.9504,
+          "compressed": 0.6067
+        },
+        "flicker_ratio": 1.61,
+        "flicker_warning": true,
+        "text_kept": 0.4344,
+        "face_likeness": 0.9034,
+        "faces_same": 1.0,
+        "detail_amount": 1.2261,
+        "detail_real": 0.1546,
+        "fidelity_psnr": 31.26
+      },
+      "compact": {
+        "title": "4xLSDIRCompactR3",
+        "type": "frame by frame",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 32.29,
+        "peak_memory_gib": 0.35,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.019,
+        "load_seconds": 0.8,
+        "quality": 1.1163,
+        "quality_by_kind": {
+          "people": 1.356,
+          "text": 0.6667,
+          "animation": 1.5388
+        },
+        "quality_by_condition": {
+          "clean": 1.5388,
+          "compressed": 0.9508
+        },
+        "flicker_ratio": 1.834,
+        "flicker_warning": true,
+        "text_kept": 0.3527,
+        "face_likeness": 0.8524,
+        "faces_same": 1.0,
+        "detail_amount": 2.9948,
+        "detail_real": 0.0626,
+        "fidelity_psnr": 28.12
+      },
+      "realplksr": {
+        "title": "4xNomosWebPhoto RealPLKSR",
+        "type": "frame by frame",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 1.55,
+        "peak_memory_gib": 0.92,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.397,
+        "load_seconds": 1.6,
+        "quality": 0.675,
+        "quality_by_kind": {
+          "people": 0.8184,
+          "text": 0.621,
+          "animation": 0.6051
+        },
+        "quality_by_condition": {
+          "clean": 0.6051,
+          "compressed": 0.7129
+        },
+        "flicker_ratio": 1.735,
+        "flicker_warning": true,
+        "text_kept": 0.4742,
+        "face_likeness": 0.9065,
+        "faces_same": 1.0,
+        "detail_amount": 1.5623,
+        "detail_real": 0.1396,
+        "fidelity_psnr": 33.44
+      },
+      "flashvsr-plus": {
+        "title": "FlashVSR+ Turbo",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 1.47,
+        "peak_memory_gib": 10.94,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.418,
+        "load_seconds": 18.4,
+        "quality": 0.5722,
+        "quality_by_kind": {
+          "people": 0.7307,
+          "text": 0.3818,
+          "animation": 0.6713
+        },
+        "quality_by_condition": {
+          "clean": 0.6713,
+          "compressed": 0.5282
+        },
+        "flicker_ratio": 1.951,
+        "flicker_warning": true,
+        "text_kept": 0.5255,
+        "face_likeness": 0.9203,
+        "faces_same": 1.0,
+        "detail_amount": 1.5541,
+        "detail_real": 0.1297,
+        "fidelity_psnr": 29.77
+      },
+      "recavsr": {
+        "title": "ReCaVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 3.66,
+        "peak_memory_gib": 15.0,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.168,
+        "load_seconds": 13.8,
+        "quality": 0.5469,
+        "quality_by_kind": {
+          "people": 0.572,
+          "text": 0.3515,
+          "animation": 0.8138
+        },
+        "quality_by_condition": {
+          "clean": 0.8138,
+          "compressed": 0.4484
+        },
+        "flicker_ratio": 1.735,
+        "flicker_warning": true,
+        "text_kept": 0.4538,
+        "face_likeness": 0.9187,
+        "faces_same": 1.0,
+        "detail_amount": 1.2752,
+        "detail_real": 0.1389,
+        "fidelity_psnr": 28.53
+      },
+      "recavsr-int8": {
+        "title": "ReCaVSR (int8)",
+        "type": "video diffusion",
+        "variant_of": "recavsr",
+        "status": "ok",
+        "fps": 3.94,
+        "peak_memory_gib": 11.16,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.156,
+        "load_seconds": 8.7,
+        "quality": 0.5457,
+        "quality_by_kind": {
+          "people": 0.57,
+          "text": 0.352,
+          "animation": 0.81
+        },
+        "quality_by_condition": {
+          "clean": 0.81,
+          "compressed": 0.4479
+        },
+        "flicker_ratio": 1.732,
+        "flicker_warning": true,
+        "text_kept": 0.4521,
+        "face_likeness": 0.9186,
+        "faces_same": 1.0,
+        "detail_amount": 1.2578,
+        "detail_real": 0.1395,
+        "fidelity_psnr": 28.58
+      },
+      "relayvsr": {
+        "title": "RelayVSR",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 8.2,
+        "peak_memory_gib": 13.47,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 0.075,
+        "load_seconds": 9.6,
+        "quality": 0.5372,
+        "quality_by_kind": {
+          "people": 0.5905,
+          "text": 0.395,
+          "animation": 0.6646
+        },
+        "quality_by_condition": {
+          "clean": 0.6646,
+          "compressed": 0.4829
+        },
+        "flicker_ratio": 1.165,
+        "flicker_warning": false,
+        "text_kept": 0.5039,
+        "face_likeness": 0.9077,
+        "faces_same": 1.0,
+        "detail_amount": 0.9303,
+        "detail_real": 0.2047,
+        "fidelity_psnr": 30.64
+      },
+      "seedvr2-3b": {
+        "title": "SeedVR2 3B",
+        "type": "video diffusion",
+        "variant_of": null,
+        "status": "ok",
+        "fps": 0.16,
+        "peak_memory_gib": 20.52,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 3.863,
+        "load_seconds": 10.0,
+        "quality": 0.4709,
+        "quality_by_kind": {
+          "people": 0.6654,
+          "text": 0.3333
+        },
+        "quality_by_condition": {
+          "compressed": 0.4709
+        },
+        "flicker_ratio": 1.692,
+        "flicker_warning": true,
+        "text_kept": 0.6117,
+        "face_likeness": 0.9067,
+        "faces_same": 1.0,
+        "detail_amount": 0.8568,
+        "detail_real": 0.1454,
+        "fidelity_psnr": 31.93
+      },
+      "seedvr2-3b-q8": {
+        "title": "SeedVR2 3B (Q8)",
+        "type": "video diffusion",
+        "variant_of": "seedvr2-3b",
+        "status": "ok",
+        "fps": 0.16,
+        "peak_memory_gib": 20.52,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 3.8,
+        "load_seconds": 1.1,
+        "quality": 0.4701,
+        "quality_by_kind": {
+          "people": 0.6648,
+          "text": 0.3324
+        },
+        "quality_by_condition": {
+          "compressed": 0.4701
+        },
+        "flicker_ratio": 1.693,
+        "flicker_warning": true,
+        "text_kept": 0.613,
+        "face_likeness": 0.9068,
+        "faces_same": 1.0,
+        "detail_amount": 0.859,
+        "detail_real": 0.1453,
+        "fidelity_psnr": 31.92
+      },
+      "seedvr2-7b-q4": {
+        "title": "SeedVR2 7B (Q4)",
+        "type": "video diffusion",
+        "variant_of": "seedvr2-7b",
+        "status": "ok",
+        "fps": 0.14,
+        "peak_memory_gib": 20.54,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 4.282,
+        "load_seconds": 9.1,
+        "quality": 0.4881,
+        "quality_by_kind": {
+          "people": 0.7286,
+          "text": 0.327
+        },
+        "quality_by_condition": {
+          "compressed": 0.4881
+        },
+        "flicker_ratio": 1.613,
+        "flicker_warning": true,
+        "text_kept": 0.6012,
+        "face_likeness": 0.9096,
+        "faces_same": 1.0,
+        "detail_amount": 1.0249,
+        "detail_real": 0.1143,
+        "fidelity_psnr": 31.74
+      },
+      "kandinsky-vsr-q8": {
+        "title": "Kandinsky VSR 2.0 (Q8)",
+        "type": "video diffusion",
+        "variant_of": "kandinsky-vsr",
+        "status": "ok",
+        "fps": 0.33,
+        "peak_memory_gib": 14.89,
+        "low_memory_mode": false,
+        "cost_per_minute_usd": 1.87,
+        "load_seconds": 109.8,
+        "quality": 0.6655,
+        "quality_by_kind": {
+          "people": 0.6947,
+          "text": 0.4503,
+          "animation": 0.9422
+        },
+        "quality_by_condition": {
+          "clean": 0.9422,
+          "compressed": 0.5593
+        },
+        "flicker_ratio": 1.352,
+        "flicker_warning": true,
+        "text_kept": 0.4535,
+        "face_likeness": 0.9368,
+        "faces_same": 1.0,
+        "detail_amount": 1.548,
+        "detail_real": 0.0815,
+        "fidelity_psnr": 28.63
+      }
+    },
+    "picks": {
+      "people": {
+        "best": "recavsr-int8",
+        "close": [
+          "recavsr",
+          "relayvsr"
+        ]
+      },
+      "text": {
+        "best": "seedvr2-7b-q4",
+        "close": [
+          "seedvr2-3b-q8",
+          "seedvr2-3b"
+        ]
+      },
+      "animation": {
+        "best": "realplksr",
+        "close": []
+      }
+    }
   }
 }

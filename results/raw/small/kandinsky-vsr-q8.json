@@ -1,0 +1,69 @@
+{
+  "model": "kandinsky-vsr-q8",
+  "track": "small",
+  "seed": 42,
+  "machine": {
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gib": 22.1,
+    "driver": "620.70.10"
+  },
+  "suite": "32db11843e7bea5f3aed32cad248116cba1e150f",
+  "clips": {
+    "face.compressed": {
+      "suite": "32db11843e7bea5f3aed32cad248116cba1e150f",
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 347.042,
+      "fps": 0.349,
+      "peak_memory_gib": 14.89,
+      "peak_allocated_gib": 13.48,
+      "low_memory_mode": false
+    },
+    "text.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 382.891,
+      "fps": 0.316,
+      "peak_memory_gib": 14.89,
+      "peak_allocated_gib": 13.48,
+      "low_memory_mode": false
+    },
+    "fur.clean": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 374.666,
+      "fps": 0.323,
+      "peak_memory_gib": 14.89,
+      "peak_allocated_gib": 13.48,
+      "low_memory_mode": false
+    }
+  },
+  "load_seconds": 109.8,
+  "warmup_seconds_by_clip": {
+    "face.compressed": 552.7,
+    "text.compressed": 634.7
+  }
+}

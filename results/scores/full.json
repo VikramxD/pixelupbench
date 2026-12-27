@@ -1,0 +1,2893 @@
+{
+  "flashvsr-plus": {
+    "ai-face.source": {
+      "fidelity_psnr": 29.51376,
+      "musiq": 53.92111,
+      "flicker": 4.1507,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-111671834-1798125187148909700"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 26.52375,
+      "musiq": 54.86878,
+      "flicker": 4.1309,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-154043719-1798125241965900863"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 29.09969,
+      "musiq": 62.71257,
+      "flicker": 4.0474,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-125287416-1798125296945891878"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 29.25296,
+      "musiq": 62.34979,
+      "flicker": 1.4184,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-94950599-1798125351977359845"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 31.8638,
+      "psnr": 28.86549,
+      "ssim": 0.83133,
+      "lpips": 0.24687,
+      "dists": 0.1058,
+      "flicker": 2.784,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.725,
+      "detail_real": 0.1126,
+      "face_likeness": 0.9149,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-82535239-1798126087809206658"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 30.40751,
+      "psnr": 26.62931,
+      "ssim": 0.69803,
+      "lpips": 0.46513,
+      "dists": 0.17709,
+      "flicker": 4.9243,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.8281,
+      "detail_real": 0.0711,
+      "face_likeness": 0.1941,
+      "faces": 8,
+      "faces_same": 0,
+      "stamp": "2-64215231-1798125436389868625"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 30.61245,
+      "psnr": 28.57856,
+      "ssim": 0.82738,
+      "lpips": 0.15129,
+      "dists": 0.064,
+      "flicker": 3.796,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 1.3423,
+      "detail_real": 0.1487,
+      "stamp": "2-75365396-1798125468757863145"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 28.50021,
+      "psnr": 26.31244,
+      "ssim": 0.87323,
+      "lpips": 0.27139,
+      "dists": 0.17343,
+      "flicker": 2.5773,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.6774,
+      "detail_real": 0.1573,
+      "stamp": "2-49487456-1798125505090856962"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 26.75864,
+      "psnr": 20.93082,
+      "ssim": 0.89297,
+      "lpips": 0.08502,
+      "dists": 0.22628,
+      "flicker": 3.7071,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.5405,
+      "detail_real": 0.3929,
+      "text_right": 2127,
+      "text_total": 4015,
+      "stamp": "2-63346554-1798125538792540998"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.78324,
+      "musiq": 45.5981,
+      "flicker": 9.4151,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-94580666-1798126142753787086"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 31.84161,
+      "musiq": 61.11389,
+      "flicker": 2.279,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-108579452-1798337328640720764"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 27.46489,
+      "musiq": 56.91463,
+      "flicker": 2.3174,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-105936334-1798337373854357263"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 27.19214,
+      "musiq": 66.08091,
+      "flicker": 4.8166,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-171692514-1798337420928941472"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 31.70845,
+      "musiq": 54.77466,
+      "flicker": 1.697,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-105509096-1798337466117585761"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 30.90946,
+      "musiq": 63.9004,
+      "flicker": 3.6294,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-113737727-1798337511864216374"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 27.9243,
+      "musiq": 45.88199,
+      "flicker": 2.7289,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-121248290-1798337558398826291"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 32.98572,
+      "musiq": 59.72629,
+      "flicker": 1.7866,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-106908016-1798337604316457250"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 29.50049,
+      "musiq": 51.84867,
+      "flicker": 4.6251,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-126432126-1798337649685106908"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 32.9121,
+      "musiq": 54.3949,
+      "flicker": 1.6683,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-118025261-1798337695544744104"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 22.66566,
+      "musiq": 59.32349,
+      "flicker": 8.7356,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-248275831-1798337744318296876"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 25.20405,
+      "musiq": 50.64446,
+      "flicker": 3.369,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-145856184-1798337791307904508"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 29.74433,
+      "musiq": 46.20685,
+      "flicker": 0.9548,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-105070903-1798337836578564707"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 29.71403,
+      "psnr": 27.20226,
+      "ssim": 0.84549,
+      "lpips": 0.22511,
+      "dists": 0.09512,
+      "flicker": 2.2727,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 2.0119,
+      "detail_real": 0.125,
+      "face_likeness": 0.383,
+      "faces": 49,
+      "faces_same": 26,
+      "stamp": "2-61264736-1798337902896604608"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 30.34577,
+      "psnr": 25.96737,
+      "ssim": 0.78334,
+      "lpips": 0.26762,
+      "dists": 0.12038,
+      "flicker": 3.7837,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.8334,
+      "detail_real": 0.1281,
+      "face_likeness": 0.2709,
+      "faces": 15,
+      "faces_same": 1,
+      "stamp": "2-69081102-1798337930469224919"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 34.51368,
+      "psnr": 32.6962,
+      "ssim": 0.83599,
+      "lpips": 0.3642,
+      "dists": 0.16785,
+      "flicker": 0.9965,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 1.912,
+      "detail_real": 0.0858,
+      "face_likeness": 0.6455,
+      "faces": 10,
+      "faces_same": 9,
+      "stamp": "2-63672726-1798337957363996848"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 29.75239,
+      "psnr": 25.94725,
+      "ssim": 0.72367,
+      "lpips": 0.35864,
+      "dists": 0.15489,
+      "flicker": 5.5041,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.9593,
+      "detail_real": 0.048,
+      "face_likeness": 0.3555,
+      "faces": 15,
+      "faces_same": 7,
+      "stamp": "2-70047098-1798337984095208423"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 29.87145,
+      "psnr": 28.39949,
+      "ssim": 0.84643,
+      "lpips": 0.24766,
+      "dists": 0.11287,
+      "flicker": 3.8814,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 1.0947,
+      "detail_real": 0.1491,
+      "face_likeness": 0.4564,
+      "faces": 36,
+      "faces_same": 24,
+      "stamp": "2-68694979-1798338011370404349"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 32.98639,
+      "psnr": 29.80663,
+      "ssim": 0.8108,
+      "lpips": 0.19123,
+      "dists": 0.06104,
+      "flicker": 3.314,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 1.2593,
+      "detail_real": 0.0678,
+      "face_likeness": 0.9686,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-84309183-1798338038445606543"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 29.97634,
+      "psnr": 26.14552,
+      "ssim": 0.7878,
+      "lpips": 0.19251,
+      "dists": 0.11232,
+      "flicker": 3.4872,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.6734,
+      "detail_real": 0.2126,
+      "stamp": "2-68350332-1798338065995795102"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 26.44841,
+      "psnr": 26.42377,
+      "ssim": 0.93859,
+      "lpips": 0.10973,
+      "dists": 0.0758,
+      "flicker": 1.3015,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 3.17,
+      "detail_real": 0.483,
+      "stamp": "2-56106899-1798338092707008703"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 28.52557,
+      "psnr": 25.81616,
+      "ssim": 0.82041,
+      "lpips": 0.18308,
+      "dists": 0.13473,
+      "flicker": 2.2476,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.8318,
+      "detail_real": 0.0844,
+      "stamp": "2-63975488-1798338119691214580"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 30.30687,
+      "psnr": 23.23201,
+      "ssim": 0.71507,
+      "lpips": 0.05421,
+      "dists": 0.25661,
+      "flicker": 3.1918,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.3591,
+      "detail_real": 0.3596,
+      "text_right": 2582,
+      "text_total": 3204,
+      "stamp": "2-39313259-1798338146432427903"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 21.8706,
+      "psnr": 20.46515,
+      "ssim": 0.61371,
+      "lpips": 0.15771,
+      "dists": 0.26399,
+      "flicker": 2.9114,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.5415,
+      "detail_real": 0.2567,
+      "text_right": 2825,
+      "text_total": 4471,
+      "stamp": "2-51960737-1798338173600628951"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 25.1229,
+      "psnr": 23.14466,
+      "ssim": 0.82813,
+      "lpips": 0.18445,
+      "dists": 0.20277,
+      "flicker": 4.1388,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 1.228,
+      "detail_real": 0.2738,
+      "text_right": 949,
+      "text_total": 1753,
+      "stamp": "2-63767091-1798338200662893163"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 27.30783,
+      "psnr": 24.52032,
+      "ssim": 0.78404,
+      "lpips": 0.30045,
+      "dists": 0.14218,
+      "flicker": 6.4923,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.7089,
+      "detail_real": 0.2746,
+      "text_right": 192,
+      "text_total": 233,
+      "stamp": "2-76533524-1798338228141025854"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 26.64701,
+      "psnr": 21.69026,
+      "ssim": 0.61412,
+      "lpips": 0.29491,
+      "dists": 0.12863,
+      "flicker": 7.1343,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.5836,
+      "detail_real": 0.1932,
+      "text_right": 621,
+      "text_total": 1144,
+      "stamp": "2-93278264-1798338255629218280"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 23.00151,
+      "musiq": 48.08408,
+      "flicker": 10.4547,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-90221452-1798338309358819983"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 25.93272,
+      "musiq": 53.78183,
+      "flicker": 3.1545,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-60065636-1798338336845120004"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 32.02988,
+      "musiq": 39.05804,
+      "flicker": 1.8188,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-57200638-1798338391658710221"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 26.70586,
+      "musiq": 46.57008,
+      "flicker": 10.5044,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-97984007-1798338419636833591"
+    }
+  },
+  "kandinsky-vsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 28.72488,
+      "musiq": 51.08799,
+      "flicker": 3.1888,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-101763894-1798138284908144353"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 25.30559,
+      "musiq": 51.70881,
+      "flicker": 2.5821,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-138203351-1798138463588578323"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 30.47659,
+      "musiq": 54.77964,
+      "flicker": 3.2682,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-118667556-1798164579149142067"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 29.20679,
+      "musiq": 66.3262,
+      "flicker": 1.3487,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-102485488-1798164768166101330"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 31.05617,
+      "psnr": 28.87988,
+      "ssim": 0.87124,
+      "lpips": 0.22155,
+      "dists": 0.11,
+      "flicker": 1.5322,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.5448,
+      "detail_real": 0.107,
+      "face_likeness": 0.9321,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-68109609-1798164991468052388"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 28.27229,
+      "psnr": 25.84875,
+      "ssim": 0.70095,
+      "lpips": 0.50687,
+      "dists": 0.21334,
+      "flicker": 3.8779,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.5099,
+      "detail_real": 0.0796,
+      "face_likeness": 0.234,
+      "faces": 8,
+      "faces_same": 1,
+      "stamp": "2-58410024-1798165095363029403"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 28.18899,
+      "psnr": 25.70387,
+      "ssim": 0.78703,
+      "lpips": 0.22024,
+      "dists": 0.0926,
+      "flicker": 3.0167,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 1.7058,
+      "detail_real": 0.0524,
+      "stamp": "2-66738929-1798165199498006262"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 25.51041,
+      "psnr": 23.81683,
+      "ssim": 0.8828,
+      "lpips": 0.30538,
+      "dists": 0.17387,
+      "flicker": 1.3096,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.3134,
+      "detail_real": 0.0236,
+      "stamp": "2-32646947-1798165304522982839"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 26.68259,
+      "psnr": 20.21644,
+      "ssim": 0.87692,
+      "lpips": 0.13346,
+      "dists": 0.2218,
+      "flicker": 2.6811,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.4231,
+      "detail_real": 0.2735,
+      "text_right": 1757,
+      "text_total": 4015,
+      "stamp": "2-66660948-1798165412425958702"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.19534,
+      "musiq": 44.21504,
+      "flicker": 5.4024,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-62949277-1798165880914853348"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 32.38426,
+      "musiq": 57.06104,
+      "flicker": 1.7287,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-120952132-1798350257538827654"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 29.55083,
+      "musiq": 54.24961,
+      "flicker": 1.2915,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-95056256-1798350435257660789"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 26.55321,
+      "musiq": 64.04841,
+      "flicker": 2.2876,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-132197249-1798350613516660253"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 33.06863,
+      "musiq": 47.13688,
+      "flicker": 1.3288,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-120629131-1798350791556780857"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 31.53565,
+      "musiq": 63.32273,
+      "flicker": 2.5883,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-105620213-1798350968177955961"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 26.55203,
+      "musiq": 44.17806,
+      "flicker": 1.8795,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-118197972-1798351146266502066"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 32.05876,
+      "musiq": 53.08072,
+      "flicker": 1.1695,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-101188408-1798351324265594049"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 30.20947,
+      "musiq": 43.54119,
+      "flicker": 3.3374,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-114383356-1798351500276004649"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 34.41158,
+      "musiq": 56.29002,
+      "flicker": 1.5228,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-143917486-1798351679312488029"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 19.88161,
+      "musiq": 55.00083,
+      "flicker": 4.4098,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-212660053-1798351859800530686"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 25.40462,
+      "musiq": 48.44571,
+      "flicker": 2.2723,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-139234550-1798352039394760489"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 33.1704,
+      "musiq": 44.87683,
+      "flicker": 0.687,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-106769781-1798352219196789127"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 29.94146,
+      "psnr": 28.5277,
+      "ssim": 0.88937,
+      "lpips": 0.21403,
+      "dists": 0.10551,
+      "flicker": 1.2459,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 0.8409,
+      "detail_real": 0.2081,
+      "face_likeness": 0.4214,
+      "faces": 49,
+      "faces_same": 34,
+      "stamp": "2-52578909-1798352432694421764"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 27.82422,
+      "psnr": 25.0195,
+      "ssim": 0.78427,
+      "lpips": 0.29033,
+      "dists": 0.1431,
+      "flicker": 1.9756,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.7049,
+      "detail_real": 0.0839,
+      "face_likeness": 0.2943,
+      "faces": 15,
+      "faces_same": 2,
+      "stamp": "2-56533585-1798352531138072738"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 35.92993,
+      "psnr": 34.38997,
+      "ssim": 0.88555,
+      "lpips": 0.28595,
+      "dists": 0.13827,
+      "flicker": 0.4424,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.6553,
+      "detail_real": 0.1072,
+      "face_likeness": 0.6358,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-60584145-1798352630517999104"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 27.04706,
+      "psnr": 25.00536,
+      "ssim": 0.74052,
+      "lpips": 0.4084,
+      "dists": 0.20761,
+      "flicker": 3.515,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.5034,
+      "detail_real": 0.0596,
+      "face_likeness": 0.307,
+      "faces": 15,
+      "faces_same": 5,
+      "stamp": "2-58957062-1798352728813426391"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 29.08921,
+      "psnr": 28.15806,
+      "ssim": 0.86527,
+      "lpips": 0.26577,
+      "dists": 0.1625,
+      "flicker": 2.5641,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 0.5645,
+      "detail_real": 0.2414,
+      "face_likeness": 0.4072,
+      "faces": 36,
+      "faces_same": 16,
+      "stamp": "2-55682169-1798352826836922776"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 29.89457,
+      "psnr": 28.49884,
+      "ssim": 0.79721,
+      "lpips": 0.21862,
+      "dists": 0.06891,
+      "flicker": 1.8626,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 0.7496,
+      "detail_real": 0.0349,
+      "face_likeness": 0.9405,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-74355966-1798352925506454239"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 28.63225,
+      "psnr": 25.5601,
+      "ssim": 0.80642,
+      "lpips": 0.19918,
+      "dists": 0.10373,
+      "flicker": 1.9019,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.6606,
+      "detail_real": 0.1359,
+      "stamp": "2-55615289-1798353024254002981"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 32.24491,
+      "psnr": 30.14104,
+      "ssim": 0.9577,
+      "lpips": 0.07788,
+      "dists": 0.05603,
+      "flicker": 0.9472,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 2.8806,
+      "detail_real": 0.3611,
+      "stamp": "2-45649341-1798353123370162220"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 26.19301,
+      "psnr": 24.83191,
+      "ssim": 0.82137,
+      "lpips": 0.20322,
+      "dists": 0.11492,
+      "flicker": 1.3598,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.45,
+      "detail_real": 0.0594,
+      "stamp": "2-49236766-1798353221475688512"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 28.61869,
+      "psnr": 21.06078,
+      "ssim": 0.90467,
+      "lpips": 0.04872,
+      "dists": 0.21144,
+      "flicker": 1.8012,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.6302,
+      "detail_real": 0.1401,
+      "text_right": 1538,
+      "text_total": 3204,
+      "stamp": "2-41606909-1798353320841361927"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 29.32155,
+      "psnr": 21.2637,
+      "ssim": 0.89514,
+      "lpips": 0.08721,
+      "dists": 0.2173,
+      "flicker": 1.731,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 1.0899,
+      "detail_real": 0.0704,
+      "text_right": 1320,
+      "text_total": 4471,
+      "stamp": "2-44890575-1798353424661055645"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 31.50014,
+      "psnr": 23.74943,
+      "ssim": 0.84854,
+      "lpips": 0.13562,
+      "dists": 0.16065,
+      "flicker": 2.3081,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 1.083,
+      "detail_real": 0.1995,
+      "text_right": 574,
+      "text_total": 1753,
+      "stamp": "2-54674441-1798353524177019842"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 25.91821,
+      "psnr": 23.57316,
+      "ssim": 0.81204,
+      "lpips": 0.24906,
+      "dists": 0.12639,
+      "flicker": 4.5227,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.7114,
+      "detail_real": 0.1834,
+      "text_right": 133,
+      "text_total": 233,
+      "stamp": "2-62216931-1798353622090137652"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 25.25908,
+      "psnr": 20.75901,
+      "ssim": 0.61484,
+      "lpips": 0.33583,
+      "dists": 0.1401,
+      "flicker": 3.6096,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.5808,
+      "detail_real": 0.1232,
+      "text_right": 421,
+      "text_total": 1144,
+      "stamp": "2-75453294-1798353721219306883"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 25.53323,
+      "musiq": 35.19159,
+      "flicker": 6.4124,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-55454357-1798354164293377114"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 31.02852,
+      "musiq": 44.63286,
+      "flicker": 1.7026,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-45555708-1798354378637867759"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 32.51621,
+      "musiq": 27.671,
+      "flicker": 1.1887,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-50245601-1798354736583861728"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 27.34939,
+      "musiq": 25.19419,
+      "flicker": 5.8429,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-56081718-1798354907518613675"
+    }
+  },
+  "lanczos": {
+    "ai-face.source": {
+      "fidelity_psnr": 46.42826,
+      "musiq": 41.79373,
+      "flicker": 2.8479,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-94967750-1798123556725122557"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 39.34616,
+      "musiq": 37.36964,
+      "flicker": 3.4158,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-118885405-1798123564325119671"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 48.54121,
+      "musiq": 34.41577,
+      "flicker": 2.5979,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-106307028-1798123572005116759"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 44.3668,
+      "musiq": 41.05005,
+      "flicker": 1.1055,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-65450098-1798123577519114672"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 50.62174,
+      "psnr": 31.97966,
+      "ssim": 0.89454,
+      "lpips": 0.29254,
+      "dists": 0.17271,
+      "flicker": 1.5424,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 0.311,
+      "detail_real": 0.2522,
+      "face_likeness": 0.9148,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-45747502-1798125626761765845"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 49.23377,
+      "psnr": 28.62495,
+      "ssim": 0.74105,
+      "lpips": 0.59717,
+      "dists": 0.24292,
+      "flicker": 2.261,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.1889,
+      "detail_real": 0.1652,
+      "face_likeness": 0.1798,
+      "faces": 8,
+      "faces_same": 0,
+      "stamp": "2-39109560-1798123587265110988"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 44.45846,
+      "psnr": 34.24053,
+      "ssim": 0.92536,
+      "lpips": 0.19427,
+      "dists": 0.11362,
+      "flicker": 1.4426,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 0.1929,
+      "detail_real": 0.1805,
+      "stamp": "2-39079889-1798123590287109848"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 42.33894,
+      "psnr": 27.04724,
+      "ssim": 0.88291,
+      "lpips": 0.44325,
+      "dists": 0.24668,
+      "flicker": 0.206,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.0438,
+      "detail_real": 0.0235,
+      "stamp": "2-19499690-1798123592871108873"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 35.70809,
+      "psnr": 18.62287,
+      "ssim": 0.75218,
+      "lpips": 0.48825,
+      "dists": 0.37791,
+      "flicker": 2.4621,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.0256,
+      "detail_real": 0.0298,
+      "text_right": 1597,
+      "text_total": 4015,
+      "stamp": "2-34765402-1798123595525107872"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 42.9674,
+      "musiq": 25.32334,
+      "flicker": 7.7215,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-70054944-1798125630145673231"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 49.43268,
+      "musiq": 43.01552,
+      "flicker": 1.6953,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-98564807-1798334606703910675"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 46.80282,
+      "musiq": 31.76237,
+      "flicker": 1.4997,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-84611630-1798334610859786987"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 41.51074,
+      "musiq": 51.91167,
+      "flicker": 3.5157,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-120580809-1798334615218657276"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 48.99171,
+      "musiq": 38.74981,
+      "flicker": 1.2697,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-90699369-1798334619092542011"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 47.55027,
+      "musiq": 44.47967,
+      "flicker": 2.5947,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-91942391-1798334623192420037"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 42.79782,
+      "musiq": 34.44351,
+      "flicker": 2.1212,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-89068053-1798334627159406205"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 50.49754,
+      "musiq": 36.5691,
+      "flicker": 1.4859,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-85603946-1798334630703196627"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 49.2136,
+      "musiq": 32.14592,
+      "flicker": 3.5618,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-91528643-1798334634484084183"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 48.64144,
+      "musiq": 42.71623,
+      "flicker": 1.0048,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-92546611-1798334637633990514"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 38.06619,
+      "musiq": 43.7554,
+      "flicker": 8.2446,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-187985518-1798334642960832129"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 40.5359,
+      "musiq": 43.21399,
+      "flicker": 2.4178,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-113533400-1798334647149707597"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 48.8768,
+      "musiq": 40.08977,
+      "flicker": 0.8311,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-87019897-1798334650974593900"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 49.20586,
+      "psnr": 30.76463,
+      "ssim": 0.89602,
+      "lpips": 0.32097,
+      "dists": 0.18954,
+      "flicker": 1.5298,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 0.3534,
+      "detail_real": 0.2958,
+      "face_likeness": 0.3349,
+      "faces": 49,
+      "faces_same": 19,
+      "stamp": "2-33829070-1798334654242496769"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 44.08764,
+      "psnr": 26.73051,
+      "ssim": 0.79375,
+      "lpips": 0.45729,
+      "dists": 0.21507,
+      "flicker": 2.4209,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.0769,
+      "detail_real": 0.0619,
+      "face_likeness": 0.2983,
+      "faces": 15,
+      "faces_same": 5,
+      "stamp": "2-37836650-1798334656495794753"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 48.70233,
+      "psnr": 38.98372,
+      "ssim": 0.92436,
+      "lpips": 0.282,
+      "dists": 0.15447,
+      "flicker": 0.7936,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.1306,
+      "detail_real": 0.0929,
+      "face_likeness": 0.8208,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-69400785-1798334659005355221"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 47.25425,
+      "psnr": 27.91457,
+      "ssim": 0.76839,
+      "lpips": 0.52426,
+      "dists": 0.26132,
+      "flicker": 3.4033,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.1399,
+      "detail_real": 0.1077,
+      "face_likeness": 0.2365,
+      "faces": 15,
+      "faces_same": 2,
+      "stamp": "2-41167486-1798334661225127274"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 49.71753,
+      "psnr": 30.59179,
+      "ssim": 0.87351,
+      "lpips": 0.35723,
+      "dists": 0.20494,
+      "flicker": 3.2974,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 0.3897,
+      "detail_real": 0.3067,
+      "face_likeness": 0.4104,
+      "faces": 36,
+      "faces_same": 18,
+      "stamp": "2-43499191-1798334663530220764"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 45.09919,
+      "psnr": 34.53667,
+      "ssim": 0.88832,
+      "lpips": 0.27595,
+      "dists": 0.10906,
+      "flicker": 1.4602,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 0.1149,
+      "detail_real": 0.1026,
+      "face_likeness": 0.9922,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-55033220-1798334665603105608"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 42.02702,
+      "psnr": 26.00258,
+      "ssim": 0.81197,
+      "lpips": 0.36112,
+      "dists": 0.18146,
+      "flicker": 2.5079,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.0291,
+      "detail_real": 0.0274,
+      "stamp": "2-37300801-1798334667822795603"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 44.66133,
+      "psnr": 36.92944,
+      "ssim": 0.97847,
+      "lpips": 0.05057,
+      "dists": 0.04767,
+      "flicker": 0.5121,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 0.2777,
+      "detail_real": 0.3007,
+      "stamp": "2-16748705-1798334669429045505"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 43.79423,
+      "psnr": 26.956,
+      "ssim": 0.8284,
+      "lpips": 0.39655,
+      "dists": 0.21117,
+      "flicker": 1.1418,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.0161,
+      "detail_real": 0.0139,
+      "stamp": "2-34781547-1798334672002376170"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 35.10389,
+      "psnr": 21.92773,
+      "ssim": 0.90326,
+      "lpips": 0.14599,
+      "dists": 0.28335,
+      "flicker": 1.2788,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.0268,
+      "detail_real": 0.0969,
+      "text_right": 2139,
+      "text_total": 3204,
+      "stamp": "2-19359361-1798334673964910760"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 38.0411,
+      "psnr": 23.6076,
+      "ssim": 0.88107,
+      "lpips": 0.25878,
+      "dists": 0.32236,
+      "flicker": 1.0554,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.0184,
+      "detail_real": 0.0349,
+      "text_right": 1827,
+      "text_total": 4471,
+      "stamp": "2-26321616-1798334676059750868"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 38.25633,
+      "psnr": 25.13371,
+      "ssim": 0.81294,
+      "lpips": 0.30802,
+      "dists": 0.24098,
+      "flicker": 1.3662,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 0.0283,
+      "detail_real": 0.0723,
+      "text_right": 709,
+      "text_total": 1753,
+      "stamp": "2-38085932-1798334678465777072"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 40.2366,
+      "psnr": 25.56524,
+      "ssim": 0.83904,
+      "lpips": 0.31776,
+      "dists": 0.19753,
+      "flicker": 3.1375,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.0628,
+      "detail_real": 0.0678,
+      "text_right": 157,
+      "text_total": 233,
+      "stamp": "2-45497475-1798334680988702142"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 38.44059,
+      "psnr": 21.9937,
+      "ssim": 0.62521,
+      "lpips": 0.57055,
+      "dists": 0.23767,
+      "flicker": 3.392,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.0291,
+      "detail_real": 0.0299,
+      "text_right": 556,
+      "text_total": 1144,
+      "stamp": "2-49496027-1798334683364552825"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 46.94998,
+      "musiq": 22.84026,
+      "flicker": 5.5669,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-54596174-1798334686940525394"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 48.92488,
+      "musiq": 28.08329,
+      "flicker": 2.8599,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-51413631-1798334689545448046"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 49.67036,
+      "musiq": 20.25042,
+      "flicker": 2.3679,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-51769103-1798334693256337868"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 49.10226,
+      "musiq": 16.13581,
+      "flicker": 6.1941,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-62203558-1798334697474212651"
+    }
+  },
+  "realesrgan": {
+    "ai-face.source": {
+      "fidelity_psnr": 36.41652,
+      "musiq": 57.94912,
+      "flicker": 3.5917,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-93971134-1798123932063726985"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 33.25861,
+      "musiq": 56.20232,
+      "flicker": 4.0802,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-139775429-1798124075451712027"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 37.17132,
+      "musiq": 53.54471,
+      "flicker": 3.0371,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-102502385-1798124219090696957"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 35.42461,
+      "musiq": 67.98537,
+      "flicker": 1.1781,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-76952217-1798124360769682031"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 33.81306,
+      "psnr": 29.87415,
+      "ssim": 0.87506,
+      "lpips": 0.2296,
+      "dists": 0.12738,
+      "flicker": 2.2012,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.038,
+      "detail_real": 0.1529,
+      "face_likeness": 0.9032,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-65831348-1798125720996892728"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 35.53283,
+      "psnr": 27.79385,
+      "ssim": 0.73019,
+      "lpips": 0.50154,
+      "dists": 0.20973,
+      "flicker": 2.7076,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.5124,
+      "detail_real": 0.1175,
+      "face_likeness": 0.204,
+      "faces": 8,
+      "faces_same": 0,
+      "stamp": "2-59365007-1798124431215130441"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 32.87896,
+      "psnr": 29.99229,
+      "ssim": 0.88434,
+      "lpips": 0.19183,
+      "dists": 0.10383,
+      "flicker": 1.9719,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 1.4484,
+      "detail_real": 0.1563,
+      "stamp": "2-59114044-1798124465628670951"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 34.63191,
+      "psnr": 27.20082,
+      "ssim": 0.89243,
+      "lpips": 0.32657,
+      "dists": 0.1959,
+      "flicker": 0.411,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.4783,
+      "detail_real": 0.1409,
+      "stamp": "2-36483623-1798124500348048274"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 27.07923,
+      "psnr": 19.29687,
+      "ssim": 0.87111,
+      "lpips": 0.10456,
+      "dists": 0.2846,
+      "flicker": 4.3912,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.6572,
+      "detail_real": 0.2441,
+      "text_right": 1745,
+      "text_total": 4015,
+      "stamp": "2-61447251-1798124533916692271"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 26.93211,
+      "musiq": 52.69564,
+      "flicker": 8.136,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-85071562-1798125820939870117"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 40.35238,
+      "musiq": 55.04866,
+      "flicker": 1.6733,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-90816427-1798334981454809191"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 34.95186,
+      "musiq": 52.29117,
+      "flicker": 1.8231,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-92951938-1798335116702068809"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 34.27286,
+      "musiq": 67.79849,
+      "flicker": 4.8555,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-139927700-1798335251833743349"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 40.5933,
+      "musiq": 51.03372,
+      "flicker": 1.256,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-92911298-1798335386961087782"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 37.99017,
+      "musiq": 64.54935,
+      "flicker": 2.8196,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-88939704-1798335521940182001"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 34.6063,
+      "musiq": 45.57081,
+      "flicker": 2.8358,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-91797640-1798335657667064302"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 37.40137,
+      "musiq": 52.6833,
+      "flicker": 1.5016,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-86245044-1798335792726812303"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 36.44804,
+      "musiq": 46.9966,
+      "flicker": 4.05,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-95710904-1798335927941441822"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 41.38973,
+      "musiq": 57.33096,
+      "flicker": 1.0455,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-98886449-1798336062902989724"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 28.0497,
+      "musiq": 53.41205,
+      "flicker": 9.3872,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-230516276-1798336198951441597"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 32.29578,
+      "musiq": 47.08539,
+      "flicker": 3.0977,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-125248449-1798336334872844308"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 38.73421,
+      "musiq": 45.56677,
+      "flicker": 0.9556,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-104071095-1798336470114225093"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 33.20604,
+      "psnr": 28.07483,
+      "ssim": 0.86244,
+      "lpips": 0.27284,
+      "dists": 0.13143,
+      "flicker": 2.2422,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 1.4612,
+      "detail_real": 0.1374,
+      "face_likeness": 0.3099,
+      "faces": 49,
+      "faces_same": 17,
+      "stamp": "2-56901257-1798336529803617554"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 33.04781,
+      "psnr": 26.05089,
+      "ssim": 0.7952,
+      "lpips": 0.31057,
+      "dists": 0.15469,
+      "flicker": 3.0854,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.6941,
+      "detail_real": 0.1113,
+      "face_likeness": 0.3124,
+      "faces": 15,
+      "faces_same": 3,
+      "stamp": "2-59911128-1798336558308262954"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 37.00259,
+      "psnr": 34.70356,
+      "ssim": 0.88124,
+      "lpips": 0.30484,
+      "dists": 0.17048,
+      "flicker": 0.9897,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.9193,
+      "detail_real": 0.1288,
+      "face_likeness": 0.6374,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-65634344-1798336587012071876"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 34.66457,
+      "psnr": 26.84308,
+      "ssim": 0.7509,
+      "lpips": 0.39924,
+      "dists": 0.20248,
+      "flicker": 4.231,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.6776,
+      "detail_real": 0.063,
+      "face_likeness": 0.271,
+      "faces": 15,
+      "faces_same": 4,
+      "stamp": "2-64376140-1798336615622297220"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 34.68594,
+      "psnr": 28.86469,
+      "ssim": 0.84978,
+      "lpips": 0.31194,
+      "dists": 0.16266,
+      "flicker": 3.9506,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 1.0683,
+      "detail_real": 0.1546,
+      "face_likeness": 0.3203,
+      "faces": 36,
+      "faces_same": 9,
+      "stamp": "2-62618169-1798336644455515492"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 33.71289,
+      "psnr": 30.91681,
+      "ssim": 0.8567,
+      "lpips": 0.20599,
+      "dists": 0.08797,
+      "flicker": 2.2979,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 0.857,
+      "detail_real": 0.1013,
+      "face_likeness": 0.9663,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-75655054-1798336673513216975"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 33.10464,
+      "psnr": 26.72376,
+      "ssim": 0.83638,
+      "lpips": 0.21571,
+      "dists": 0.13401,
+      "flicker": 3.0307,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.5426,
+      "detail_real": 0.2145,
+      "stamp": "2-61913821-1798336702009952189"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 34.86425,
+      "psnr": 33.15319,
+      "ssim": 0.95788,
+      "lpips": 0.12165,
+      "dists": 0.07462,
+      "flicker": 0.7263,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 2.4072,
+      "detail_real": 0.5297,
+      "stamp": "2-41949867-1798336730566464894"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 30.77136,
+      "psnr": 26.64178,
+      "ssim": 0.83791,
+      "lpips": 0.20542,
+      "dists": 0.13971,
+      "flicker": 1.5451,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.4855,
+      "detail_real": 0.0906,
+      "stamp": "2-59180160-1798336759085806540"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 29.8583,
+      "psnr": 22.19854,
+      "ssim": 0.56964,
+      "lpips": 0.05287,
+      "dists": 0.19239,
+      "flicker": 2.3694,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.6847,
+      "detail_real": 0.341,
+      "text_right": 2016,
+      "text_total": 3204,
+      "stamp": "2-30712631-1798336787429625665"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 32.46981,
+      "psnr": 23.19553,
+      "ssim": 0.92858,
+      "lpips": 0.07475,
+      "dists": 0.20669,
+      "flicker": 2.7312,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.8114,
+      "detail_real": 0.2157,
+      "text_right": 2063,
+      "text_total": 4471,
+      "stamp": "2-45928132-1798336815780851983"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 33.65567,
+      "psnr": 25.14169,
+      "ssim": 0.86137,
+      "lpips": 0.11173,
+      "dists": 0.14573,
+      "flicker": 2.9136,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 0.9412,
+      "detail_real": 0.3031,
+      "text_right": 721,
+      "text_total": 1753,
+      "stamp": "2-78090786-1798336844435069343"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 31.40747,
+      "psnr": 24.95649,
+      "ssim": 0.80208,
+      "lpips": 0.30861,
+      "dists": 0.15587,
+      "flicker": 4.313,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.4987,
+      "detail_real": 0.1477,
+      "text_right": 145,
+      "text_total": 233,
+      "stamp": "2-69187279-1798336873242281862"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 29.45382,
+      "psnr": 22.07078,
+      "ssim": 0.64591,
+      "lpips": 0.34935,
+      "dists": 0.16732,
+      "flicker": 5.1316,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.5052,
+      "detail_real": 0.1938,
+      "text_right": 561,
+      "text_total": 1144,
+      "stamp": "2-77536167-1798336901770501391"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 22.94321,
+      "musiq": 56.68539,
+      "flicker": 12.7903,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-92115681-1798336997883867832"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 33.23763,
+      "musiq": 44.9118,
+      "flicker": 2.7425,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-53879604-1798337044936246644"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 34.36916,
+      "musiq": 32.22697,
+      "flicker": 2.4172,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-53848103-1798337138002018958"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 28.87685,
+      "musiq": 44.85255,
+      "flicker": 9.9582,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-87557401-1798337184914801421"
+    }
+  },
+  "recavsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 31.27907,
+      "musiq": 49.40555,
+      "flicker": 3.2633,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-86973523-1798124793002819715"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 25.82086,
+      "musiq": 49.57587,
+      "flicker": 3.2036,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-119755545-1798124813167814923"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 32.69613,
+      "musiq": 47.28637,
+      "flicker": 3.4329,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-104081039-1798124833630810058"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 30.40004,
+      "musiq": 54.88732,
+      "flicker": 1.2262,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-77002435-1798124853507805330"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 29.45314,
+      "psnr": 28.4165,
+      "ssim": 0.86213,
+      "lpips": 0.18627,
+      "dists": 0.08812,
+      "flicker": 2.0442,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.4415,
+      "detail_real": 0.1297,
+      "face_likeness": 0.9227,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-59433379-1798125959965492919"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 29.145,
+      "psnr": 26.47415,
+      "ssim": 0.69304,
+      "lpips": 0.4335,
+      "dists": 0.14454,
+      "flicker": 5.5286,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.7563,
+      "detail_real": 0.0839,
+      "face_likeness": 0.2252,
+      "faces": 8,
+      "faces_same": 0,
+      "stamp": "2-67424551-1798124943162783981"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 31.18644,
+      "psnr": 28.54849,
+      "ssim": 0.85072,
+      "lpips": 0.1688,
+      "dists": 0.08644,
+      "flicker": 3.2902,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 1.1196,
+      "detail_real": 0.149,
+      "stamp": "2-61506422-1798124954447781291"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 28.75008,
+      "psnr": 26.35643,
+      "ssim": 0.88899,
+      "lpips": 0.25598,
+      "dists": 0.15297,
+      "flicker": 1.4366,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.6895,
+      "detail_real": 0.1597,
+      "stamp": "2-37979031-1798124968122573254"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 24.96251,
+      "psnr": 19.05971,
+      "ssim": 0.87031,
+      "lpips": 0.10066,
+      "dists": 0.18862,
+      "flicker": 3.8412,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.5643,
+      "detail_real": 0.2071,
+      "text_right": 1830,
+      "text_total": 4015,
+      "stamp": "2-62499060-1798124979453384256"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 24.93279,
+      "musiq": 44.24983,
+      "flicker": 5.7349,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-73146326-1798125981847160913"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 33.44926,
+      "musiq": 50.23158,
+      "flicker": 1.9827,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-83835341-1798338586145613724"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 28.84532,
+      "musiq": 55.7853,
+      "flicker": 1.9368,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-86955984-1798338605767610464"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 27.38138,
+      "musiq": 61.75487,
+      "flicker": 3.4523,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-119965961-1798338626115607076"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 34.75303,
+      "musiq": 45.15739,
+      "flicker": 1.2546,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-81371250-1798338645857603780"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 32.20509,
+      "musiq": 57.11888,
+      "flicker": 3.2879,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-89604381-1798338665727600456"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 27.6281,
+      "musiq": 40.05631,
+      "flicker": 2.2459,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-89542864-1798338685376597161"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 32.65053,
+      "musiq": 53.73025,
+      "flicker": 1.5265,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-81355502-1798338706766593567"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 31.31724,
+      "musiq": 42.77732,
+      "flicker": 4.2236,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-97853154-1798338726569581510"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 35.09585,
+      "musiq": 48.55158,
+      "flicker": 0.9556,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-82692982-1798338746408824250"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 21.31014,
+      "musiq": 55.59797,
+      "flicker": 9.1642,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-218423828-1798338767413583335"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 25.41529,
+      "musiq": 47.27638,
+      "flicker": 2.9306,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-118379279-1798338787515579930"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 32.49774,
+      "musiq": 43.4939,
+      "flicker": 0.8215,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-83684487-1798338807329576569"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 30.2401,
+      "psnr": 28.81319,
+      "ssim": 0.88465,
+      "lpips": 0.18091,
+      "dists": 0.08353,
+      "flicker": 1.7435,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 1.025,
+      "detail_real": 0.2132,
+      "face_likeness": 0.368,
+      "faces": 49,
+      "faces_same": 25,
+      "stamp": "2-47573513-1798338895429561559"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 29.30632,
+      "psnr": 26.07959,
+      "ssim": 0.7885,
+      "lpips": 0.24182,
+      "dists": 0.11226,
+      "flicker": 3.0863,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.6619,
+      "detail_real": 0.1291,
+      "face_likeness": 0.3154,
+      "faces": 15,
+      "faces_same": 3,
+      "stamp": "2-61497301-1798338906624559646"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 35.85368,
+      "psnr": 34.12448,
+      "ssim": 0.88951,
+      "lpips": 0.31175,
+      "dists": 0.15847,
+      "flicker": 0.702,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.8222,
+      "detail_real": 0.1289,
+      "face_likeness": 0.6371,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-49885840-1798338917770557738"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 29.17633,
+      "psnr": 26.19711,
+      "ssim": 0.72644,
+      "lpips": 0.2922,
+      "dists": 0.11994,
+      "flicker": 5.4082,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.812,
+      "detail_real": 0.0628,
+      "face_likeness": 0.3106,
+      "faces": 15,
+      "faces_same": 4,
+      "stamp": "2-67679540-1798338928783555852"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 30.1575,
+      "psnr": 29.11388,
+      "ssim": 0.85906,
+      "lpips": 0.21596,
+      "dists": 0.10467,
+      "flicker": 3.547,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 0.7585,
+      "detail_real": 0.2169,
+      "face_likeness": 0.4526,
+      "faces": 36,
+      "faces_same": 19,
+      "stamp": "2-57856219-1798338940137553907"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 32.59336,
+      "psnr": 30.29705,
+      "ssim": 0.83064,
+      "lpips": 0.2186,
+      "dists": 0.07842,
+      "flicker": 2.4276,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 0.6575,
+      "detail_real": 0.061,
+      "face_likeness": 0.9648,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-62358233-1798338951480551961"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 28.71304,
+      "psnr": 26.3072,
+      "ssim": 0.84498,
+      "lpips": 0.1659,
+      "dists": 0.08878,
+      "flicker": 2.832,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.6121,
+      "detail_real": 0.224,
+      "stamp": "2-56434828-1798338962721550032"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 32.47003,
+      "psnr": 30.91293,
+      "ssim": 0.95423,
+      "lpips": 0.06848,
+      "dists": 0.04474,
+      "flicker": 1.2037,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 2.3951,
+      "detail_real": 0.4065,
+      "stamp": "2-46291387-1798338973841548123"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 27.46784,
+      "psnr": 26.24031,
+      "ssim": 0.83138,
+      "lpips": 0.15265,
+      "dists": 0.08782,
+      "flicker": 1.7935,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.5323,
+      "detail_real": 0.1033,
+      "stamp": "2-51836446-1798338984785966768"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 28.00499,
+      "psnr": 22.00686,
+      "ssim": 0.2139,
+      "lpips": 0.05796,
+      "dists": 0.22071,
+      "flicker": 3.1238,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.3663,
+      "detail_real": 0.2501,
+      "text_right": 1678,
+      "text_total": 3204,
+      "stamp": "2-31904002-1798338995731544360"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 22.60879,
+      "psnr": 20.35272,
+      "ssim": 0.69113,
+      "lpips": 0.15454,
+      "dists": 0.26033,
+      "flicker": 3.2441,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.4586,
+      "detail_real": 0.1508,
+      "text_right": 1473,
+      "text_total": 4471,
+      "stamp": "2-52598459-1798339007157542394"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 31.71694,
+      "psnr": 25.13466,
+      "ssim": 0.88224,
+      "lpips": 0.11703,
+      "dists": 0.18614,
+      "flicker": 2.8141,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 0.6998,
+      "detail_real": 0.2811,
+      "text_right": 565,
+      "text_total": 1753,
+      "stamp": "2-60024348-1798339018153540501"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 27.68464,
+      "psnr": 25.17196,
+      "ssim": 0.83162,
+      "lpips": 0.20768,
+      "dists": 0.10062,
+      "flicker": 5.6814,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.576,
+      "detail_real": 0.2762,
+      "text_right": 136,
+      "text_total": 233,
+      "stamp": "2-63342622-1798339029386538566"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 26.00091,
+      "psnr": 21.17331,
+      "ssim": 0.60838,
+      "lpips": 0.26784,
+      "dists": 0.12707,
+      "flicker": 7.3591,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.6558,
+      "detail_real": 0.1519,
+      "text_right": 480,
+      "text_total": 1144,
+      "stamp": "2-92562420-1798339040653536624"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 22.91595,
+      "musiq": 42.91316,
+      "flicker": 9.5741,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-75390236-1798339061926532954"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 28.24403,
+      "musiq": 51.07273,
+      "flicker": 2.3231,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-45822667-1798339073350530982"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 29.71729,
+      "musiq": 44.69079,
+      "flicker": 1.7494,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-47481506-1798339094394527346"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 27.14464,
+      "musiq": 28.21621,
+      "flicker": 9.0257,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-77367444-1798339105522525421"
+    }
+  },
+  "relayvsr": {
+    "ai-face.source": {
+      "fidelity_psnr": 35.08879,
+      "musiq": 53.89921,
+      "flicker": 3.0882,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-86286409-1798126248190907942"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 29.03862,
+      "musiq": 54.97721,
+      "flicker": 2.7686,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-126516968-1798126275242905475"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 33.8962,
+      "musiq": 53.66212,
+      "flicker": 2.9237,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-98510294-1798126302689902791"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 34.92133,
+      "musiq": 64.70305,
+      "flicker": 1.043,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-69143715-1798126331245899814"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 30.39679,
+      "psnr": 29.39094,
+      "ssim": 0.87245,
+      "lpips": 0.19094,
+      "dists": 0.09125,
+      "flicker": 1.642,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.0326,
+      "detail_real": 0.1738,
+      "face_likeness": 0.9044,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-55933630-1798126353399897382"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 31.14763,
+      "psnr": 27.15299,
+      "ssim": 0.7058,
+      "lpips": 0.42089,
+      "dists": 0.1472,
+      "flicker": 3.6237,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.7606,
+      "detail_real": 0.0935,
+      "face_likeness": 0.2943,
+      "faces": 8,
+      "faces_same": 2,
+      "stamp": "2-64399513-1798126363952896187"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 35.51235,
+      "psnr": 31.81944,
+      "ssim": 0.89891,
+      "lpips": 0.12417,
+      "dists": 0.07885,
+      "flicker": 1.7736,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 0.8324,
+      "detail_real": 0.2422,
+      "stamp": "2-53795441-1798126373559895080"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 30.70178,
+      "psnr": 28.53991,
+      "ssim": 0.89546,
+      "lpips": 0.2635,
+      "dists": 0.14518,
+      "flicker": 0.4675,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.6247,
+      "detail_real": 0.3073,
+      "stamp": "2-32678475-1798126384433342169"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 25.69182,
+      "psnr": 20.05901,
+      "ssim": 0.88972,
+      "lpips": 0.07058,
+      "dists": 0.24344,
+      "flicker": 2.7866,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.6657,
+      "detail_real": 0.3357,
+      "text_right": 1983,
+      "text_total": 4015,
+      "stamp": "2-60631637-1798126393024892780"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 26.35925,
+      "musiq": 50.64304,
+      "flicker": 4.0361,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-66757875-1798126424335888929"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 35.57885,
+      "musiq": 53.33449,
+      "flicker": 1.5906,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-84234890-1798339181445090592"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 31.30576,
+      "musiq": 54.62869,
+      "flicker": 1.4243,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-81646979-1798339206083085404"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 31.51782,
+      "musiq": 65.66349,
+      "flicker": 3.1261,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-129352576-1798339231561080038"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 36.56848,
+      "musiq": 44.78211,
+      "flicker": 1.0891,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-82877340-1798339256343074818"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 35.03354,
+      "musiq": 64.20385,
+      "flicker": 2.9812,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-89026795-1798339281270069568"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 31.5448,
+      "musiq": 45.47152,
+      "flicker": 2.0103,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-90683207-1798339305811064398"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 33.67766,
+      "musiq": 56.20783,
+      "flicker": 1.4083,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-76820911-1798339331246059040"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 35.38985,
+      "musiq": 44.78282,
+      "flicker": 4.1537,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-91852316-1798339356078053808"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 37.39963,
+      "musiq": 54.92511,
+      "flicker": 0.9306,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-88064639-1798339380955048567"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 24.67209,
+      "musiq": 60.12131,
+      "flicker": 8.099,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-247386360-1798339406894039906"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 30.35359,
+      "musiq": 47.89796,
+      "flicker": 2.4073,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-121323265-1798339433460030769"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 35.2891,
+      "musiq": 44.88821,
+      "flicker": 0.6513,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-87544777-1798339458312022364"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 30.35369,
+      "psnr": 28.93264,
+      "ssim": 0.88449,
+      "lpips": 0.19848,
+      "dists": 0.09357,
+      "flicker": 1.4371,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 0.8142,
+      "detail_real": 0.2468,
+      "face_likeness": 0.4096,
+      "faces": 49,
+      "faces_same": 37,
+      "stamp": "2-46104331-1798339477760015879"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 30.04417,
+      "psnr": 26.19367,
+      "ssim": 0.78938,
+      "lpips": 0.25089,
+      "dists": 0.11348,
+      "flicker": 2.6757,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.7674,
+      "detail_real": 0.154,
+      "face_likeness": 0.28,
+      "faces": 15,
+      "faces_same": 3,
+      "stamp": "2-57012985-1798339485877599214"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 38.83798,
+      "psnr": 36.34741,
+      "ssim": 0.90468,
+      "lpips": 0.29058,
+      "dists": 0.15451,
+      "flicker": 0.5794,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.612,
+      "detail_real": 0.1464,
+      "face_likeness": 0.6629,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-69581390-1798339494532597879"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 30.55804,
+      "psnr": 26.75854,
+      "ssim": 0.74405,
+      "lpips": 0.29338,
+      "dists": 0.12791,
+      "flicker": 4.2906,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.7331,
+      "detail_real": 0.0748,
+      "face_likeness": 0.2894,
+      "faces": 15,
+      "faces_same": 6,
+      "stamp": "2-62142050-1798339503473007423"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 31.39437,
+      "psnr": 29.45317,
+      "ssim": 0.86845,
+      "lpips": 0.21749,
+      "dists": 0.11893,
+      "flicker": 3.2221,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 0.6661,
+      "detail_real": 0.2352,
+      "face_likeness": 0.4467,
+      "faces": 36,
+      "faces_same": 21,
+      "stamp": "2-54240418-1798339515309044002"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 33.19642,
+      "psnr": 30.85755,
+      "ssim": 0.85342,
+      "lpips": 0.2246,
+      "dists": 0.09302,
+      "flicker": 1.7448,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 0.799,
+      "detail_real": 0.1126,
+      "face_likeness": 0.964,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-63294492-1798339523759000843"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 29.34676,
+      "psnr": 26.71786,
+      "ssim": 0.84999,
+      "lpips": 0.15608,
+      "dists": 0.07644,
+      "flicker": 2.8761,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.8487,
+      "detail_real": 0.2688,
+      "stamp": "2-57381090-1798339532041341173"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 35.44569,
+      "psnr": 32.22342,
+      "ssim": 0.96253,
+      "lpips": 0.07363,
+      "dists": 0.04838,
+      "flicker": 0.7052,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 2.8616,
+      "detail_real": 0.4184,
+      "stamp": "2-35886804-1798339540187995571"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 29.0602,
+      "psnr": 26.90017,
+      "ssim": 0.84338,
+      "lpips": 0.14115,
+      "dists": 0.08457,
+      "flicker": 1.1259,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.5654,
+      "detail_real": 0.119,
+      "stamp": "2-46424022-1798339548730992849"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 29.49422,
+      "psnr": 23.44816,
+      "ssim": 0.22129,
+      "lpips": 0.04481,
+      "dists": 0.18076,
+      "flicker": 2.5298,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.4835,
+      "detail_real": 0.4266,
+      "text_right": 2296,
+      "text_total": 3204,
+      "stamp": "2-27353782-1798339557039601484"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 33.1812,
+      "psnr": 24.72971,
+      "ssim": 0.9341,
+      "lpips": 0.07058,
+      "dists": 0.23148,
+      "flicker": 2.388,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.6255,
+      "detail_real": 0.3165,
+      "text_right": 2460,
+      "text_total": 4471,
+      "stamp": "2-48979687-1798339564921987725"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 34.33081,
+      "psnr": 26.65254,
+      "ssim": 0.8905,
+      "lpips": 0.10274,
+      "dists": 0.17755,
+      "flicker": 2.6009,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 0.6687,
+      "detail_real": 0.4068,
+      "text_right": 924,
+      "text_total": 1753,
+      "stamp": "2-60093422-1798339573505918898"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 28.77933,
+      "psnr": 25.77284,
+      "ssim": 0.84365,
+      "lpips": 0.20261,
+      "dists": 0.11153,
+      "flicker": 3.5735,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.5362,
+      "detail_real": 0.3163,
+      "text_right": 144,
+      "text_total": 233,
+      "stamp": "2-59072809-1798339581881797142"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 27.00776,
+      "psnr": 21.73447,
+      "ssim": 0.62445,
+      "lpips": 0.26236,
+      "dists": 0.12046,
+      "flicker": 5.6127,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.6304,
+      "detail_real": 0.1917,
+      "text_right": 563,
+      "text_total": 1144,
+      "stamp": "2-81797223-1798339589664979982"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 25.08509,
+      "musiq": 42.22563,
+      "flicker": 5.6724,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-67176591-1798339616140971809"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 30.80563,
+      "musiq": 50.03348,
+      "flicker": 1.7971,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-42674914-1798339628162968134"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 31.15714,
+      "musiq": 36.00698,
+      "flicker": 1.3651,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-49026238-1798339653423960483"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 29.63701,
+      "musiq": 28.53816,
+      "flicker": 7.0995,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-78007931-1798339664776957075"
+    }
+  },
+  "seedvr2-7b": {
+    "ai-face.source": {
+      "fidelity_psnr": 32.71794,
+      "musiq": 51.69148,
+      "flicker": 4.4741,
+      "flicker_of_guide": 2.8479,
+      "stamp": "2-132824432-1798127339416543460"
+    },
+    "ai-street.source": {
+      "fidelity_psnr": 27.40876,
+      "musiq": 44.53283,
+      "flicker": 3.4507,
+      "flicker_of_guide": 3.4158,
+      "stamp": "2-162118526-1798127763781563139"
+    },
+    "ai-animal.source": {
+      "fidelity_psnr": 34.65867,
+      "musiq": 53.23466,
+      "flicker": 4.33,
+      "flicker_of_guide": 2.5979,
+      "stamp": "2-146493988-1798128188233582780"
+    },
+    "ai-stylised.source": {
+      "fidelity_psnr": 32.08282,
+      "musiq": 57.80537,
+      "flicker": 1.5218,
+      "flicker_of_guide": 1.1055,
+      "stamp": "2-101602982-1798128609700571937"
+    },
+    "face.compressed": {
+      "fidelity_psnr": 35.22988,
+      "psnr": 31.10958,
+      "ssim": 0.89382,
+      "lpips": 0.17069,
+      "dists": 0.10776,
+      "flicker": 1.8163,
+      "flicker_of_guide": 1.4891,
+      "detail_amount": 1.1869,
+      "detail_real": 0.1446,
+      "face_likeness": 0.9251,
+      "faces": 11,
+      "faces_same": 11,
+      "stamp": "2-73702462-1798132016812199110"
+    },
+    "market.compressed": {
+      "fidelity_psnr": 33.31517,
+      "psnr": 28.23403,
+      "ssim": 0.73731,
+      "lpips": 0.45286,
+      "dists": 0.16921,
+      "flicker": 3.634,
+      "flicker_of_guide": 3.376,
+      "detail_amount": 0.6361,
+      "detail_real": 0.1343,
+      "face_likeness": 0.3281,
+      "faces": 8,
+      "faces_same": 4,
+      "stamp": "2-66054175-1798132240742091398"
+    },
+    "fur.clean": {
+      "fidelity_psnr": 34.77617,
+      "psnr": 31.68169,
+      "ssim": 0.89347,
+      "lpips": 0.11661,
+      "dists": 0.05432,
+      "flicker": 2.9655,
+      "flicker_of_guide": 1.6271,
+      "detail_amount": 1.2204,
+      "detail_real": 0.2494,
+      "stamp": "2-89024991-1798132464654000639"
+    },
+    "cartoon.compressed": {
+      "fidelity_psnr": 31.50562,
+      "psnr": 27.94139,
+      "ssim": 0.90047,
+      "lpips": 0.24543,
+      "dists": 0.14808,
+      "flicker": 1.1351,
+      "flicker_of_guide": 0.1038,
+      "detail_amount": 0.8173,
+      "detail_real": 0.256,
+      "stamp": "2-49514384-1798132688946911892"
+    },
+    "text.compressed": {
+      "fidelity_psnr": 27.56674,
+      "psnr": 22.79689,
+      "ssim": 0.9298,
+      "lpips": 0.04872,
+      "dists": 0.18519,
+      "flicker": 3.2812,
+      "flicker_of_guide": 2.2043,
+      "detail_amount": 0.7282,
+      "detail_real": 0.5835,
+      "text_right": 2597,
+      "text_total": 4015,
+      "stamp": "2-65009504-1798132911936825051"
+    },
+    "old-film.source": {
+      "fidelity_psnr": 28.99432,
+      "musiq": 25.94263,
+      "flicker": 5.2021,
+      "flicker_of_guide": 7.7215,
+      "stamp": "2-71328033-1798133358975715998"
+    },
+    "ai-hands.source": {
+      "fidelity_psnr": 37.45103,
+      "musiq": 51.6193,
+      "flicker": 2.3167,
+      "flicker_of_guide": 1.6953,
+      "stamp": "2-153367353-1798340527281086986"
+    },
+    "ai-crowd.source": {
+      "fidelity_psnr": 32.76985,
+      "musiq": 45.66852,
+      "flicker": 2.1475,
+      "flicker_of_guide": 1.4997,
+      "stamp": "2-121298513-1798340941014989132"
+    },
+    "ai-coast.source": {
+      "fidelity_psnr": 29.08747,
+      "musiq": 63.80576,
+      "flicker": 3.9985,
+      "flicker_of_guide": 3.5157,
+      "stamp": "2-182432535-1798341355363047586"
+    },
+    "ai-food.source": {
+      "fidelity_psnr": 37.32761,
+      "musiq": 51.61736,
+      "flicker": 1.8207,
+      "flicker_of_guide": 1.2697,
+      "stamp": "2-146265408-1798341770145171250"
+    },
+    "ai-car.source": {
+      "fidelity_psnr": 34.53384,
+      "musiq": 60.93867,
+      "flicker": 3.6833,
+      "flicker_of_guide": 2.5947,
+      "stamp": "2-137188828-1798342184491404656"
+    },
+    "ai-fantasy.source": {
+      "fidelity_psnr": 27.30114,
+      "musiq": 51.92933,
+      "flicker": 3.4636,
+      "flicker_of_guide": 2.1212,
+      "stamp": "2-124008046-1798342598953344715"
+    },
+    "ai-talk.source": {
+      "fidelity_psnr": 36.27039,
+      "musiq": 58.53617,
+      "flicker": 1.9121,
+      "flicker_of_guide": 1.4859,
+      "stamp": "2-125069954-1798343013485778825"
+    },
+    "ai-dog.source": {
+      "fidelity_psnr": 34.75312,
+      "musiq": 48.72956,
+      "flicker": 5.0113,
+      "flicker_of_guide": 3.5618,
+      "stamp": "2-146910289-1798343427278455562"
+    },
+    "ai-dancer.source": {
+      "fidelity_psnr": 38.01331,
+      "musiq": 53.29337,
+      "flicker": 1.7466,
+      "flicker_of_guide": 1.0048,
+      "stamp": "2-163790764-1798343840768239142"
+    },
+    "ai-forest.source": {
+      "fidelity_psnr": 23.12144,
+      "musiq": 51.77601,
+      "flicker": 5.9552,
+      "flicker_of_guide": 8.2446,
+      "stamp": "2-231417096-1798344256222692183"
+    },
+    "ai-city.source": {
+      "fidelity_psnr": 28.01637,
+      "musiq": 44.69565,
+      "flicker": 3.1856,
+      "flicker_of_guide": 2.4178,
+      "stamp": "2-158902997-1798344670786393188"
+    },
+    "ai-anime.source": {
+      "fidelity_psnr": 36.87264,
+      "musiq": 43.59355,
+      "flicker": 1.0201,
+      "flicker_of_guide": 0.8311,
+      "stamp": "2-136984021-1798345084572305544"
+    },
+    "narrator.compressed": {
+      "fidelity_psnr": 33.9016,
+      "psnr": 30.34982,
+      "ssim": 0.90579,
+      "lpips": 0.18955,
+      "dists": 0.09631,
+      "flicker": 1.7915,
+      "flicker_of_guide": 1.7106,
+      "detail_amount": 0.9909,
+      "detail_real": 0.1145,
+      "face_likeness": 0.461,
+      "faces": 49,
+      "faces_same": 41,
+      "stamp": "2-63329079-1798345522649180481"
+    },
+    "boxing.compressed": {
+      "fidelity_psnr": 31.33136,
+      "psnr": 26.88865,
+      "ssim": 0.81909,
+      "lpips": 0.27349,
+      "dists": 0.11856,
+      "flicker": 2.672,
+      "flicker_of_guide": 2.2704,
+      "detail_amount": 0.7469,
+      "detail_real": 0.1621,
+      "face_likeness": 0.4299,
+      "faces": 15,
+      "faces_same": 13,
+      "stamp": "2-67068572-1798345741645046484"
+    },
+    "bar.clean": {
+      "fidelity_psnr": 41.24016,
+      "psnr": 36.86667,
+      "ssim": 0.90469,
+      "lpips": 0.1855,
+      "dists": 0.11757,
+      "flicker": 1.0851,
+      "flicker_of_guide": 2.139,
+      "detail_amount": 0.9608,
+      "detail_real": 0.0973,
+      "face_likeness": 0.8514,
+      "faces": 10,
+      "faces_same": 10,
+      "stamp": "2-102353924-1798345960812750649"
+    },
+    "dance.compressed": {
+      "fidelity_psnr": 32.0341,
+      "psnr": 27.51174,
+      "ssim": 0.77269,
+      "lpips": 0.35243,
+      "dists": 0.16401,
+      "flicker": 4.1601,
+      "flicker_of_guide": 3.1944,
+      "detail_amount": 0.6785,
+      "detail_real": 0.0915,
+      "face_likeness": 0.3357,
+      "faces": 15,
+      "faces_same": 8,
+      "stamp": "2-65888782-1798346179926425683"
+    },
+    "crosswalk.compressed": {
+      "fidelity_psnr": 32.90082,
+      "psnr": 29.95644,
+      "ssim": 0.87462,
+      "lpips": 0.22998,
+      "dists": 0.12856,
+      "flicker": 3.5794,
+      "flicker_of_guide": 2.7935,
+      "detail_amount": 1.0769,
+      "detail_real": 0.0677,
+      "face_likeness": 0.5503,
+      "faces": 36,
+      "faces_same": 31,
+      "stamp": "2-69247759-1798346398924776370"
+    },
+    "actor.clean": {
+      "fidelity_psnr": 35.40408,
+      "psnr": 31.98599,
+      "ssim": 0.855,
+      "lpips": 0.16745,
+      "dists": 0.07055,
+      "flicker": 2.7074,
+      "flicker_of_guide": 2.2885,
+      "detail_amount": 1.2498,
+      "detail_real": 0.1505,
+      "face_likeness": 0.9742,
+      "faces": 32,
+      "faces_same": 32,
+      "stamp": "2-105781636-1798346617787259730"
+    },
+    "anime.compressed": {
+      "fidelity_psnr": 30.21601,
+      "psnr": 27.79431,
+      "ssim": 0.86875,
+      "lpips": 0.14873,
+      "dists": 0.06722,
+      "flicker": 2.819,
+      "flicker_of_guide": 1.7899,
+      "detail_amount": 0.7074,
+      "detail_real": 0.3442,
+      "stamp": "2-65581050-1798346836602828225"
+    },
+    "anime-2.clean": {
+      "fidelity_psnr": 36.03729,
+      "psnr": 32.61706,
+      "ssim": 0.96361,
+      "lpips": 0.10284,
+      "dists": 0.07553,
+      "flicker": 1.1451,
+      "flicker_of_guide": 0.4852,
+      "detail_amount": 3.3576,
+      "detail_real": 0.4911,
+      "stamp": "2-64333380-1798347055107460339"
+    },
+    "toon.compressed": {
+      "fidelity_psnr": 28.03401,
+      "psnr": 27.35718,
+      "ssim": 0.86478,
+      "lpips": 0.13347,
+      "dists": 0.06883,
+      "flicker": 1.6998,
+      "flicker_of_guide": 1.1558,
+      "detail_amount": 0.7733,
+      "detail_real": 0.1943,
+      "stamp": "2-72935422-1798347273965117749"
+    },
+    "credits.compressed": {
+      "fidelity_psnr": 33.55002,
+      "psnr": 27.29341,
+      "ssim": 0.96517,
+      "lpips": 0.01758,
+      "dists": 0.1802,
+      "flicker": 3.0134,
+      "flicker_of_guide": 1.0787,
+      "detail_amount": 0.8537,
+      "detail_real": 0.7349,
+      "text_right": 3132,
+      "text_total": 3204,
+      "stamp": "2-32195250-1798347492127818421"
+    },
+    "screen.compressed": {
+      "fidelity_psnr": 34.25805,
+      "psnr": 27.2033,
+      "ssim": 0.96123,
+      "lpips": 0.05772,
+      "dists": 0.15543,
+      "flicker": 1.8825,
+      "flicker_of_guide": 0.4945,
+      "detail_amount": 0.5854,
+      "detail_real": 0.5575,
+      "text_right": 4069,
+      "text_total": 4471,
+      "stamp": "2-52532795-1798347710515527678"
+    },
+    "signs.clean": {
+      "fidelity_psnr": 36.14687,
+      "psnr": 29.8381,
+      "ssim": 0.92133,
+      "lpips": 0.09086,
+      "dists": 0.14523,
+      "flicker": 2.9247,
+      "flicker_of_guide": 2.6283,
+      "detail_amount": 0.9845,
+      "detail_real": 0.7408,
+      "text_right": 1724,
+      "text_total": 1753,
+      "stamp": "2-76137656-1798347929801220972"
+    },
+    "subtitles.compressed": {
+      "fidelity_psnr": 30.71433,
+      "psnr": 27.38316,
+      "ssim": 0.86449,
+      "lpips": 0.19109,
+      "dists": 0.10115,
+      "flicker": 4.4462,
+      "flicker_of_guide": 3.1586,
+      "detail_amount": 0.7088,
+      "detail_real": 0.5132,
+      "text_right": 219,
+      "text_total": 233,
+      "stamp": "2-68094971-1798348148548889442"
+    },
+    "news.compressed": {
+      "fidelity_psnr": 28.79816,
+      "psnr": 23.89094,
+      "ssim": 0.68781,
+      "lpips": 0.29607,
+      "dists": 0.12752,
+      "flicker": 4.3651,
+      "flicker_of_guide": 2.7954,
+      "detail_amount": 0.5636,
+      "detail_real": 0.4345,
+      "text_right": 1078,
+      "text_total": 1144,
+      "stamp": "2-83668036-1798348367197203864"
+    },
+    "film-1951.source": {
+      "fidelity_psnr": 28.55545,
+      "musiq": 29.95125,
+      "flicker": 6.8813,
+      "flicker_of_guide": 5.5669,
+      "stamp": "2-71186384-1798348804541161983"
+    },
+    "film-1956.source": {
+      "fidelity_psnr": 35.25724,
+      "musiq": 31.91742,
+      "flicker": 2.75,
+      "flicker_of_guide": 2.8599,
+      "stamp": "2-64790165-1798349023884839063"
+    },
+    "tape-kitchen.source": {
+      "fidelity_psnr": 37.23491,
+      "musiq": 20.56025,
+      "flicker": 2.519,
+      "flicker_of_guide": 2.3679,
+      "stamp": "2-62903627-1798349481584360307"
+    },
+    "tape-nature.source": {
+      "fidelity_psnr": 32.92446,
+      "musiq": 18.87764,
+      "flicker": 7.0094,
+      "flicker_of_guide": 6.1941,
+      "stamp": "2-75198720-1798349710852698372"
+    }
+  }
+}

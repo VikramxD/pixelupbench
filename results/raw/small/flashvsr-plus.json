@@ -1,0 +1,67 @@
+{
+  "model": "flashvsr-plus",
+  "track": "small",
+  "seed": 42,
+  "machine": {
+    "python": "3.10.17",
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gib": 22.1,
+    "driver": "620.70.10"
+  },
+  "suite": "32db11843e7bea5f3aed32cad248116cba1e150f",
+  "clips": {
+    "face.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 82.371,
+      "fps": 1.469,
+      "peak_memory_gib": 10.94,
+      "peak_allocated_gib": 9.4,
+      "low_memory_mode": false
+    },
+    "text.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 82.233,
+      "fps": 1.471,
+      "peak_memory_gib": 10.94,
+      "peak_allocated_gib": 9.4,
+      "low_memory_mode": false
+    },
+    "fur.clean": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 82.518,
+      "fps": 1.466,
+      "peak_memory_gib": 10.94,
+      "peak_allocated_gib": 9.4,
+      "low_memory_mode": false
+    }
+  },
+  "load_seconds": 18.4,
+  "warmup_seconds_by_clip": {
+    "face.compressed": 143.7
+  }
+}

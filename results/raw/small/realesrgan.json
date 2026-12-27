@@ -1,0 +1,67 @@
+{
+  "model": "realesrgan",
+  "track": "small",
+  "seed": 42,
+  "machine": {
+    "python": "3.12.10",
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gib": 22.1,
+    "driver": "620.70.10"
+  },
+  "suite": "32db11843e7bea5f3aed32cad248116cba1e150f",
+  "clips": {
+    "face.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 104.142,
+      "fps": 1.162,
+      "peak_memory_gib": 1.94,
+      "peak_allocated_gib": 1.3,
+      "low_memory_mode": false
+    },
+    "text.compressed": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 104.234,
+      "fps": 1.161,
+      "peak_memory_gib": 1.94,
+      "peak_allocated_gib": 1.3,
+      "low_memory_mode": false
+    },
+    "fur.clean": {
+      "input": [
+        480,
+        270
+      ],
+      "output": [
+        1920,
+        1080
+      ],
+      "frames": 121,
+      "seconds": 104.637,
+      "fps": 1.156,
+      "peak_memory_gib": 1.94,
+      "peak_allocated_gib": 1.3,
+      "low_memory_mode": false
+    }
+  },
+  "load_seconds": 4.9,
+  "warmup_seconds_by_clip": {
+    "face.compressed": 109.9
+  }
+}
