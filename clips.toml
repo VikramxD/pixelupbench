@@ -3,9 +3,9 @@
 # Do not train on any of these films, not only on the seconds used here.
 #
 # The ten clips of the pilot come first and have been locked since 24 December 2026.
-# `frozen` is set once every other clip has been checked by eye, before any model runs on them.
-# Nothing here may change once a result exists.
-frozen = false
+# The others were locked on 27 December 2026, after each had been checked by eye and before any model ran on them.
+# Nothing here may change any more.
+frozen = true
 frames = 121
 fps = 24
 
