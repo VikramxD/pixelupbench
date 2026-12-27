@@ -67,6 +67,7 @@ The full edition also checks what a model kept and what it made up. These tests 
 
 - **SeedVR2 7B** ran out of memory at 1080p because of a setting in the suite. That was fixed and those clips were run again.
 - **Kandinsky VSR 2.0** had dark frame corners, caused by a rounding limit in its own code. The suite now avoids it, and all its clips were run again. Upstream's own code still has the defect.
+- **SeedVR2** had a dark last line and a brighter band above it in clips with 1080 lines, because its code fills frames up with black before processing them. The suite now repeats the edge of the picture instead, and those clips of SeedVR2 7B are to be run again: until then, their results have the defect. Upstream's own code still has the defect.
 - **The cartoon clip** cuts to a new scene on its very last frame. All entries got the same input, so it stays.
 
 ## What this can't tell you

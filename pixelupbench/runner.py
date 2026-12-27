@@ -118,7 +118,8 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
               "clips": {}}
     if previous and previous.get("suite") in (record["suite"], *catalog.suite.get("same_results", ())):
         record = {**previous, "suite": record["suite"], "clips": {
-            k: {"suite": previous["suite"], **v} for k, v in previous["clips"].items() if k in names and k not in redo and "failure" not in v
+            k: {"suite": previous["suite"], **v} for k, v in previous["clips"].items()
+            if k in names and k not in redo and "failure" not in v and not _badly_padded(model, v, previous["suite"], catalog)
         }}
         record.pop("failure", None)
         names = [name for name in names if name not in record["clips"]]
@@ -150,6 +151,14 @@ def run(model: Model, track: str, catalog: Catalog, data: Path, weights: Path, *
         if on_result:
             on_result(record)
     return record
+
+
+def _badly_padded(model: Model, result: dict, suite: str, catalog: Catalog) -> bool:
+    """Whether a result was made before a fix that matters for its size, see models.toml."""
+    return (
+        model.key in catalog.suite.get("padding_fixed", ()) and result.get("suite", suite) != catalog.suite["commit"]
+        and any(side % 16 for side in result["output"])
+    )
 
 
 def _warm_up(engine, model: Model, track: str, catalog: Catalog, data: Path, name: str, record: dict) -> dict | None:

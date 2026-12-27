@@ -3,11 +3,13 @@
 
 [suite]
 repo = "https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper"
-commit = "32db11843e7bea5f3aed32cad248116cba1e150f"
-# Two defects of the suite showed up in the pilot, and the clips they touched were measured again:
+commit = "1a5612e5832a4a34740d12b221b730eaa03d6359"
+# Three defects of the suite showed up, and the clips they touched were measured again:
 # f90cadb ran out of memory with SeedVR2 at 1080p, and c00de81 still darkened the corners of Kandinsky's frames.
-# Nothing else changed between the three, so other results of the older two are kept.
-same_results = ["f90cadbb6debed45bf94da1a8580ce8321ac2482", "c00de81c502ba9407cf79cbd9f5e81444eeee53c"]
+# 32db118 gave SeedVR2 frames padded with black, which left a dark line at the bottom where a side is no multiple of 16.
+# Nothing else changed between the four, so other results of the older three are kept.
+same_results = ["32db11843e7bea5f3aed32cad248116cba1e150f", "f90cadbb6debed45bf94da1a8580ce8321ac2482", "c00de81c502ba9407cf79cbd9f5e81444eeee53c"]
+padding_fixed = ["seedvr2-7b", "seedvr2-3b", "seedvr2-3b-q8", "seedvr2-7b-q4"]
 
 [tracks.pilot]
 title = "Pilot: the seven entries that people vote on"

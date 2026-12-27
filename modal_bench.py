@@ -476,11 +476,13 @@ def _bench_models(chosen, track: str, limit: float, minutes: int, redo: list[str
 
 def _step(step: str, limit: float, say) -> None:
     """One step of a queue: a name, a track where it needs one, and the longest time in minutes, as run:full@180.
+    run:full/seedvr2-7b is for one model only.
 
     clips takes the clips to make again instead of a track, as clips:signs+news.
     """
     step, _, longest = step.partition("@")
     name, _, track = step.partition(":")
+    track, _, only = track.partition("/")
     minutes = int(longest or 0)
     if name == "ai":
         _paid(generate, "AI clips", limit, GPU_BOX, minutes or 75)
@@ -495,7 +497,7 @@ def _step(step: str, limit: float, say) -> None:
     elif name == "run":
         if not CATALOG.frozen:
             raise RuntimeError("clips.toml was not frozen when this was deployed")
-        _bench_models(CATALOG.runs(track), track, limit, minutes or 45, [], say)
+        _bench_models([m for m in CATALOG.runs(track) if only in ("", m.key)], track, limit, minutes or 45, [], say)
     elif name == "score":
         _paid(score, f"scoring {track}", limit, {**GPU_BOX, "gpu": "L4"}, minutes or 90, track)
     elif name == "voting":
@@ -620,7 +622,7 @@ def queue(steps: str, limit: float = 20.0):
     known = {"ai", "motif", "clips", "weights", "run", "score", "voting"}
     chosen = [step for step in steps.split(",") if step]
     for step in chosen:
-        name, _, track = step.partition("@")[0].partition(":")
+        name, _, track = step.partition("@")[0].partition("/")[0].partition(":")
         if name not in known or name != "clips" and (name in ("weights", "run", "score", "voting")) != (track in CATALOG.tracks):
             raise SystemExit(f"unknown step {step}")
     call = modal.Function.from_name("pixelupbench", "conduct").spawn(chosen, limit)

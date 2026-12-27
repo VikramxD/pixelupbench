@@ -239,6 +239,16 @@ def test_old_film_gets_square_pixels(tmp_path):
     assert (made["width"], made["frames"]) == (654, 121) and abs(made["width"] / made["height"] - 16 / 9) < 0.02
 
 
+def test_only_results_with_bad_padding_are_measured_again():
+    old, new = CATALOG.suite["same_results"][0], CATALOG.suite["commit"]
+    uneven, even = {"output": [1920, 1080]}, {"output": [2560, 1408]}
+    seedvr2, other = CATALOG.models["seedvr2-7b"], CATALOG.models["relayvsr"]
+    assert runner._badly_padded(seedvr2, uneven, old, CATALOG)
+    assert runner._badly_padded(seedvr2, {**uneven, "suite": old}, new, CATALOG)  # kept in an earlier run
+    assert not runner._badly_padded(seedvr2, uneven, new, CATALOG)
+    assert not runner._badly_padded(seedvr2, even, old, CATALOG) and not runner._badly_padded(other, uneven, old, CATALOG)
+
+
 def test_unfrozen_clips_block_real_runs(data, tmp_path):
     with pytest.raises(RuntimeError, match="not frozen"):
         runner.run(CATALOG.models["lanczos"], "pilot", dataclasses.replace(CATALOG, frozen=False), data, tmp_path)
