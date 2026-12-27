@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which video looks better?</title>
+<style>
+  /* Neutral greys only: a tinted page would change how the colours in the videos look. */
+  :root { color-scheme: dark; --bg: #1b1b1b; --panel: #2a2a2a; --line: #4a4a4a; --text: #ededed; --soft: #b4b4b4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif;
+         display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 600; }
+  #count, .hint { color: var(--soft); }
+  #count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #panes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pane { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+  .pane video { position: absolute; left: 0; top: 0; max-width: none; }
+  .pane .input { visibility: hidden; }
+  .showinput .pane .input { visibility: visible; }
+  .showinput .pane .result { visibility: hidden; }
+  .zoom .pane { cursor: grab; touch-action: none; }
+  .label { position: absolute; left: 8px; top: 8px; padding: 2px 8px; background: #000b; border-radius: 4px; font-size: 14px; }
+  .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  #choices { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+  button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+           padding: 10px 18px; min-height: 44px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #383838; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: default; }
+  button[aria-pressed=true] { background: #ededed; color: #1b1b1b; }
+  .hint { text-align: center; margin: 0; min-height: 1.5em; }
+  .card { max-width: 34em; margin: auto; }
+  .card h1 { font-size: 26px; margin-bottom: 12px; }
+  .card button { margin-top: 8px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { #panes { grid-template-columns: 1fr; } }
+</style>
+
+<main id="intro" hidden>
+  <div class="card">
+    <h1>Which video looks better?</h1>
+    <p>You'll see the same clip twice, upscaled in two different ways. Pick the one you would keep. If you can't choose, call it a tie.</p>
+    <p>Look at the motion too, not only at the sharpness. Show the input to see if detail was changed or made up.</p>
+    <p class="hint" style="text-align:left">Use a computer, with this window as large as possible. You can stop at any time and come back to this page in the same browser.</p>
+    <button id="start">Start</button>
+  </div>
+</main>
+
+<main id="vote" hidden>
+  <header><h1>Which one would you keep?</h1><span id="count"></span></header>
+  <div id="panes">
+    <div class="pane"><video class="result" muted playsinline></video><video class="input" muted playsinline></video><span class="label">Left</span></div>
+    <div class="pane"><video class="result" muted playsinline></video><video class="input" muted playsinline></video><span class="label">Right</span></div>
+  </div>
+  <div id="choices">
+    <button data-choice="left">Left</button><button data-choice="tie">Tie</button><button data-choice="right">Right</button>
+  </div>
+  <div class="row">
+    <button id="zoom" aria-pressed="false">Actual pixels (Z)</button>
+    <button id="input" aria-pressed="false">Show input (I)</button>
+    <button id="pause" aria-pressed="false">Pause (Space)</button>
+  </div>
+  <p class="hint" id="hint" role="status"></p>
+</main>
+
+<main id="end" hidden>
+  <div class="card"><h1>Done, thank you</h1><p>All your votes are saved. You can close this page.</p></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const key = location.search;
+const panes = [...document.querySelectorAll(".pane")];
+const results = panes.map((p) => p.querySelector(".result")), inputs = panes.map((p) => p.querySelector(".input"));
+const all = [...results, ...inputs];
+const buttons = [...document.querySelectorAll("[data-choice]")];
+let voter, total, left = [], trial = null, urls = [], pan = [0.5, 0.5];
+const store = "pixelupbench-voter";
+
+function show(id) { for (const m of document.querySelectorAll("main")) m.hidden = m.id !== id; }
+async function call(path, options) {
+  const reply = await fetch(path + key, options);
+  if (!reply.ok) throw Object.assign(new Error(), { status: reply.status });
+  return reply;
+}
+
+async function begin() {
+  try { voter = localStorage.getItem(store); } catch { /* private window: a reload starts over */ }
+  let state = voter && await call(`ballot/${voter}`).then((r) => r.json()).catch((e) => { if (e.status !== 400) throw e; });
+  if (!state) {
+    voter = (await (await call("voter", { method: "POST" })).json()).voter;
+    try { localStorage.setItem(store, voter); } catch { /* as above */ }
+    state = await (await call(`ballot/${voter}`)).json();
+  }
+  total = state.total;
+  left = [...Array(total).keys()].filter((n) => !state.done.includes(n));
+  await next();
+}
+
+function load(number) {
+  const get = (side) => call(`media/${voter}/${number}/${side}`).then((r) => r.blob());
+  const files = Promise.all(["left", "right", "input"].map(get));
+  files.catch(() => {});
+  return files;
+}
+let ahead = null;
+
+async function next() {
+  if (!left.length) return show("end");
+  const number = left[0];
+  show("vote");
+  for (const b of buttons) b.disabled = true;
+  press("input", false); press("zoom", false); press("pause", false);
+  document.body.classList.remove("showinput", "zoom");
+  pan = [0.5, 0.5];
+  $("count").textContent = `${total - left.length + 1} of ${total}`;
+  $("hint").textContent = "Loading the videos";
+  panes.forEach((p) => { p.style.opacity = 0; });
+  const files = await (ahead && ahead.number === number ? ahead.files : load(number)).catch(() => load(number));
+  ahead = left[1] === undefined ? null : { number: left[1], files: load(left[1]) };
+  urls.forEach(URL.revokeObjectURL);
+  urls = files.map((f) => URL.createObjectURL(f));
+  const sources = [urls[0], urls[1], urls[2], urls[2]];
+  await Promise.all(all.map((v, i) => new Promise((ok, bad) => {
+    v.oncanplaythrough = ok; v.onerror = () => bad(new Error()); v.src = sources[i];
+  })));
+  all.forEach((v) => { v.oncanplaythrough = null; });
+  panes.forEach((p) => { p.style.aspectRatio = `${results[0].videoWidth} / ${results[0].videoHeight}`; p.style.opacity = 1; });
+  trial = { number, started: performance.now(), hidden: 0, seen: false, zoomed: false, saw_input: false };
+  place();
+  $("hint").textContent = "You can vote once the clip has played to the end.";
+  await play();
+}
+
+const paused = () => $("pause").getAttribute("aria-pressed") === "true";
+const play = () => Promise.all(all.map((v) => v.play()));
+
+// The left video sets the time. The others are nudged back when they drift by more than half a frame.
+function follow() {
+  requestAnimationFrame(follow);
+  if (!trial || paused()) return;
+  const main = results[0];
+  if (main.ended) {
+    if (!trial.seen) { trial.seen = true; for (const b of buttons) b.disabled = false; $("hint").textContent = "Keys: left arrow, right arrow, T for a tie."; }
+    all.forEach((v) => { v.currentTime = 0; v.playbackRate = 1; });
+    play().catch(() => {});
+    return;
+  }
+  for (const v of all.slice(1)) {
+    const drift = v.currentTime - main.currentTime;
+    if (v.ended || v.seeking) continue;
+    if (Math.abs(drift) > 0.2) v.currentTime = main.currentTime;
+    else v.playbackRate = Math.abs(drift) > 0.02 ? (drift > 0 ? 0.94 : 1.06) : 1;
+  }
+}
+requestAnimationFrame(follow);
+
+function place() {
+  const zoom = document.body.classList.contains("zoom");
+  panes.forEach((pane, i) => {
+    const box = pane.getBoundingClientRect();
+    const width = zoom ? results[i].videoWidth / devicePixelRatio : box.width;
+    const height = width * results[i].videoHeight / results[i].videoWidth;
+    for (const v of [results[i], inputs[i]]) {
+      v.style.width = `${width}px`; v.style.height = `${height}px`; v.style.objectFit = "fill";
+      v.style.transform = `translate(${Math.round((box.width - width) * pan[0])}px, ${Math.round((box.height - height) * pan[1])}px)`;
+    }
+  });
+}
+addEventListener("resize", () => trial && place());
+
+function press(id, on) { $(id).setAttribute("aria-pressed", on); }
+function toggle(id) {
+  if (!trial) return;
+  const on = $(id).getAttribute("aria-pressed") !== "true";
+  press(id, on);
+  if (id === "zoom") { document.body.classList.toggle("zoom", on); trial.zoomed ||= on; place(); if (on) $("hint").textContent = "Drag to move around. Both sides move together."; }
+  if (id === "input") { document.body.classList.toggle("showinput", on); trial.saw_input ||= on; }
+  if (id === "pause") { if (on) { all.forEach((v) => v.pause()); } else play().catch(() => {}); }
+}
+for (const id of ["zoom", "input", "pause"]) $(id).onclick = () => toggle(id);
+
+for (const pane of panes) {
+  pane.onpointerdown = (e) => { if (document.body.classList.contains("zoom")) pane.setPointerCapture(e.pointerId); };
+  pane.onpointermove = (e) => {
+    if (!pane.hasPointerCapture(e.pointerId)) return;
+    const box = pane.getBoundingClientRect(), v = results[panes.indexOf(pane)];
+    [[e.movementX, box.width, v.offsetWidth], [e.movementY, box.height, v.offsetHeight]].forEach(([move, seen, full], i) => {
+      if (full > seen) pan[i] = Math.min(1, Math.max(0, pan[i] - move / (full - seen)));
+    });
+    place();
+  };
+}
+
+// Time with the tab in the background does not count as time spent on a vote.
+let away = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) away = performance.now(); else if (trial && away > trial.started) trial.hidden += performance.now() - away;
+});
+
+async function vote(choice) {
+  if (!trial || !trial.seen) return;
+  const now = trial;
+  trial = null;
+  for (const b of buttons) b.disabled = true;
+  const body = JSON.stringify({ choice, seconds: (performance.now() - now.started - now.hidden) / 1000, zoomed: now.zoomed, saw_input: now.saw_input });
+  try {
+    await call(`vote/${voter}/${now.number}`, { method: "POST", body });
+  } catch {
+    trial = now;
+    for (const b of buttons) b.disabled = false;
+    $("hint").textContent = "Your vote was not saved. Check your connection and choose again.";
+    return;
+  }
+  left.shift();
+  next().catch(failed);
+}
+for (const b of buttons) b.onclick = () => vote(b.dataset.choice);
+addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || $("vote").hidden) return;
+  const action = { ArrowLeft: () => vote("left"), ArrowRight: () => vote("right"), t: () => vote("tie"), z: () => toggle("zoom"),
+                   i: () => toggle("input"), " ": () => toggle("pause") }[e.key.length > 1 ? e.key : e.key.toLowerCase()];
+  if (action) { e.preventDefault(); action(); }
+});
+
+function failed() { show("vote"); $("hint").textContent = "The videos could not be loaded. Reload the page to try again. Your votes are saved."; }
+$("start").onclick = () => { $("start").disabled = true; begin().catch(failed); };
+show("intro");
+</script>
+</html>
