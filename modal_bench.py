@@ -423,7 +423,7 @@ def make_voting(track: str) -> tuple[str, dict]:
         raise RuntimeError("there are votes already, and new files would change what they were about")
     # One input per clip, so that a clip counts once.
     clips = {name.rsplit(".", 1)[0]: name for name in reversed(runner.input_names(CATALOG, track))}
-    manifest = vote.build(clips, [m.key for m in CATALOG.runs(track)], DATA, DATA / "output" / track, folder)
+    manifest = vote.build(clips, [m.key for m in CATALOG.runs(track)], DATA, DATA / "output" / track, folder, data.commit)
     key = folder / "key"
     if not key.exists():
         key.write_text(secrets.token_urlsafe(12))
@@ -498,6 +498,8 @@ def _step(step: str, limit: float, say) -> None:
         _bench_models(CATALOG.runs(track), track, limit, minutes or 45, [], say)
     elif name == "score":
         _paid(score, f"scoring {track}", limit, {**GPU_BOX, "gpu": "L4"}, minutes or 90, track)
+    elif name == "voting":
+        _paid(make_voting, "voting page", limit, CPU_BOX, minutes or 150, track)
     else:
         raise ValueError(f"unknown step {step}")
 
@@ -588,11 +590,11 @@ def bench(
 
 
 @app.local_entrypoint()
-def voting(track: str = "pilot", limit: float = 20.0):
+def voting(track: str = "pilot", limit: float = 20.0, minutes: int = 150):
     """Prepare the voting page: here with `python -m pixelupbench.vote build/vote`, or on Modal with vote_app.py."""
     from pixelupbench import vote
 
-    key, manifest = _paid(make_voting, "voting page", limit, CPU_BOX, 60, track)
+    key, manifest = _paid(make_voting, "voting page", limit, CPU_BOX, minutes, track)
     _download(vote.folder_name(track), HERE / "build")
     for clip, entries in manifest.items():
         print(f"{clip}: {len(entries)} entries")
@@ -615,11 +617,11 @@ def spent():
 @app.local_entrypoint()
 def queue(steps: str, limit: float = 20.0):
     """Hand steps to the deployed app and return at once, as --steps ai,clips,weights:full,run:full@180,score:full"""
-    known = {"ai", "motif", "clips", "weights", "run", "score"}
+    known = {"ai", "motif", "clips", "weights", "run", "score", "voting"}
     chosen = [step for step in steps.split(",") if step]
     for step in chosen:
         name, _, track = step.partition("@")[0].partition(":")
-        if name not in known or name != "clips" and (name in ("weights", "run", "score")) != (track in CATALOG.tracks):
+        if name not in known or name != "clips" and (name in ("weights", "run", "score", "voting")) != (track in CATALOG.tracks):
             raise SystemExit(f"unknown step {step}")
     call = modal.Function.from_name("pixelupbench", "conduct").spawn(chosen, limit)
     print(f"handed over as {call.object_id}; it goes on without this computer")

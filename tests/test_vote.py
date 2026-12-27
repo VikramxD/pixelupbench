@@ -48,6 +48,9 @@ def folder(tmp_path_factory):
     for entry in ("lanczos", "recavsr"):
         video.write(root / "output" / entry / "a.source.mp4", frames, 24)
     manifest = vote.build({"a": "a.source", "b": "b.source"}, ["lanczos", "recavsr", "relayvsr"], root, root / "output", root / "vote")
+    made = {path: path.stat().st_mtime_ns for path in (root / "vote").rglob("*.mp4")}
+    vote.build({"a": "a.source", "b": "b.source"}, ["lanczos", "recavsr", "relayvsr"], root, root / "output", root / "vote")
+    assert made == {path: path.stat().st_mtime_ns for path in (root / "vote").rglob("*.mp4")}  # nothing is made twice
     assert manifest == {"a": ["lanczos", "recavsr"]}
     assert video.probe(root / "vote" / "media" / "a" / "check.mp4")["width"] == 128
     return root / "vote"

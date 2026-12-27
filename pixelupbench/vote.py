@@ -72,7 +72,17 @@ def folder_name(track: str) -> str:
 # --- files ----------------------------------------------------------------------------------------
 
 
-def build(clips: dict[str, str], entries: list[str], data: Path, outputs: Path, folder: Path) -> dict[str, list[str]]:
+def _copy(source: Path, target: Path, *change) -> None:
+    """Made once, and again only if the source is newer. A copy that was cut off never looks finished."""
+    if target.exists() and target.stat().st_mtime >= source.stat().st_mtime:
+        return
+    partial = target.with_suffix(".part.mp4")
+    video.ffmpeg(["-i", source, *change, *WEB, partial])
+    partial.replace(target)
+
+
+def build(clips: dict[str, str], entries: list[str], data: Path, outputs: Path, folder: Path,
+          on_clip: Callable[[], None] = lambda: None) -> dict[str, list[str]]:
     """Copies for browsers. `clips` maps each clip to the name of its input. Results that failed are left out."""
     manifest = {}
     for clip, name in clips.items():
@@ -80,13 +90,14 @@ def build(clips: dict[str, str], entries: list[str], data: Path, outputs: Path, 
         media.mkdir(parents=True, exist_ok=True)
         found = [entry for entry in entries if (outputs / entry / f"{name}.mp4").exists()]
         for entry in found:
-            video.ffmpeg(["-i", outputs / entry / f"{name}.mp4", *WEB, media / f"{entry}.mp4"])
+            _copy(outputs / entry / f"{name}.mp4", media / f"{entry}.mp4")
         if found:
             size = video.probe(media / f"{found[0]}.mp4")
             blur = f"scale=iw/30:-2:flags=area,scale={size['width']}:{size['height']}:flags=bicubic"
-            video.ffmpeg(["-i", media / f"{found[0]}.mp4", "-vf", blur, *WEB, media / f"{CHECK}.mp4"])
-            video.ffmpeg(["-i", data / "input" / f"{name}.mp4", *WEB, media / f"{INPUT}.mp4"])
+            _copy(media / f"{found[0]}.mp4", media / f"{CHECK}.mp4", "-vf", blur)
+            _copy(data / "input" / f"{name}.mp4", media / f"{INPUT}.mp4")
             manifest[clip] = found
+        on_clip()
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest
 
