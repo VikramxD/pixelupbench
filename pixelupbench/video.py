@@ -36,14 +36,14 @@ def probe(path: Path | str) -> dict:
     return stream
 
 
-def read(path: Path) -> Iterator[np.ndarray]:
-    """uint8 RGB frames, one at a time."""
+def read(path: Path, brightness: bool = False) -> Iterator[np.ndarray]:
+    """uint8 RGB frames, one at a time. With ``brightness``, only the stored luma, which is much faster."""
     info = probe(path)
-    shape = (info["height"], info["width"], 3)
-    size = shape[0] * shape[1] * 3
+    shape = (info["height"], info["width"]) + (() if brightness else (3,))
+    size = int(np.prod(shape))
     process = subprocess.Popen(
-        ["ffmpeg", "-loglevel", "error", "-nostdin", "-i", str(path), "-vf", TO_RGB, "-f", "rawvideo",
-         "-pix_fmt", "rgb24", "pipe:1"], stdout=subprocess.PIPE,
+        ["ffmpeg", "-loglevel", "error", "-nostdin", "-i", str(path), "-vf", "extractplanes=y" if brightness else TO_RGB,
+         "-f", "rawvideo", "-pix_fmt", "gray" if brightness else "rgb24", "pipe:1"], stdout=subprocess.PIPE,
     )
     try:
         for index in range(info["frames"]):

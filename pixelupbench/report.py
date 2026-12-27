@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from typing import Optional
 
+from .beat import is_clear
 from .catalog import CONDITIONS, Catalog
 
 CLOSE_CALL = 0.05  # differences below 5% are called a tie
@@ -96,9 +98,21 @@ def summarise(catalog: Catalog, track: str, raw: dict[str, dict], scores: dict[s
             row["flicker_ratio"] = round(ours / guides, 3)
             row["flicker_warning"] = row["flicker_ratio"] > FLICKER_WARNING
         row.update(honesty(own, base, catalog))
+        if measured := [r for r in own.values() if "beat_share" in r]:
+            row["beat"] = steady_beat(measured)
         if fidelity:
             row["fidelity_psnr"] = round(sum(fidelity) / len(fidelity), 2)
     return {"track": track, "gpu": gpu, "usd_per_hour": round(hourly(gpu), 3), "models": rows, "picks": picks(catalog, track, rows)}
+
+
+def steady_beat(rows: list[dict]) -> dict:
+    """The interval at which sharpness clearly jumps in the most clips, and how far it jumps there."""
+    clear = Counter(r["beat_every"] for r in rows if is_clear(r))
+    if not clear:
+        return {"clips": 0, "of": len(rows)}
+    every, clips = clear.most_common(1)[0]
+    jumps = [r["beat_jump"] for r in rows if is_clear(r) and r["beat_every"] == every]
+    return {"every": every, "clips": clips, "of": len(rows), "jump": round(sum(jumps) / clips, 4)}
 
 
 def honesty(own: dict[str, dict], base: dict[str, dict], catalog: Catalog) -> dict:
@@ -181,6 +195,13 @@ def markdown(summary: dict) -> str:
             f"| {row['title']} | {share(row, 'text_kept')} | {share(row, 'faces_same')} | {share(row, 'detail_amount')} "
             f"| {share(row, 'detail_real')} |" for row in order if "fps" in row
         ]
+    if any("beat" in row for row in order):
+        lines += ["", "Sharpness that jumps at a steady interval:", "", "| Model | Clips with a clear beat | Interval | Average jump |",
+                  "| --- | --- | --- | --- |"]
+        for row in order:
+            if found := row.get("beat"):
+                what = f"{found['every']} frames | {found['jump']:.0%}" if found["clips"] else "none | "
+                lines.append(f"| {row['title']} | {found['clips']} of {found['of']} | {what} |")
     if any("colour_drift" in row for row in order):
         lines += ["", "Over 30 seconds:", "", "| Model | Largest colour shift, of 255 | Change in fine detail |", "| --- | --- | --- |"]
         lines += [f"| {row['title']} | {row['colour_drift']:.1f} | {row['detail_drift']:+.0%} |" for row in order if "colour_drift" in row]

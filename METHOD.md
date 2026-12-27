@@ -53,6 +53,7 @@ One more clip is 30 seconds long and shows drift. It is not part of the vote.
 - **Cost per minute:** for one minute of 24 fps video at Modal's list price for the GPU, 6 CPU cores and 64 GB of memory, without start-up.
 - **Closeness to the original:** LPIPS and DISTS on every second frame. Each is divided by the value that Lanczos gets on the same clip, and the two are averaged. 1.00 is as far from the original as plain resizing, and lower is better.
 - **Flicker:** how much a point followed along the motion changes from frame to frame, added up over the clips and divided by the same sum for the originals. (Changed after the first scoring: a mean of the ratios per clip was dominated by the cartoon, whose background stands still.) Above 1.25 gets a warning. Less than 1 can mean blur.
+- **Steady beat:** whether sharpness jumps at a fixed interval, which the flicker score adds up and loses. Sharpness is the mean difference of a pixel's brightness from its four neighbours, divided by the same number for Lanczos on that clip, so a rhythm in the film itself doesn't count. Every interval from 2 to 24 frames is tried. A beat is called clear when one interval explains at least half of the change and the sharpest frame is at least 5% sharper than the softest. A beat slower than one second can't be found.
 
 PSNR, SSIM and MUSIQ are in the raw data only.
 
@@ -67,6 +68,7 @@ The full edition also checks what a model kept and what it made up. These tests 
 
 - **SeedVR2 7B** ran out of memory at 1080p because of a setting in the suite. That was fixed and those clips were run again.
 - **Kandinsky VSR 2.0** had dark frame corners, caused by a rounding limit in its own code. The suite now avoids it, and all its clips were run again. Upstream's own code still has the defect.
+- **The steady beat** was added after the pilot, because RelayVSR showed one that the flicker score missed. Its limits were set with the pilot's results in view. On the voting page's copies of the ten pilot clips, RelayVSR has a clear beat every 15 frames in eight, which is how often its large model redraws a frame. No other model has a clear beat at one interval in more than two, and none of the five originals has any. The official scores don't include it yet.
 - **The cartoon clip** cuts to a new scene on its very last frame. All entries got the same input, so it stays.
 
 ## What this can't tell you

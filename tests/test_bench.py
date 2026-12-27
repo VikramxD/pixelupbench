@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pixelupbench import catalog, clips, report, runner, video
+from pixelupbench import beat, catalog, clips, report, runner, video
 
 torch = pytest.importorskip("torch")
 from pixelupbench import score  # noqa: E402
@@ -139,6 +139,37 @@ def test_scores_order_known_results(data):
     saved = []
     again = score.score_track("pilot", known, data, FAKE, no_motion, "cpu", previous=done, on_clip=saved.append)
     assert again["perfect"][name]["psnr"] == "kept" != again["noisy"][name]["psnr"] and len(saved) == 1
+    # Rows from before the beat was measured get it, and keep the rest.
+    older = {m: {name: {k: v for k, v in r.items() if not k.startswith("beat")} | {"psnr": "kept"}} for m, r in rows.items()}
+    newer = score.score_track("pilot", known, data, FAKE, no_motion, "cpu", previous=older)
+    assert all(r[name]["psnr"] == "kept" and "beat_share" in r[name] for r in newer.values())
+
+
+def test_a_steady_beat_is_found(tmp_path):
+    rng = np.random.default_rng(1)
+    texture = rng.integers(60, 190, (64, 96, 3)).astype(float)
+    soft = 125 + (texture - 125) * 0.5
+
+    def clip(name, strength):
+        frames = [np.clip(soft + (texture - soft) * strength(i), 0, 255).astype(np.uint8) for i in range(121)]
+        video.write(tmp_path / f"{name}.mp4", frames, 24)
+        return beat.sharpness(tmp_path / f"{name}.mp4")
+
+    plain = clip("plain", lambda i: 0.2)
+    snaps = beat.beat(clip("snaps", lambda i: 0.2 + 0.4 * (i % 15 == 0)), plain)
+    assert snaps["beat_every"] == 15 and beat.is_clear(snaps) and snaps["beat_jump"] > 0.2
+    assert not beat.is_clear(beat.beat(clip("steady", lambda i: 0.5), plain))
+    assert not beat.is_clear(beat.beat(clip("focus pull", lambda i: i / 120), plain))
+    # A beat that is in the film already is not the model's.
+    film = clip("film", lambda i: 0.2 + 0.4 * (i % 12 == 0))
+    assert not beat.is_clear(beat.beat(film * 1.3, film))
+
+
+def test_chance_is_not_a_beat():
+    rng = np.random.default_rng(2)
+    found = [beat.beat(1 + rng.normal(0, 0.05, 121), np.ones(121)) for _ in range(200)]
+    assert not any(map(beat.is_clear, found))
+    assert beat.beat(np.ones(6), np.ones(6))["beat_every"] is None
 
 
 def _folder(data, model):
@@ -276,6 +307,19 @@ def test_summary_rules():
     assert summary["picks"] == {"text": {"best": "relayvsr", "close": ["recavsr"]}}
     table = report.markdown(summary)
     assert "failed: CUDA out of memory" in table and "not run" in table and "1.50x (high)" in table
+
+
+def test_the_beat_gets_a_table_of_its_own():
+    known = small_catalog()
+    raw = {m: {"clips": {"text.clean": result(1), "text.compressed": result(1)}} for m in ("lanczos", "relayvsr", "recavsr")}
+    beats = lambda share: {"beat_every": 15, "beat_share": share, "beat_jump": 0.3}  # noqa: E731
+    scores = {
+        "lanczos": {"text.clean": row(0.4, 0.2)},
+        "relayvsr": {"text.clean": row(0.2, 0.1) | beats(0.8), "text.compressed": row(0.2, 0.1) | beats(0.1)},
+        "recavsr": {"text.clean": row(0.2, 0.1) | beats(0.1)},
+    }
+    table = report.markdown(report.summarise(known, "pilot", raw, scores))
+    assert "| RelayVSR | 1 of 2 | 15 frames | 30% |" in table and "| ReCaVSR | 0 of 1 | none |  |" in table
 
 
 def test_collect_writes_files(tmp_path):

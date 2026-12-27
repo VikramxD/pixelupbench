@@ -15,7 +15,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from . import truth, video
+from . import beat, truth, video
 from .catalog import Catalog, Clip
 
 IMAGE_EVERY = 2  # LPIPS, DISTS and MUSIQ on every second frame
@@ -196,7 +196,8 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
                 reader=None, faces=None, on_clip: Callable = lambda _: None) -> dict:
     """``{model: {input: scores}}`` for every finished video of a track.
 
-    Rows of a `previous` run are kept while their video and the measurements are the same. `on_clip` gets all
+    Rows of a `previous` run are kept while their video and the measurements are the same. A kept row from before
+    the beat was measured gets only that added, which needs no GPU. `on_clip` gets all
     scores after each clip, so that a run that is cut off can go on.
     """
     scores: dict = {}
@@ -211,9 +212,18 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
             kept = {m: row for m, row in kept.items() if row.get("stamp") == stamps[m]}
             for model, row in kept.items():
                 scores.setdefault(model, {})[name] = row
-            if len(kept) == len(made):
-                continue
             baseline = made.get("lanczos")
+            unmeasured = [m for m in made if "beat_share" not in kept.get(m, {})]
+            beats = {}
+            if baseline and unmeasured:
+                plain = beat.sharpness(baseline)
+                beats = {m: beat.beat(plain if m == "lanczos" else beat.sharpness(made[m]), plain) for m in unmeasured}
+            for model in kept.keys() & beats.keys():
+                scores[model][name] = {**kept[model], **beats[model]}
+            if len(kept) == len(made):
+                if beats:
+                    on_clip(scores)
+                continue
             guide = reference or baseline
             if guide is None:
                 raise RuntimeError("run the lanczos baseline before scoring clips that have no original")
@@ -232,6 +242,7 @@ def score_track(track: str, catalog: Catalog, data: Path, metrics: dict[str, Cal
                 if reference:
                     scale = video.probe(reference)["width"] / video.probe(given)["width"]
                     row.update(check_truth(path, reference, clip, reader, faces, places, scale, device))
+                row.update(beats.get(model, {}))
                 if clip.frames:
                     row.update(drift(path, given, catalog.fps, device))
                 row["stamp"] = stamps[model]
